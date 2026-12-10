@@ -1,0 +1,383 @@
+---
+// Questions fréquentes présentées comme une conversation avec le cabinet.
+// Aucune IA ici : les réponses sont écrites à l'avance (à faire valider par M. Gnan) et
+// s'affichent bulle par bulle, avec l'indicateur « en train d'écrire », pour donner
+// l'impression d'un vrai échange. Zéro coût, zéro quota, toujours juste.
+// Sans JavaScript, la même liste questions/réponses s'affiche en clair (et reste lisible par Google).
+import { lien, lienWhatsApp } from "../config";
+import { ui, url, type Langue } from "../i18n";
+
+interface Props { langue: Langue }
+const { langue } = Astro.props;
+
+type Action = { libelle: string; lien: string };
+type Echange = { id: string; question: string; reponses: string[]; action?: Action; suites: string[]; principale?: boolean };
+
+const rdv = url("contact", langue, "#rendez-vous");
+
+const contenu = {
+  fr: {
+    nom: "Horizon Comptable Afrique",
+    statut: "Questions fréquentes",
+    bonjour: [
+      "Bonjour et bienvenue !",
+      "Choisissez une question ci-dessous, nous vous répondons tout de suite.",
+    ],
+    ecrit: "Le cabinet écrit…",
+    autre: "Poser une autre question",
+    whatsapp: "Écrire sur WhatsApp",
+    recommencer: "Recommencer",
+    avis: "Réponses générales. Pour votre situation, le cabinet vous répond directement.",
+    choix: "Questions proposées",
+    vous: "Vous :",
+    echanges: [
+      {
+        id: "fne", principale: true,
+        question: "Qu'est-ce que la facture normalisée électronique (FNE) ?",
+        reponses: [
+          "La FNE, c'est la facture normalisée électronique.",
+          "C'est le dispositif mis en place par la Direction Générale des Impôts pour l'émission des factures.",
+          "Nous vous aidons à savoir si vous êtes concerné, à mettre l'outil en place et à l'utiliser au quotidien. Pour votre cas précis, le mieux est d'en parler ensemble.",
+        ],
+        action: { libelle: "Prendre rendez-vous", lien: rdv },
+        suites: ["conformite", "tarifs"],
+      },
+      {
+        id: "conformite", principale: true,
+        question: "Comment me mettre en règle avec la DGI et la CNPS ?",
+        reponses: [
+          "Être en règle, c'est déposer vos déclarations fiscales (DGI) et sociales (CNPS) dans les délais, et régler les sommes dues.",
+          "Si vous avez pris du retard, pas de panique. Nous commençons par un état des lieux, puis nous régularisons votre situation.",
+          "Ensuite, nous prenons en charge vos déclarations au fil des mois.",
+        ],
+        action: { libelle: "Prendre rendez-vous", lien: rdv },
+        suites: ["redressement", "paie"],
+      },
+      {
+        id: "creation", principale: true,
+        question: "Quelles démarches pour créer mon entreprise ?",
+        reponses: [
+          "Avec plaisir ! Nous vous aidons d'abord à choisir la forme juridique adaptée à votre projet, entreprise individuelle, SARL ou autre.",
+          "Nous préparons ensuite les documents et accomplissons avec vous les formalités d'immatriculation et de déclaration fiscale.",
+          "Une fois l'entreprise créée, nous pouvons tenir votre comptabilité dès le premier jour.",
+        ],
+        action: { libelle: "En parler avec nous", lien: rdv },
+        suites: ["tarifs", "fne"],
+      },
+      {
+        id: "redressement", principale: true,
+        question: "Comment éviter un redressement fiscal ?",
+        reponses: [
+          "Le meilleur moyen, c'est une comptabilité tenue régulièrement, des déclarations exactes et des pièces justificatives bien classées.",
+          "Et si vous recevez un avis de vérification, contactez-nous sans attendre. Nous préparons le dossier avec vous.",
+        ],
+        action: { libelle: "Prendre rendez-vous", lien: rdv },
+        suites: ["conformite", "confidentialite"],
+      },
+      {
+        id: "tarifs", principale: true,
+        question: "Vos services sont-ils accessibles à une petite entreprise ?",
+        reponses: [
+          "Oui, tout à fait. Nous proposons des formules adaptées aux petites entreprises et aux entrepreneurs.",
+          "Nos honoraires dépendent de la taille de votre entreprise et des missions que vous nous confiez.",
+          "Décrivez-nous votre activité, nous vous ferons une proposition claire.",
+        ],
+        action: { libelle: "Demander une proposition", lien: url("contact", langue) },
+        suites: ["creation", "rendezvous"],
+      },
+      {
+        id: "paie",
+        question: "Pouvez-vous gérer la paie de mes employés ?",
+        reponses: [
+          "Oui. Nous établissons vos bulletins de paie, calculons les cotisations et effectuons vos déclarations à la CNPS.",
+          "Vous restez à jour de vos obligations d'employeur, sans y passer vos soirées.",
+        ],
+        action: { libelle: "Voir nos services", lien: url("services", langue) },
+        suites: ["tarifs", "rendezvous"],
+      },
+      {
+        id: "confidentialite",
+        question: "Mes documents restent-ils confidentiels ?",
+        reponses: [
+          "Oui. Vos documents et vos chiffres sont traités de manière strictement confidentielle.",
+          "Ils ne servent qu'à votre dossier et ne sortent pas du cabinet.",
+        ],
+        suites: ["rendezvous", "tarifs"],
+      },
+      {
+        id: "rendezvous",
+        question: "Comment prendre rendez-vous ?",
+        reponses: [
+          "Vous pouvez demander un rendez-vous depuis la page Contact, ou nous écrire directement sur WhatsApp.",
+          "Nous revenons vers vous rapidement pour fixer un créneau.",
+        ],
+        action: { libelle: "Demander un rendez-vous", lien: rdv },
+        suites: [],
+      },
+    ] as Echange[],
+  },
+  en: {
+    nom: "Horizon Comptable Afrique",
+    statut: "Frequently asked questions",
+    bonjour: [
+      "Hello and welcome!",
+      "Pick a question below and we'll answer right away.",
+    ],
+    ecrit: "The firm is typing…",
+    autre: "Ask another question",
+    whatsapp: "Message us on WhatsApp",
+    recommencer: "Start again",
+    avis: "General answers. For your own situation, the firm will answer you directly.",
+    choix: "Suggested questions",
+    vous: "You:",
+    echanges: [
+      {
+        id: "fne", principale: true,
+        question: "What is the standardised electronic invoice (FNE)?",
+        reponses: [
+          "The FNE is the standardised electronic invoice.",
+          "It is the system set up by the Directorate General of Taxes (DGI) for issuing invoices.",
+          "We help you find out whether you are concerned, set up the tool and use it day to day. For your specific case, the best is to talk it through together.",
+        ],
+        action: { libelle: "Book an appointment", lien: rdv },
+        suites: ["conformite", "tarifs"],
+      },
+      {
+        id: "conformite", principale: true,
+        question: "How do I become compliant with the DGI and the CNPS?",
+        reponses: [
+          "Being compliant means filing your tax returns (DGI) and social security returns (CNPS) on time, and paying the amounts due.",
+          "If you have fallen behind, don't worry. We start by reviewing your situation, then we regularise it.",
+          "After that, we take care of your returns month after month.",
+        ],
+        action: { libelle: "Book an appointment", lien: rdv },
+        suites: ["redressement", "paie"],
+      },
+      {
+        id: "creation", principale: true,
+        question: "What are the steps to set up my company?",
+        reponses: [
+          "Happy to help! First, we help you choose the legal structure that suits your project, sole proprietorship, SARL or another.",
+          "We then prepare the documents and complete the registration and tax declaration formalities with you.",
+          "Once the company exists, we can keep your accounts from day one.",
+        ],
+        action: { libelle: "Talk to us", lien: rdv },
+        suites: ["tarifs", "fne"],
+      },
+      {
+        id: "redressement", principale: true,
+        question: "How can I avoid a tax reassessment?",
+        reponses: [
+          "The best way is regular bookkeeping, accurate returns and well-organised supporting documents.",
+          "And if you receive a notice of tax audit, contact us without delay. We will prepare the file with you.",
+        ],
+        action: { libelle: "Book an appointment", lien: rdv },
+        suites: ["conformite", "confidentialite"],
+      },
+      {
+        id: "tarifs", principale: true,
+        question: "Are your services affordable for a small business?",
+        reponses: [
+          "Yes, absolutely. We offer packages suited to small businesses and entrepreneurs.",
+          "Our fees depend on the size of your business and the work you entrust to us.",
+          "Tell us about your business and we will send you a clear proposal.",
+        ],
+        action: { libelle: "Request a proposal", lien: url("contact", langue) },
+        suites: ["creation", "rendezvous"],
+      },
+      {
+        id: "paie",
+        question: "Can you handle my employees' payroll?",
+        reponses: [
+          "Yes. We prepare your payslips, calculate contributions and file your returns with the CNPS.",
+          "You stay on top of your employer obligations without spending your evenings on them.",
+        ],
+        action: { libelle: "See our services", lien: url("services", langue) },
+        suites: ["tarifs", "rendezvous"],
+      },
+      {
+        id: "confidentialite",
+        question: "Do my documents stay confidential?",
+        reponses: [
+          "Yes. Your documents and figures are treated as strictly confidential.",
+          "They are used only for your file and never leave the firm.",
+        ],
+        suites: ["rendezvous", "tarifs"],
+      },
+      {
+        id: "rendezvous",
+        question: "How do I book an appointment?",
+        reponses: [
+          "You can request an appointment from the Contact page, or message us directly on WhatsApp.",
+          "We will get back to you quickly to set a time.",
+        ],
+        action: { libelle: "Request an appointment", lien: rdv },
+        suites: [],
+      },
+    ] as Echange[],
+  },
+}[langue];
+
+const donnees = {
+  bonjour: contenu.bonjour,
+  autre: contenu.autre,
+  whatsapp: { libelle: contenu.whatsapp, lien: lienWhatsApp(ui[langue].messageWhatsApp) },
+  recommencer: contenu.recommencer,
+  vous: contenu.vous,
+  echanges: contenu.echanges,
+};
+---
+<div class="conversation" data-conversation={JSON.stringify(donnees)} data-anim="monter">
+  <div class="conv-fenetre" hidden>
+    <header class="conv-tete">
+      <span class="conv-avatar"><img src={lien("/img/embleme-hca.png")} alt="" width="40" height="40" /></span>
+      <span class="conv-identite">
+        <span class="conv-nom">{contenu.nom}</span>
+        <span class="conv-statut" data-ecrit={contenu.ecrit} data-statut={contenu.statut}>{contenu.statut}</span>
+      </span>
+    </header>
+    <div class="conv-fil" data-lenis-prevent aria-live="polite"></div>
+    <div class="conv-choix" role="group" aria-label={contenu.choix}></div>
+    <p class="conv-avis">{contenu.avis}</p>
+  </div>
+
+  <!-- Sans JavaScript : questions et réponses en clair -->
+  <dl class="conv-repli">
+    {contenu.echanges.filter((e) => e.principale).map((e) => (
+      <div>
+        <dt>{e.question}</dt>
+        <dd>{e.reponses.join(" ")}</dd>
+      </div>
+    ))}
+  </dl>
+</div>
+
+<style>
+  .conversation { width: 100%; }
+  .conversation.active .conv-repli { display: none; }
+
+  .conv-fenetre {
+    display: flex; flex-direction: column; overflow: hidden;
+    background: var(--papier); border: 1px solid var(--trait); border-radius: 22px;
+    box-shadow: 0 1px 0 rgba(36, 24, 15, 0.04), 0 24px 60px -28px rgba(36, 24, 15, 0.35);
+  }
+  .conv-fenetre[hidden] { display: none; }
+  .conv-tete { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--ebene); color: var(--sable); }
+  .conv-avatar { flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--sable); display: grid; place-items: center; }
+  .conv-avatar img { width: 30px; height: 30px; object-fit: contain; }
+  .conv-identite { display: grid; gap: 3px; }
+  .conv-nom { font: 680 1rem/1.15 var(--f-texte); }
+  .conv-statut { font-size: 0.82rem; line-height: 1.2; color: var(--sable-fonce); }
+  .conv-statut.ecrit { color: var(--soleil); }
+
+  .conv-fil { height: clamp(340px, 48vh, 460px); overflow-y: auto; overscroll-behavior: contain; padding: 20px 18px 8px; }
+
+  .conv-choix { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 18px 14px; min-height: 58px; align-content: flex-start; }
+  .conv-choix :global(button), .conv-choix :global(a) {
+    font: 560 0.92rem/1.25 var(--f-texte); text-align: left; text-decoration: none;
+    padding: 9px 14px; border-radius: 999px; cursor: pointer;
+    background: #fff; color: var(--ebene); border: 1px solid rgba(36, 24, 15, 0.18);
+    transition: border-color .25s, background-color .25s, transform .35s cubic-bezier(.22, .61, .36, 1);
+  }
+  .conv-choix :global(button:hover), .conv-choix :global(a:hover) { border-color: var(--soleil); background: var(--sable); transform: translateY(-2px); }
+  .conv-choix.en-attente > :global(*) { opacity: 0.35; pointer-events: none; transition: opacity .3s; }
+  .conv-choix :global(.secondaire) { background: transparent; color: var(--brun); border-style: dashed; }
+  .conv-choix :global(.choix-entre) { animation: choix-entre .45s cubic-bezier(.22, .61, .36, 1) both; }
+  @keyframes choix-entre { from { opacity: 0; transform: translateY(8px); } }
+
+  .conv-avis { margin: 0; padding: 10px 18px 14px; border-top: 1px solid var(--trait); font-size: 0.8rem; line-height: 1.4; color: var(--brun-doux, var(--texte-doux)); }
+
+  .conv-repli { margin: 0; }
+  .conv-repli div { padding: 16px 0; border-top: 1px solid var(--trait); }
+  .conv-repli dt { font-weight: 650; margin-bottom: 6px; }
+  .conv-repli dd { margin: 0; color: var(--texte-doux); }
+
+  @media (max-width: 520px) {
+    .conv-fenetre { border-radius: 18px; }
+    .conv-fil { height: clamp(320px, 56vh, 440px); padding-inline: 12px; }
+    .conv-choix { padding-inline: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .conv-choix :global(.choix-entre) { animation: none; }
+  }
+</style>
+
+<script>
+  import { Conversation } from "../scripts/conversation";
+
+  type Action = { libelle: string; lien: string };
+  type Echange = { id: string; question: string; reponses: string[]; action?: Action; suites: string[]; principale?: boolean };
+  type Donnees = { bonjour: string[]; autre: string; whatsapp: Action; recommencer: string; vous: string; echanges: Echange[] };
+
+  document.querySelectorAll<HTMLElement>(".conversation").forEach((racine) => {
+    const d = JSON.parse(racine.dataset.conversation ?? "{}") as Donnees;
+    const fenetre = racine.querySelector<HTMLElement>(".conv-fenetre")!;
+    const choix = racine.querySelector<HTMLElement>(".conv-choix")!;
+    const statut = racine.querySelector<HTMLElement>(".conv-statut")!;
+    const conv = new Conversation(racine.querySelector<HTMLElement>(".conv-fil")!, {
+      vous: d.vous,
+      onEcrit: (ecrit) => {
+        statut.textContent = ecrit ? statut.dataset.ecrit! : statut.dataset.statut!;
+        statut.classList.toggle("ecrit", ecrit);
+      },
+    });
+    const parId = new Map(d.echanges.map((e) => [e.id, e]));
+    const posees = new Set<string>();
+
+    fenetre.hidden = false;
+    racine.classList.add("active");
+
+    function bouton(texte: string, auClic: () => void, classe = "") {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = texte;
+      b.className = `choix-entre ${classe}`.trim();
+      b.addEventListener("click", auClic);
+      return b;
+    }
+
+    // Propositions : d'abord les suites logiques de la réponse, puis les autres questions principales.
+    function proposer(apres?: Echange) {
+      const ids = [...(apres?.suites ?? []), ...d.echanges.filter((e) => e.principale).map((e) => e.id)];
+      const restantes = [...new Set(ids)].filter((id) => !posees.has(id)).slice(0, apres ? 3 : 5);
+      const elements: HTMLElement[] = restantes.map((id) => bouton(parId.get(id)!.question, () => poser(parId.get(id)!)));
+      if (apres) {
+        elements.push(bouton(d.autre, () => window.dispatchEvent(new CustomEvent("assistant:ouvrir")), "secondaire"));
+        const wa = document.createElement("a");
+        wa.href = d.whatsapp.lien; wa.target = "_blank"; wa.rel = "noopener";
+        wa.textContent = d.whatsapp.libelle; wa.className = "choix-entre secondaire";
+        elements.push(wa);
+        if (!restantes.length) {
+          elements.push(bouton(d.recommencer, () => { posees.clear(); conv.vider(); accueillir(); }, "secondaire"));
+        }
+      }
+      elements.forEach((el, i) => (el.style.animationDelay = `${i * 60}ms`));
+      choix.replaceChildren(...elements);
+    }
+
+    async function poser(e: Echange) {
+      const avaitFocus = choix.contains(document.activeElement);
+      posees.add(e.id);
+      // Les propositions restent en place, grisées, le temps de la réponse (pas de saut de mise en page)
+      choix.classList.add("en-attente");
+      choix.querySelectorAll("button").forEach((b) => (b.disabled = true));
+      await conv.visiteur(e.question);
+      await conv.cabinet(e.reponses, e.action);
+      proposer(e);
+      choix.classList.remove("en-attente");
+      if (avaitFocus) choix.querySelector<HTMLElement>("button, a")?.focus({ preventScroll: true });
+    }
+
+    async function accueillir() {
+      choix.replaceChildren();
+      await conv.cabinet(d.bonjour);
+      proposer();
+    }
+
+    // La conversation commence quand la fenêtre arrive à l'écran
+    const observateur = new IntersectionObserver((entrees) => {
+      if (entrees.some((x) => x.isIntersecting)) { observateur.disconnect(); accueillir(); }
+    }, { threshold: 0.35 });
+    observateur.observe(fenetre);
+  });
+</script>

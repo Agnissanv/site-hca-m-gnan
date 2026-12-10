@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import CompteEnT from "../components/CompteEnT.astro";
+import ConversationFaq from "../components/ConversationFaq.astro";
 import { url, type Langue } from "../i18n";
 import { lien } from "../config";
 
@@ -55,14 +56,7 @@ const textes = {
     ],
     cabinetLien: "Découvrir le cabinet",
     questionsTitre: "Questions fréquentes",
-    questionsTexte: "Cliquez sur une question pour obtenir une première réponse de notre assistant. Pour votre cas précis, le cabinet vous répond directement.",
-    questions: [
-      "Qu'est-ce que la facture normalisée électronique (FNE) ?",
-      "Comment me mettre en règle avec la DGI et la CNPS ?",
-      "Quelles démarches pour créer mon entreprise ?",
-      "Comment éviter un redressement fiscal ?",
-      "Vos services sont-ils accessibles à une petite entreprise ?",
-    ],
+    questionsTexte: "Choisissez une question dans la conversation, le cabinet vous répond. Pour votre situation précise, parlons-en directement.",
     appelTitre: "Un dossier à nous confier ?",
     appelTexte: "Dites-nous en quelques lignes où en est votre comptabilité. Nous vous recontactons pour fixer un rendez-vous.",
     rdv: "Prendre rendez-vous",
@@ -101,14 +95,7 @@ const textes = {
     ],
     cabinetLien: "About the firm",
     questionsTitre: "Frequently asked questions",
-    questionsTexte: "Click a question to get a first answer from our assistant. For your own case, the firm will answer you directly.",
-    questions: [
-      "What is the standardised electronic invoice (FNE)?",
-      "How do I become compliant with the DGI and the CNPS?",
-      "What are the steps to set up my company?",
-      "How can I avoid a tax reassessment?",
-      "Are your services affordable for a small business?",
-    ],
+    questionsTexte: "Pick a question in the conversation and the firm will answer. For your own situation, let's talk directly.",
     appelTitre: "Have a file for us?",
     appelTexte: "Tell us in a few lines where your accounts stand. We'll get back to you to arrange a meeting.",
     rdv: "Book an appointment",
@@ -206,11 +193,7 @@ const textes = {
         <h2 id="titre-questions">{textes.questionsTitre}</h2>
         <p class="questions-texte" data-anim="monter">{textes.questionsTexte}</p>
       </div>
-      <ul class="liste-questions" data-anim="groupe">
-        {textes.questions.map((q) => (
-          <li><button type="button" data-question={q}>{q}</button></li>
-        ))}
-      </ul>
+      <ConversationFaq langue={langue} />
     </div>
   </section>
 
@@ -331,23 +314,9 @@ const textes = {
   }
 
   /* Questions */
-  .questions { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
+  .questions { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
   .questions h2 { margin-bottom: 16px; }
   .questions-texte { color: var(--texte-doux); max-width: 38ch; }
-  .liste-questions { list-style: none; margin: 0; padding: 0; }
-  .liste-questions li { border-top: 1px solid var(--trait); }
-  .liste-questions li:last-child { border-bottom: 1px solid var(--trait); }
-  .liste-questions button {
-    position: relative; width: 100%; padding: 18px 36px 18px 2px; background: none; border: 0; cursor: pointer; text-align: left;
-    font: 550 1.06rem/1.4 var(--f-texte); color: var(--ebene);
-    transition: color .3s, padding-left .45s cubic-bezier(.22, .61, .36, 1);
-  }
-  .liste-questions button::after {
-    content: "→"; position: absolute; right: 6px; top: 50%; translate: 0 -50%; color: var(--brun);
-    opacity: .35; transition: opacity .3s, transform .45s cubic-bezier(.22, .61, .36, 1);
-  }
-  .liste-questions button:hover { color: var(--brun); padding-left: 10px; }
-  .liste-questions button:hover::after { opacity: 1; transform: translateX(4px); }
 
   /* Appel final : un encadré sable, pas une bande pleine largeur de plus */
   .appel { padding-bottom: clamp(56px, 8vw, 104px); }
@@ -369,10 +338,3 @@ const textes = {
   }
 </style>
 
-<script>
-  document.querySelectorAll<HTMLButtonElement>("[data-question]").forEach((b) => {
-    b.addEventListener("click", () => {
-      window.dispatchEvent(new CustomEvent("assistant:demander", { detail: b.dataset.question }));
-    });
-  });
-</script>

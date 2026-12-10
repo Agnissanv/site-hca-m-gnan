@@ -178,3 +178,37 @@ main { overflow-x: clip; }
   @keyframes page-sortie { to { opacity: 0; transform: translateY(-12px); } }
   @keyframes page-entree { from { opacity: 0; transform: translateY(18px); } }
 }
+
+/* ---------- Conversation (FAQ et assistant, voir src/scripts/conversation.ts) ---------- */
+.conv-ligne { display: flex; margin-top: 4px; }
+.conv-ligne.conv-nouveau { margin-top: 14px; }
+.conv-ligne:first-child { margin-top: 0; }
+.conv-ligne-visiteur { justify-content: flex-end; }
+.bulle {
+  position: relative; max-width: 84%; padding: 9px 13px 6px; border-radius: 18px;
+  font-size: 0.98rem; line-height: 1.45; overflow-wrap: anywhere;
+  animation: bulle-entre .38s cubic-bezier(.22, .61, .36, 1) both;
+}
+.bulle p { margin: 0; }
+.bulle-cabinet { background: #fff; color: var(--ebene); border: 1px solid rgba(36, 24, 15, 0.08); box-shadow: 0 1px 2px rgba(36, 24, 15, 0.06); transform-origin: left bottom; }
+.bulle-visiteur { background: var(--ebene); color: var(--sable); transform-origin: right bottom; }
+.conv-nouveau .bulle-cabinet { border-top-left-radius: 6px; }
+.conv-nouveau .bulle-visiteur { border-top-right-radius: 6px; }
+.bulle-heure { display: block; margin-top: 2px; text-align: right; font-size: 0.7rem; line-height: 1; opacity: 0.55; font-variant-numeric: tabular-nums; }
+.bulle-action {
+  display: inline-flex; align-items: center; gap: 6px; margin: 9px 0 4px; padding: 8px 13px; border-radius: 999px;
+  background: var(--sable); color: var(--ebene); font: 650 0.9rem/1 var(--f-texte); text-decoration: none;
+  transition: background-color .25s;
+}
+.bulle-action::after { content: "→"; transition: transform .3s; }
+.bulle-action:hover { background: var(--soleil); color: var(--ebene); }
+.bulle-action:hover::after { transform: translateX(3px); }
+.frappe { display: inline-flex; gap: 5px; align-items: center; padding: 14px 16px; }
+.frappe span { width: 7px; height: 7px; border-radius: 50%; background: var(--brun-doux); animation: frappe 1.2s ease-in-out infinite; }
+.frappe span:nth-child(2) { animation-delay: .15s; }
+.frappe span:nth-child(3) { animation-delay: .3s; }
+@keyframes bulle-entre { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+@keyframes frappe { 0%, 60%, 100% { transform: translateY(0); opacity: .35; } 30% { transform: translateY(-4px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .bulle, .frappe span { animation: none; }
+}

@@ -133,13 +133,14 @@ const textes = {
         <p class="hero-chapeau">{textes.chapeau}</p>
       </div>
     </div>
+    <div class="defiler" aria-hidden="true"><span></span></div>
   </section>
 
   <section class="section-situations" aria-labelledby="titre-situations">
     <div class="conteneur">
       <div class="situations-tete">
         <h2 id="titre-situations">{textes.situationsTitre}</h2>
-        <p>{textes.situationsTexte}</p>
+        <p data-anim="monter">{textes.situationsTexte}</p>
       </div>
       <CompteEnT langue={langue} />
     </div>
@@ -149,8 +150,8 @@ const textes = {
     <div class="conteneur services-grille">
       <div class="services-intro">
         <h2 id="titre-services">{textes.servicesTitre}</h2>
-        <p>{textes.servicesTexte}</p>
-        <a class="lien-suite" href={url("services", langue)}>{textes.servicesLien}</a>
+        <p data-anim="monter">{textes.servicesTexte}</p>
+        <a class="lien-suite" data-anim="monter" href={url("services", langue)}>{textes.servicesLien}</a>
       </div>
       <ul class="services">
         {textes.services.map((s) => (
@@ -165,12 +166,13 @@ const textes = {
     </div>
   </section>
 
-  <section class="bande" aria-labelledby="titre-methode">
+  <section class="bande section-methode" aria-labelledby="titre-methode">
     <div class="conteneur">
       <h2 id="titre-methode" class="methode-titre">{textes.methodeTitre}</h2>
       <ol class="etapes">
-        {textes.etapes.map((e) => (
+        {textes.etapes.map((e, i) => (
           <li>
+            <span class="etape-num" aria-hidden="true">{i + 1}</span>
             <h3>{e.titre}</h3>
             <p>{e.texte}</p>
           </li>
@@ -179,13 +181,13 @@ const textes = {
     </div>
   </section>
 
-  <section class="bande bande-sombre" aria-labelledby="titre-cabinet">
+  <section class="bande bande-sombre section-cabinet" aria-labelledby="titre-cabinet">
     <div class="conteneur cabinet">
       <div>
         <h2 id="titre-cabinet">{textes.cabinetTitre}</h2>
-        <p class="cabinet-texte"><span class="provisoire">{textes.cabinetTexte}</span></p>
-        <p class="cabinet-note">{textes.confidentialite}</p>
-        <a class="lien-suite" href={url("cabinet", langue)}>{textes.cabinetLien}</a>
+        <p class="cabinet-texte" data-anim="monter"><span class="provisoire">{textes.cabinetTexte}</span></p>
+        <p class="cabinet-note" data-anim="monter">{textes.confidentialite}</p>
+        <a class="lien-suite" data-anim="monter" href={url("cabinet", langue)}>{textes.cabinetLien}</a>
       </div>
       <ul class="associes">
         {textes.equipe.map((m) => (
@@ -202,9 +204,9 @@ const textes = {
     <div class="conteneur questions">
       <div>
         <h2 id="titre-questions">{textes.questionsTitre}</h2>
-        <p class="questions-texte">{textes.questionsTexte}</p>
+        <p class="questions-texte" data-anim="monter">{textes.questionsTexte}</p>
       </div>
-      <ul class="liste-questions">
+      <ul class="liste-questions" data-anim="groupe">
         {textes.questions.map((q) => (
           <li><button type="button" data-question={q}>{q}</button></li>
         ))}
@@ -228,15 +230,20 @@ const textes = {
   .hero {
     position: relative; isolation: isolate; overflow: hidden;
     display: flex; align-items: flex-end;
-    min-height: min(86svh, 820px);
+    min-height: 100vh;
+    min-height: 100svh;
     margin-top: calc(-1 * var(--hauteur-entete));
     padding-top: var(--hauteur-entete);
     background: var(--ebene);
     color: var(--papier);
   }
   /* La mini version floutée (fond) s'affiche tout de suite, la grande photo la recouvre dès qu'elle arrive */
-  .hero-fond { position: absolute; inset: 0; z-index: -1; background-size: cover; background-position: 50% 58%; }
-  .hero-fond img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
+  .hero-fond {
+    position: absolute; inset: 0; z-index: -1; background-size: cover; background-position: 50% 58%;
+    clip-path: inset(0% 0% 0% 0% round 0px); /* point d'arrivée de l'ouverture en rideau */
+    will-change: transform, clip-path;
+  }
+  .hero-fond img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; will-change: transform; }
   .hero-fond::after {
     content: ""; position: absolute; inset: 0;
     /* Voile dense seulement sous le texte (bas et gauche) et sous l'en-tête : le bureau reste lisible */
@@ -251,7 +258,15 @@ const textes = {
     margin: 0; max-width: 56ch; font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.6;
     color: rgba(255, 255, 255, 0.9); text-shadow: 0 1px 12px rgba(36, 24, 15, 0.8);
   }
+  /* Invitation à défiler : un trait qui coule vers le bas */
+  .defiler { position: absolute; left: 50%; bottom: 22px; width: 1px; height: 52px; margin-left: -0.5px; overflow: hidden; background: rgba(255, 255, 255, 0.18); }
+  .defiler span { position: absolute; inset: 0; background: var(--soleil); transform: translateY(-100%); animation: couler 2.2s cubic-bezier(.65, 0, .35, 1) infinite; }
+  @keyframes couler { 0% { transform: translateY(-100%); } 55% { transform: translateY(0); } 100% { transform: translateY(100%); } }
+
   @media (max-width: 700px) {
+    .defiler { display: none; }
+    /* Laisse la place aux boutons WhatsApp et « Une question ? » sous le texte */
+    .hero-texte { padding-bottom: 88px; }
     /* Sur téléphone, la photo est recadrée en hauteur : on la centre sur la calculatrice et les graphiques */
     .hero-fond, .hero-fond img { object-position: 62% 50%; background-position: 62% 50%; }
   }
@@ -269,20 +284,27 @@ const textes = {
   .services-intro h2 { margin-bottom: 16px; }
   .services-intro p { color: var(--texte-doux); max-width: 34ch; margin-bottom: 22px; }
   .services { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
-  .services li { border-top: 1px solid rgba(36, 24, 15, 0.22); }
-  .services a { display: block; padding: 18px 0 20px; text-decoration: none; }
+  .services li { position: relative; }
+  .services li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: rgba(36, 24, 15, 0.22); transform-origin: left; transform: scaleX(var(--ligne, 1)); }
+  .services a { position: relative; display: block; padding: 18px 32px 20px 0; text-decoration: none; }
+  .services a::after {
+    content: "→"; position: absolute; right: 4px; top: 18px; color: var(--brun);
+    opacity: 0; transform: translateX(-10px); transition: opacity .35s, transform .45s cubic-bezier(.22, .61, .36, 1);
+  }
+  .services a:hover::after, .services a:focus-visible::after { opacity: 1; transform: none; }
   .services h3 { margin-bottom: 4px; }
   .services a:hover h3 { color: var(--brun); text-decoration: underline; text-decoration-color: var(--soleil); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .services p { margin: 0; font-size: 0.98rem; color: var(--texte-doux); }
 
   /* Méthode : quatre étapes reliées par une ligne, c'est un vrai enchaînement */
   .methode-titre { margin-bottom: clamp(28px, 4vw, 48px); }
-  .etapes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: etape; }
-  .etapes li { counter-increment: etape; position: relative; padding-top: 30px; border-top: 2px solid var(--ebene); }
-  .etapes li::before {
-    content: counter(etape); position: absolute; top: -15px; left: 0;
-    width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--soleil); color: var(--ebene); font: 700 0.9rem/1 var(--f-texte);
+  .section-methode { min-height: 0; }
+  .etapes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .etapes li { position: relative; padding-top: 34px; }
+  .etapes li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--ebene); transform-origin: left; transform: scaleX(var(--ligne, 1)); }
+  .etape-num {
+    position: absolute; top: -14px; left: 0; width: 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--soleil); color: var(--ebene); font: 700 0.9rem/1 var(--f-texte);
   }
   .etapes h3 { margin-bottom: 8px; }
   .etapes p { margin: 0; color: var(--texte-doux); font-size: 1rem; }
@@ -295,7 +317,12 @@ const textes = {
   .bande-sombre .lien-suite { color: var(--sable); }
   .bande-sombre .lien-suite:hover { color: #fff; }
   .associes { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
-  .associes li { display: flex; align-items: center; gap: 18px; padding: 18px; border-radius: var(--rayon); background: rgba(242, 230, 207, 0.07); line-height: 1.45; color: var(--sable-fonce); }
+  .associes li {
+    display: flex; align-items: center; gap: 18px; padding: 18px; border-radius: var(--rayon);
+    background: rgba(242, 230, 207, 0.07); line-height: 1.45; color: var(--sable-fonce);
+    transition: background-color .4s, transform .5s cubic-bezier(.22, .61, .36, 1);
+  }
+  .associes li:hover { background: rgba(242, 230, 207, 0.12); transform: translateY(-3px); }
   .associes strong { color: var(--papier); font-weight: 650; }
   .portrait {
     flex: none; width: 72px; height: 72px; border-radius: 50%;
@@ -311,14 +338,21 @@ const textes = {
   .liste-questions li { border-top: 1px solid var(--trait); }
   .liste-questions li:last-child { border-bottom: 1px solid var(--trait); }
   .liste-questions button {
-    width: 100%; padding: 18px 2px; background: none; border: 0; cursor: pointer; text-align: left;
+    position: relative; width: 100%; padding: 18px 36px 18px 2px; background: none; border: 0; cursor: pointer; text-align: left;
     font: 550 1.06rem/1.4 var(--f-texte); color: var(--ebene);
+    transition: color .3s, padding-left .45s cubic-bezier(.22, .61, .36, 1);
   }
-  .liste-questions button:hover { color: var(--brun); text-decoration: underline; text-decoration-color: var(--soleil); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .liste-questions button::after {
+    content: "→"; position: absolute; right: 6px; top: 50%; translate: 0 -50%; color: var(--brun);
+    opacity: .35; transition: opacity .3s, transform .45s cubic-bezier(.22, .61, .36, 1);
+  }
+  .liste-questions button:hover { color: var(--brun); padding-left: 10px; }
+  .liste-questions button:hover::after { opacity: 1; transform: translateX(4px); }
 
   /* Appel final : un encadré sable, pas une bande pleine largeur de plus */
   .appel { padding-bottom: clamp(56px, 8vw, 104px); }
   .appel-boite {
+    will-change: transform;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px;
     background: var(--sable); border-radius: 14px; padding: clamp(28px, 4vw, 48px);
   }

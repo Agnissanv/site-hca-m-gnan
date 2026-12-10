@@ -145,3 +145,36 @@ a.visuellement-cache:focus {
   content: ""; position: absolute; left: 2px; top: 1.45em; width: 8px; height: 8px;
   border-radius: 50%; background: var(--soleil);
 }
+
+/* ---------- Animations (voir src/scripts/animations.ts) ----------
+   Tant que le script n'a pas préparé les animations, les éléments à révéler restent invisibles.
+   ⚠ Garder cette liste en accord avec MONTER, GROUPES et les fonctions du script. */
+html.anim:not(.anim-pret) :is(
+  main h1, main h2,
+  [data-anim="monter"], .page-tete .chapeau, .page-tete .actions, .service-grille > div,
+  .deux-colonnes > p, .suite .actions, .appel .actions, .formulaire,
+  [data-anim="groupe"] > *, .pointage > *, .equipe > *, .sommaire > *, .moyens > *,
+  .hero-fond, .hero-chapeau, .services > li, .etapes > li, .associes > li, .situations, .horizon, .appel-boite
+),
+html.anim:not(.anim-pret) body.avec-photo :is(.entete .barre, .flottants) { visibility: hidden; }
+
+/* Défilement doux (Lenis, ordinateur) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Lignes des titres découpées par SplitText : le masque ne doit pas rogner les accents */
+.ligne-masque, main h1 > div, main h2 > div { padding-block: 0.06em; margin-block: -0.06em; }
+
+/* Les éléments qui attendent leur entrée hors du cadre ne doivent pas créer de défilement horizontal */
+main { overflow-x: clip; }
+
+/* Transition fondue entre les pages (navigateurs qui la gèrent ; sans effet ailleurs) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: 0.35s cubic-bezier(.4, 0, 1, 1) both page-sortie; }
+  ::view-transition-new(root) { animation: 0.55s cubic-bezier(.22, .61, .36, 1) both page-entree; }
+  @keyframes page-sortie { to { opacity: 0; transform: translateY(-12px); } }
+  @keyframes page-entree { from { opacity: 0; transform: translateY(18px); } }
+}

@@ -1,6 +1,7 @@
 ---
 // Les situations que le cabinet règle le plus souvent, d'après l'entretien avec M. Gnan (10/11/2026).
 // Le soleil du logo se lève derrière une ligne d'horizon, au-dessus du tableau.
+// Animation (lever du soleil au défilement, tracé de l'horizon) : src/scripts/animations.ts.
 // Refonte du 10/12/2026 : plus de « Débit / Crédit / Solde », de ratures ni de coches animées ;
 // un simple tableau à deux colonnes, la situation du client et ce que fait le cabinet.
 import type { Langue } from "../i18n";
@@ -48,19 +49,8 @@ const rayons = Array.from({ length: 9 }, (_, i) => {
     </g>
     <circle cx="100" cy="118" r="74" />
   </svg>
+  <span class="ligne"></span>
 </div>
-<script is:inline>
-  // Le soleil attend que la ligne d'horizon entre à l'écran pour se lever.
-  (function () {
-    var horizon = document.currentScript && document.currentScript.previousElementSibling;
-    if (!horizon || !("IntersectionObserver" in window)) return;
-    horizon.classList.add("en-attente");
-    var observateur = new IntersectionObserver(function (entrees) {
-      if (entrees[0].isIntersecting) { horizon.classList.remove("en-attente"); observateur.disconnect(); }
-    }, { threshold: 0.4 });
-    observateur.observe(horizon);
-  })();
-</script>
 
 <table class="situations">
   <thead>
@@ -75,14 +65,11 @@ const rayons = Array.from({ length: 9 }, (_, i) => {
 
 <style>
   /* Le soleil se lève derrière la ligne d'horizon */
-  .horizon { overflow: hidden; border-bottom: 2px solid var(--ebene); display: flex; justify-content: center; }
-  .soleil { width: clamp(140px, 17vw, 210px); height: auto; margin-bottom: -1px; animation: lever 1.6s cubic-bezier(.2,.7,.2,1) both; }
+  .horizon { position: relative; overflow: hidden; display: flex; justify-content: center; padding-bottom: 2px; }
+  .ligne { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ebene); }
+  .soleil { width: clamp(140px, 17vw, 210px); height: auto; overflow: hidden; }
   .soleil circle { fill: var(--soleil); }
   .soleil line { stroke: var(--soleil); stroke-width: 4; stroke-linecap: round; }
-  .rayons { animation: rayonner 1.2s ease-out .9s both; transform-origin: 100px 118px; }
-  @keyframes lever { from { transform: translateY(78%); } to { transform: translateY(0); } }
-  @keyframes rayonner { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
-  .horizon.en-attente .soleil, .horizon.en-attente .rayons { animation-play-state: paused; }
 
   .situations { width: 100%; border-collapse: collapse; table-layout: fixed; }
   .situations th {

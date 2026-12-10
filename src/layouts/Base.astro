@@ -43,6 +43,15 @@ const donneesStructurees = {
 <html lang={langue}>
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      // Animations : on prévient le CSS au plus tôt pour masquer les éléments à révéler
+      // (jamais si le visiteur a demandé moins d'animations). Filet de sécurité : tout
+      // redevient visible au bout de 4 s si le script d'animation ne s'est pas lancé.
+      if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        document.documentElement.classList.add("anim");
+        setTimeout(function () { document.documentElement.classList.add("anim-pret"); }, 4000);
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titreComplet}</title>
     <meta name="description" content={description} />
@@ -69,5 +78,6 @@ const donneesStructurees = {
     </main>
     <Pied langue={langue} />
     <Assistant langue={langue} />
+    <script>import "../scripts/animations";</script>
   </body>
 </html>

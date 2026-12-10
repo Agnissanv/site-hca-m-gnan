@@ -1,40 +1,36 @@
 ---
-// Signature du site : un compte en T dont la barre horizontale est la ligne d'horizon.
-// À gauche (débit) ce qui pèse sur les entreprises, à droite (crédit) ce que le cabinet règle.
-// Contenu tiré de l'entretien avec M. Gnan (difficultés de ses clients) et de son texte d'ambition.
+// Les situations que le cabinet règle le plus souvent, d'après l'entretien avec M. Gnan (10/11/2026).
+// Le soleil du logo se lève derrière une ligne d'horizon, au-dessus du tableau.
+// Refonte du 10/12/2026 : plus de « Débit / Crédit / Solde », de ratures ni de coches animées ;
+// un simple tableau à deux colonnes, la situation du client et ce que fait le cabinet.
 import type { Langue } from "../i18n";
 interface Props { langue: Langue }
 const { langue } = Astro.props;
 
 const textes = {
   fr: {
-    aria: "Ce qui vous pèse, et ce que nous réglons",
-    debit: "Débit", peines: "Ce qui vous pèse",
-    credit: "Crédit", reponses: "Ce que nous réglons",
-    solde: "Solde", conclusion: "Une entreprise en règle, qui avance.",
+    situation: "Votre situation",
+    action: "Ce que nous faisons",
     lignes: [
-      { peine: "Des pénalités pour déclarations en retard", reponse: "Vos déclarations DGI et CNPS déposées dans les délais" },
-      { peine: "La crainte d'un redressement ou d'une taxation d'office", reponse: "Un dossier fiscal tenu, prêt pour un contrôle" },
-      { peine: "Une comptabilité confiée à un prestataire peu fiable", reponse: "Une comptabilité régulière, conforme au SYSCOHADA" },
-      { peine: "Une trésorerie et une rentabilité difficiles à lire", reponse: "Des chiffres clairs pour décider et maîtriser vos charges" },
-      { peine: "La FNE et les logiciels comptables qui compliquent tout", reponse: "Des outils de gestion mis en place et maîtrisés" },
+      { situation: "Vous avez reçu des pénalités parce qu'une déclaration est partie en retard.", action: "Nous tenons le calendrier de vos déclarations DGI et CNPS et nous les déposons à temps." },
+      { situation: "L'administration vous notifie un redressement ou une taxation d'office.", action: "Nous reprenons votre dossier, rassemblons les justificatifs et vous accompagnons jusqu'au bout de la procédure." },
+      { situation: "Votre comptabilité a été confiée à quelqu'un qui n'a pas fait le travail.", action: "Nous remettons vos comptes à jour selon le SYSCOHADA, même avec plusieurs mois de retard." },
+      { situation: "Vous ne savez pas vraiment ce que votre activité rapporte, ni où part votre trésorerie.", action: "Chaque mois, vous recevez quelques chiffres clairs pour décider." },
+      { situation: "La facture normalisée électronique et le logiciel comptable vous font perdre du temps.", action: "Nous installons les outils et formons la personne qui s'en sert chez vous." },
     ],
   },
   en: {
-    aria: "What weighs on you, and what we resolve",
-    debit: "Debit", peines: "What weighs on you",
-    credit: "Credit", reponses: "What we resolve",
-    solde: "Balance", conclusion: "A business in good standing, moving forward.",
+    situation: "Your situation",
+    action: "What we do",
     lignes: [
-      { peine: "Penalties for late tax and social security returns", reponse: "Your DGI and CNPS returns filed on time" },
-      { peine: "The fear of a tax reassessment or an estimated assessment", reponse: "A well-kept tax file, ready for an audit" },
-      { peine: "Accounts entrusted to an unreliable provider", reponse: "Regular bookkeeping that complies with SYSCOHADA" },
-      { peine: "Cash flow and profitability that are hard to read", reponse: "Clear figures to make decisions and control your costs" },
-      { peine: "The FNE and accounting software that complicate everything", reponse: "Management tools set up and mastered" },
+      { situation: "You were fined because a return was filed late.", action: "We keep track of your DGI and CNPS deadlines and file your returns on time." },
+      { situation: "The tax office has issued a reassessment or an estimated assessment.", action: "We take over your file, gather the supporting documents and stay with you until the procedure is closed." },
+      { situation: "Your books were handed to someone who never did the work.", action: "We bring your accounts up to date under SYSCOHADA, even when they are several months behind." },
+      { situation: "You don't really know what your business earns, or where your cash goes.", action: "Every month, you receive a few clear figures to base your decisions on." },
+      { situation: "The electronic invoice (FNE) and your accounting software are eating up your time.", action: "We set up the tools and train the person who uses them in your company." },
     ],
   },
 }[langue];
-const lignes = textes.lignes;
 
 const rayons = Array.from({ length: 9 }, (_, i) => {
   const angle = Math.PI - (Math.PI * (i + 1)) / 10;
@@ -45,116 +41,64 @@ const rayons = Array.from({ length: 9 }, (_, i) => {
   };
 });
 ---
-<figure class="compte" aria-label={textes.aria}>
-  <div class="horizon" aria-hidden="true">
-    <svg class="soleil" viewBox="0 0 200 118" preserveAspectRatio="xMidYMax meet">
-      <g class="rayons">
-        {rayons.map((r) => <line x1={r.x1} y1={r.y1} x2={r.x2} y2={r.y2} />)}
-      </g>
-      <circle cx="100" cy="118" r="74" />
-    </svg>
-  </div>
-
-  <div class="tetes">
-    <p><span class="etiquette">{textes.debit}</span> {textes.peines}</p>
-    <p><span class="etiquette">{textes.credit}</span> {textes.reponses}</p>
-  </div>
-
-  <ul class="lignes">
-    {lignes.map((l, i) => (
-      <li style={`--i:${i}`}>
-        <span class="peine"><span class="barre">{l.peine}</span></span>
-        <span class="reponse">
-          <svg class="coche" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" /></svg>
-          {l.reponse}
-        </span>
-      </li>
-    ))}
-  </ul>
-
-  <figcaption class="solde">
-    <span class="etiquette">{textes.solde}</span>
-    <strong>{textes.conclusion}</strong>
-  </figcaption>
-</figure>
+<div class="horizon" aria-hidden="true">
+  <svg class="soleil" viewBox="0 0 200 118" preserveAspectRatio="xMidYMax meet">
+    <g class="rayons">
+      {rayons.map((r) => <line x1={r.x1} y1={r.y1} x2={r.x2} y2={r.y2} />)}
+    </g>
+    <circle cx="100" cy="118" r="74" />
+  </svg>
+</div>
 <script is:inline>
-  // Les animations (soleil, ratures, coches) attendent que le compte en T entre à l'écran.
+  // Le soleil attend que la ligne d'horizon entre à l'écran pour se lever.
   (function () {
-    var compte = document.currentScript && document.currentScript.previousElementSibling;
-    if (!compte || !("IntersectionObserver" in window)) return;
-    compte.classList.add("en-attente");
+    var horizon = document.currentScript && document.currentScript.previousElementSibling;
+    if (!horizon || !("IntersectionObserver" in window)) return;
+    horizon.classList.add("en-attente");
     var observateur = new IntersectionObserver(function (entrees) {
-      if (entrees[0].isIntersecting) { compte.classList.remove("en-attente"); observateur.disconnect(); }
-    }, { threshold: 0.3 });
-    observateur.observe(compte);
+      if (entrees[0].isIntersecting) { horizon.classList.remove("en-attente"); observateur.disconnect(); }
+    }, { threshold: 0.4 });
+    observateur.observe(horizon);
   })();
 </script>
 
-<style>
-  .compte { margin: 0; position: relative; }
+<table class="situations">
+  <thead>
+    <tr><th scope="col">{textes.situation}</th><th scope="col">{textes.action}</th></tr>
+  </thead>
+  <tbody>
+    {textes.lignes.map((l) => (
+      <tr><td>{l.situation}</td><td>{l.action}</td></tr>
+    ))}
+  </tbody>
+</table>
 
-  /* Le soleil se lève derrière la barre du T */
-  .horizon {
-    overflow: hidden;
-    border-bottom: 3px solid var(--ebene);
-    display: flex; justify-content: center;
-  }
-  .soleil { width: clamp(170px, 22vw, 260px); height: auto; margin-bottom: -1px; animation: lever 1.6s cubic-bezier(.2,.7,.2,1) both; }
+<style>
+  /* Le soleil se lève derrière la ligne d'horizon */
+  .horizon { overflow: hidden; border-bottom: 2px solid var(--ebene); display: flex; justify-content: center; }
+  .soleil { width: clamp(140px, 17vw, 210px); height: auto; margin-bottom: -1px; animation: lever 1.6s cubic-bezier(.2,.7,.2,1) both; }
   .soleil circle { fill: var(--soleil); }
   .soleil line { stroke: var(--soleil); stroke-width: 4; stroke-linecap: round; }
   .rayons { animation: rayonner 1.2s ease-out .9s both; transform-origin: 100px 118px; }
   @keyframes lever { from { transform: translateY(78%); } to { transform: translateY(0); } }
   @keyframes rayonner { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
+  .horizon.en-attente .soleil, .horizon.en-attente .rayons { animation-play-state: paused; }
 
-  .tetes, .lignes li { display: grid; grid-template-columns: 1fr 1fr; }
-  .tetes p { margin: 0; padding: 18px clamp(14px, 3vw, 36px) 12px; font: 680 1.15rem/1.2 var(--f-display); font-stretch: 90%; }
-  .tetes p:first-child { color: var(--brun); }
-  .tetes .etiquette { display: block; margin-bottom: 6px; }
-
-  .lignes { list-style: none; margin: 0; padding: 0; position: relative; }
-  /* Le pied du T */
-  .tetes { position: relative; }
-  .lignes::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; margin-left: -1.5px; background: var(--ebene); }
-  .tetes::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; margin-left: -1.5px; background: var(--ebene); }
-
-  .lignes li { border-top: 1px solid var(--trait); }
-  .peine, .reponse { padding: 16px clamp(14px, 3vw, 36px); font-size: 1.05rem; line-height: 1.45; }
-  .peine { color: var(--brun-doux); }
-  .barre {
-    background: linear-gradient(var(--olive), var(--olive)) no-repeat 0 58% / 0% 1.5px;
-    animation: rayer .7s ease-out both;
-    animation-delay: calc(1.3s + var(--i) * .22s);
+  .situations { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .situations th {
+    text-align: left; font: 650 0.95rem/1.3 var(--f-texte); color: var(--brun);
+    padding: 18px 28px 12px 0;
   }
-  .reponse { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; }
-  .coche { flex: none; width: 22px; height: 22px; margin-top: 2px; }
-  .coche path { fill: none; stroke: var(--olive); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 26; stroke-dashoffset: 26; animation: cocher .5s ease-out both; animation-delay: calc(1.5s + var(--i) * .22s); }
-  @keyframes rayer { to { background-size: 100% 1.5px; } }
-  @keyframes cocher { to { stroke-dashoffset: 0; } }
-
-  .solde {
-    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px;
-    border-top: 3px double var(--ebene);
-    border-bottom: 3px double var(--ebene);
-    margin-top: 0; padding: 16px clamp(14px, 3vw, 36px);
-  }
-  .solde strong { font: 720 clamp(1.25rem, 2.4vw, 1.7rem)/1.2 var(--f-display); font-stretch: 88%; }
-
-  .compte.en-attente .soleil,
-  .compte.en-attente .rayons,
-  .compte.en-attente .barre,
-  .compte.en-attente .coche path { animation-play-state: paused; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .barre { background-size: 100% 1.5px; }
-    .coche path { stroke-dashoffset: 0; }
-  }
+  .situations td { vertical-align: top; padding: 18px 28px 18px 0; border-top: 1px solid var(--trait); line-height: 1.55; }
+  .situations th + th, .situations td + td { padding-left: 28px; border-left: 1px solid var(--trait); }
+  .situations td:first-child { color: var(--texte-doux); }
+  .situations td + td { font-weight: 550; }
 
   @media (max-width: 720px) {
-    .tetes { display: none; }
-    .lignes::before { display: none; }
-    .lignes li { grid-template-columns: 1fr; }
-    .peine { padding: 14px 4px 2px; font-size: 0.95rem; }
-    .reponse { padding: 4px 4px 14px; }
-    .solde { padding-inline: 4px; }
+    .situations thead { display: none; }
+    .situations, .situations tbody, .situations tr, .situations td { display: block; }
+    .situations tr { padding: 16px 0; border-top: 1px solid var(--trait); }
+    .situations td, .situations td + td { padding: 0; border: 0; }
+    .situations td + td { margin-top: 8px; padding-left: 14px; border-left: 3px solid var(--soleil); }
   }
 </style>

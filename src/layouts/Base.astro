@@ -1,9 +1,6 @@
 ---
-import "@fontsource-variable/bricolage-grotesque/standard.css";
-import "@fontsource-variable/source-serif-4/standard.css";
-import "@fontsource-variable/source-serif-4/standard-italic.css";
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource-variable/libre-franklin/wght.css";
+import "@fontsource-variable/libre-franklin/wght-italic.css";
 import "../styles/global.css";
 import Entete from "../components/Entete.astro";
 import Pied from "../components/Pied.astro";
@@ -53,7 +50,7 @@ const donneesStructurees = {
     {versions.map((v) => <link rel="alternate" hreflang={v.langue} href={v.href} />)}
     <link rel="alternate" hreflang="x-default" href={versions[0].href} />
     {(!indexer || apercu) && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content="#F2E6CF" />
+    <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" type="image/png" href={lien("/img/embleme-hca.png")} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={langue === "fr" ? "fr_CI" : "en_GB"} />
@@ -62,7 +59,7 @@ const donneesStructurees = {
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(lien("/img/logo-hca.jpg"), Astro.site)} />
     <script type="application/ld+json" set:html={JSON.stringify(donneesStructurees)} />
-    {heroPhoto && <link rel="preconnect" href="https://images.unsplash.com" />}
+    {heroPhoto && <link rel="preload" as="image" href={lien("/img/hero/bureau-comptable-2000.webp")} imagesrcset={[800, 1200, 1600, 2000, 2600].map((w) => `${lien(`/img/hero/bureau-comptable-${w}.webp`)} ${w}w`).join(", ")} imagesizes="100vw" fetchpriority="high" />}
   </head>
   <body class={heroPhoto ? "avec-photo" : undefined}>
     <a class="visuellement-cache" href="#contenu">{t.allerContenu}</a>

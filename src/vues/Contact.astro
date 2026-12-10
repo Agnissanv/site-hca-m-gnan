@@ -16,13 +16,13 @@ const textes = {
     titre: "Contact et rendez-vous",
     description: "Contactez le cabinet Horizon Comptable Afrique à Abidjan : rendez-vous, WhatsApp ou formulaire. Réponse rapide.",
     etiquette: "Contact",
-    titrePage: "Parlons de votre situation.",
-    chapeau: "Une question, un retard de déclarations, un projet de création : écrivez-nous, nous revenons vers vous rapidement.",
+    titrePage: "Contact et rendez-vous",
+    chapeau: "Pour une question, des déclarations en retard ou un projet de création d'entreprise, écrivez-nous. Nous revenons vers vous rapidement.",
     moyensAria: "Nous joindre directement",
     whatsapp: "WhatsApp et téléphone",
     email: "Par e-mail",
     rencontrer: "Où nous rencontrer",
-    rencontrerTexte: "Abidjan, et partout en Côte d'Ivoire : en rendez-vous, par téléphone ou en visioconférence.",
+    rencontrerTexte: "À Abidjan et partout en Côte d'Ivoire, en rendez-vous, par téléphone ou en visioconférence.",
     demande: "Votre demande",
     poserQuestion: "Poser une question",
     demanderRdv: "Demander un rendez-vous",
@@ -61,13 +61,13 @@ const textes = {
     titre: "Contact and appointments",
     description: "Contact Horizon Comptable Afrique in Abidjan: appointment, WhatsApp or contact form. Quick reply.",
     etiquette: "Contact",
-    titrePage: "Let's talk about your situation.",
-    chapeau: "A question, overdue returns, a plan to set up a company: write to us and we will get back to you quickly.",
+    titrePage: "Contact and appointments",
+    chapeau: "For a question, overdue returns or a plan to set up a company, write to us. We will get back to you quickly.",
     moyensAria: "Reach us directly",
     whatsapp: "WhatsApp and phone",
     email: "By email",
     rencontrer: "Where to meet us",
-    rencontrerTexte: "Abidjan and anywhere in Côte d'Ivoire: in person, by phone or by video call.",
+    rencontrerTexte: "In Abidjan and anywhere in Côte d'Ivoire, in person, by phone or by video call.",
     demande: "Your request",
     poserQuestion: "Ask a question",
     demanderRdv: "Request an appointment",
@@ -108,7 +108,6 @@ const t = ui[langue];
 <Base titre={textes.titre} description={textes.description} langue={langue} page="contact">
   <section class="page-tete">
     <div class="conteneur">
-      <p class="etiquette">{textes.etiquette}</p>
       <h1>{textes.titrePage}</h1>
       <p class="chapeau">{textes.chapeau}</p>
     </div>
@@ -200,11 +199,11 @@ const t = ui[langue];
   .moyen { border-top: 3px solid var(--ebene); padding-top: 16px; }
   .moyen .etiquette { margin-bottom: 12px; }
   .moyen p { margin: 0; }
-  .detail { font: 500 1rem/1.4 var(--f-mono); display: inline-block; margin-top: 12px; }
+  .detail { font: 550 1.05rem/1.4 var(--f-texte); display: inline-block; margin-top: 12px; }
 
   .formulaire { background: var(--papier); border-radius: 16px; padding: clamp(22px, 4vw, 40px); display: grid; gap: 22px; }
   .type { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  .type legend { font: 500 0.75rem/1.4 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--brun); margin-bottom: 12px; }
+  .type legend { font: 650 0.95rem/1.4 var(--f-texte); color: var(--brun); margin-bottom: 12px; }
   .type label {
     display: flex; gap: 10px; align-items: center; cursor: pointer;
     font: 600 1rem/1 var(--f-display); padding: 14px 16px; border: 1.5px solid var(--trait); border-radius: var(--rayon); background: #fff;

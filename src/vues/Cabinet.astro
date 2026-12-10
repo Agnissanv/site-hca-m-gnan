@@ -12,11 +12,11 @@ const textes = {
     titre: "Le cabinet",
     description: "Horizon Comptable Afrique accompagne les entrepreneurs de Côte d'Ivoire dans la bonne gestion de leur activité : comptabilité SYSCOHADA, fiscalité, social et conseil.",
     etiquette: "Le cabinet",
-    titrePage: "Mettre de l'ordre dans vos comptes, et rester à vos côtés.",
-    chapeau: "Notre ambition : accompagner les entrepreneurs dans la bonne gestion de leurs activités, sécuriser leur situation financière et fiscale et contribuer durablement à leur croissance.",
+    titrePage: "Le cabinet",
+    chapeau: "Notre ambition est d'accompagner les entrepreneurs dans la bonne gestion de leurs activités, de sécuriser leur situation financière et fiscale et de contribuer durablement à leur croissance.",
     projetEtiquette: "Notre projet",
     projetTitre: "Ce que nous voulons pour chaque entreprise accompagnée",
-    projetTexte: "Particuliers, entrepreneurs, PME : chacun mérite des comptes justes et une administration qui ne fait plus peur.",
+    projetTexte: "Particulier, entrepreneur ou PME, chacun mérite des comptes justes et une administration qui ne fait plus peur.",
     objectifs: [
       "Tenir une comptabilité fiable, régulière et conforme aux normes SYSCOHADA.",
       "Respecter leurs obligations fiscales et sociales et éviter les pénalités.",
@@ -40,11 +40,11 @@ const textes = {
     titre: "The firm",
     description: "Horizon Comptable Afrique helps entrepreneurs in Côte d'Ivoire manage their business well: SYSCOHADA accounting, tax, payroll and advisory.",
     etiquette: "The firm",
-    titrePage: "Putting your accounts in order, and staying by your side.",
-    chapeau: "Our ambition: to support entrepreneurs in managing their business well, to secure their financial and tax position, and to contribute lastingly to their growth.",
+    titrePage: "The firm",
+    chapeau: "Our ambition is to help entrepreneurs manage their business well, to secure their financial and tax position and to contribute lastingly to their growth.",
     projetEtiquette: "Our mission",
     projetTitre: "What we want for every business we support",
-    projetTexte: "Individuals, entrepreneurs, SMEs: everyone deserves accurate accounts and a tax administration that no longer feels intimidating.",
+    projetTexte: "Individual, entrepreneur or SME, everyone deserves accurate accounts and a tax administration that no longer feels intimidating.",
     objectifs: [
       "Keep reliable, regular accounts that comply with SYSCOHADA standards.",
       "Meet their tax and social security obligations and avoid penalties.",
@@ -69,7 +69,6 @@ const textes = {
 <Base titre={textes.titre} description={textes.description} langue={langue} page="cabinet">
   <section class="page-tete">
     <div class="conteneur">
-      <p class="etiquette">{textes.etiquette}</p>
       <h1>{textes.titrePage}</h1>
       <p class="chapeau">{textes.chapeau}</p>
     </div>
@@ -78,7 +77,6 @@ const textes = {
   <section class="bande" aria-labelledby="titre-projet">
     <div class="conteneur deux-colonnes">
       <div class="entete-section">
-        <p class="etiquette">{textes.projetEtiquette}</p>
         <h2 id="titre-projet">{textes.projetTitre}</h2>
         <p>{textes.projetTexte}</p>
       </div>
@@ -91,7 +89,6 @@ const textes = {
   <section class="bande bande-claire" aria-labelledby="titre-equipe">
     <div class="conteneur">
       <div class="entete-section">
-        <p class="etiquette">{textes.equipeEtiquette}</p>
         <h2 id="titre-equipe">{textes.equipeTitre}</h2>
         <p class="provisoire" style="display:inline-block">{textes.experience}</p>
       </div>
@@ -125,12 +122,12 @@ const textes = {
   .pointage { border-bottom: 1px solid var(--trait); font-size: 1.1rem; }
 
   .equipe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); gap: 28px; }
-  .equipe li { display: flex; gap: 20px; align-items: center; background: var(--papier); padding: 22px; border-radius: 14px; }
+  .equipe li { display: flex; gap: 20px; align-items: center; background: var(--fond); padding: 22px; border-radius: var(--rayon); }
   .portrait {
     flex: none; width: 96px; height: 96px; border-radius: 50%;
     display: grid; place-items: center;
-    background: radial-gradient(circle at 50% 120%, var(--soleil) 0 55%, var(--sable-fonce) 56%);
-    font: 760 1.8rem/1 var(--f-display); color: var(--brun);
+    background: var(--sable);
+    font: 700 1.6rem/1 var(--f-display); color: var(--brun);
   }
   .equipe h3 { margin-bottom: 4px; }
   .equipe p { margin: 0; color: var(--brun); }

@@ -1,0 +1,23 @@
+---
+// Page servie pour toute adresse inexistante (Cloudflare Pages renvoie alors le code 404).
+import Base from "../layouts/Base.astro";
+import { url } from "../i18n";
+---
+<Base titre="Page introuvable" description="Cette page n'existe pas ou a été déplacée." langue="fr" page="contact" indexer={false}>
+  <section class="page-tete">
+    <div class="conteneur">
+      <h1>Cette page est introuvable</h1>
+      <p class="chapeau">L'adresse a peut-être changé. Revenez à l'accueil ou écrivez-nous directement.</p>
+      <div class="actions">
+        <a class="bouton bouton-plein" href={url("accueil", "fr")}>Retour à l'accueil</a>
+        <a class="bouton bouton-contour" href={url("contact", "fr")}>Contacter le cabinet</a>
+      </div>
+      <p lang="en" class="anglais">Page not found. <a href={url("accueil", "en")}>Go to the English homepage</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .actions { margin-top: 28px; }
+  .anglais { margin: 28px 0 0; color: var(--texte-doux); }
+</style>

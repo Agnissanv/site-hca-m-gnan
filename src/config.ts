@@ -12,7 +12,7 @@ export const cabinet = {
   whatsapp: "2250708094521",
   telephone: "+225 07 08 09 45 21",
   numeroProvisoire: false,
-  // PROVISOIRE : pages créées par Code A-Z au démarrage du projet.
+  // Réseaux : à renseigner (adresse complète https://…) quand les pages seront créées ; masqués dans le pied de page tant que "#".
   facebook: "#",
   linkedin: "#",
   legal: {

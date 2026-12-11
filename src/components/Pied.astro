@@ -6,6 +6,10 @@ interface Props { langue: Langue }
 const { langue } = Astro.props;
 const t = ui[langue];
 const annee = new Date().getFullYear();
+const reseaux = [
+  { nom: "LinkedIn", href: cabinet.linkedin },
+  { nom: "Facebook", href: cabinet.facebook },
+].filter((r) => r.href.startsWith("http"));
 ---
 <footer class="pied">
   <div class="conteneur grille">
@@ -37,13 +41,15 @@ const annee = new Date().getFullYear();
       </ul>
     </div>
 
-    <div>
-      <p class="etiquette">{t.nousSuivre}</p>
-      <ul>
-        <li><a href={cabinet.linkedin}>LinkedIn</a></li>
-        <li><a href={cabinet.facebook}>Facebook</a></li>
-      </ul>
-    </div>
+    {/* Réseaux affichés seulement quand les pages existent (adresse renseignée dans config.ts) */}
+    {reseaux.length > 0 && (
+      <div>
+        <p class="etiquette">{t.nousSuivre}</p>
+        <ul>
+          {reseaux.map((r) => <li><a href={r.href} target="_blank" rel="noopener">{r.nom}</a></li>)}
+        </ul>
+      </div>
+    )}
   </div>
   <div class="conteneur bas">
     <p>© {annee} {cabinet.raisonSociale} · RCCM {cabinet.legal.rccm}</p>

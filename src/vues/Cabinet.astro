@@ -79,7 +79,7 @@ const textes = {
     <div class="conteneur deux-colonnes">
       <div class="entete-section">
         <h2 id="titre-projet">{textes.projetTitre}</h2>
-        <p>{textes.projetTexte}</p>
+        <p data-anim="monter">{textes.projetTexte}</p>
       </div>
       <ul class="pointage">
         {textes.objectifs.map((o) => <li>{o}</li>)}
@@ -91,7 +91,7 @@ const textes = {
     <div class="conteneur">
       <div class="entete-section">
         <h2 id="titre-equipe">{textes.equipeTitre}</h2>
-        <p>{textes.experience}</p>
+        <p data-anim="monter">{textes.experience}</p>
       </div>
       <ul class="equipe">
         {textes.equipe.map((m) => (

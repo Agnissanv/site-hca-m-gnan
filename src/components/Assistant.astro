@@ -47,7 +47,9 @@ const a = t.assistant;
 </section>
 
 <style>
-  .flottants { position: fixed; right: 18px; bottom: 18px; z-index: 50; display: grid; gap: 10px; justify-items: end; }
+  .flottants { position: fixed; right: 18px; bottom: 18px; z-index: 50; display: grid; gap: 10px; justify-items: end;
+    /* Remontent au-dessus de la dernière ligne du pied de page (signature) quand elle arrive à l'écran */
+    translate: 0 calc(-1 * var(--leve, 0px)); }
   .pastille {
     display: inline-flex; align-items: center; gap: 9px;
     font: 620 0.98rem/1 var(--f-display); padding: 13px 18px; border-radius: 999px; border: 0; cursor: pointer;
@@ -60,7 +62,7 @@ const a = t.assistant;
   .pastille-wa:hover { color: var(--papier); }
   .pastille-wa svg path { fill: none; stroke: var(--papier); stroke-width: 1.8; stroke-linejoin: round; }
   .pastille-wa svg .combine { fill: var(--papier); stroke: none; }
-  .pastille-assistant { background: var(--ebene); color: var(--sable); }
+  .pastille-assistant { background: var(--ebene); color: var(--sable); outline: 1px solid rgba(242, 230, 207, 0.28); outline-offset: -1px; }
   .icone-assistant { width: 20px; height: 20px; fill: none; stroke: var(--soleil); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .pastille-assistant[aria-expanded="true"] { visibility: hidden; }
 
@@ -269,7 +271,17 @@ const a = t.assistant;
   const DELAI_VEILLE = 3000; // ms sans activité avant la veille
   let minuterie = 0;
 
-  const majHaut = () => { haut.hidden = window.scrollY < SEUIL_HAUT; };
+  const basDePage = document.querySelector<HTMLElement>(".pied .bas");
+  const majHaut = () => {
+    haut.hidden = window.scrollY < SEUIL_HAUT;
+    // Libère la dernière ligne du pied de page (copyright, signature Code A-Z) : les boutons
+    // remontent juste au-dessus d'elle au lieu de la recouvrir.
+    if (basDePage) {
+      const recouvre = window.innerHeight - basDePage.getBoundingClientRect().top;
+      groupe.style.setProperty("--leve", `${Math.max(0, Math.round(recouvre))}px`);
+    }
+  };
+  window.addEventListener("resize", majHaut, { passive: true });
 
   function reveiller() {
     groupe.classList.remove("veille");

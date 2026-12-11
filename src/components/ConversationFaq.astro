@@ -253,7 +253,7 @@ const donnees = {
 </div>
 
 <style>
-  .conversation { width: 100%; }
+  .conversation { width: 100%; min-width: 0; }
   .conversation.active .conv-repli { display: none; }
 
   .conv-fenetre {
@@ -294,8 +294,15 @@ const donnees = {
 
   @media (max-width: 520px) {
     .conv-fenetre { border-radius: 18px; }
-    .conv-fil { height: clamp(320px, 56vh, 440px); padding-inline: 12px; }
-    .conv-choix { padding-inline: 12px; }
+    /* Téléphone : fenêtre plus courte, et le défilement de la page reprend la main en bout de fil */
+    .conv-fil { height: clamp(230px, 34vh, 280px); padding-inline: 12px; overscroll-behavior: auto; }
+    /* Questions proposées sur une seule ligne, qui défile de côté */
+    .conv-choix {
+      flex-wrap: nowrap; overflow-x: auto; min-height: 0; padding-inline: 12px; scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent);
+    }
+    .conv-choix::-webkit-scrollbar { display: none; }
+    .conv-choix > :global(*) { flex: none; white-space: nowrap; }
   }
   @media (prefers-reduced-motion: reduce) {
     .conv-choix :global(.choix-entre) { animation: none; }

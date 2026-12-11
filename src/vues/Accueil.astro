@@ -168,6 +168,10 @@ const textes = {
     </div>
   </section>
 
+  <div class="conteneur bandeau-photo" data-anim="monter">
+    <img src={lien("/img/services/reunion-1400.webp")} srcset={`${lien("/img/services/reunion-800.webp")} 800w, ${lien("/img/services/reunion-1400.webp")} 1400w, ${lien("/img/services/reunion-2000.webp")} 2000w`} sizes="(max-width: 1240px) 92vw, 1180px" width="2000" height="857" alt="" loading="lazy" decoding="async" />
+  </div>
+
   <section class="bande bande-sombre section-cabinet" aria-labelledby="titre-cabinet">
     <div class="conteneur cabinet">
       <div>
@@ -282,6 +286,9 @@ const textes = {
   /* Méthode : quatre étapes reliées par une ligne, c'est un vrai enchaînement */
   .methode-titre { margin-bottom: clamp(28px, 4vw, 48px); }
   .section-methode { min-height: 0; }
+  /* Photo de réunion entre la méthode et le cabinet */
+  .bandeau-photo { margin-bottom: clamp(48px, 7vw, 96px); }
+  .bandeau-photo img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; min-height: 220px; object-fit: cover; border-radius: 22px; background: var(--sable-fonce); box-shadow: 0 24px 50px -30px rgba(36, 24, 15, 0.5); }
   .etapes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
   .etapes li { position: relative; padding-top: 34px; }
   .etapes li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--ebene); transform-origin: left; transform: scaleX(var(--ligne, 1)); }
@@ -315,6 +322,7 @@ const textes = {
 
   /* Questions */
   .questions { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
+  .questions > * { min-width: 0; }
   .questions h2 { margin-bottom: 16px; }
   .questions-texte { color: var(--texte-doux); max-width: 38ch; }
 

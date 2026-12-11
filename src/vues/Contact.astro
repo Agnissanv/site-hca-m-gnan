@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { cabinet, lienWhatsApp } from "../config";
+import { cabinet, lien, lienWhatsApp } from "../config";
 import { ui, url, type Langue } from "../i18n";
 
 interface Props { langue: Langue }
@@ -142,6 +142,7 @@ const t = ui[langue];
           <p class="etiquette">{textes.rencontrer}</p>
           <p>{textes.rencontrerTexte}</p>
         </div>
+        <figure class="photo-illustration"><img src={lien(`/img/services/contact-640.webp`)} srcset={`${lien(`/img/services/contact-640.webp`)} 640w, ${lien(`/img/services/contact-1100.webp`)} 1100w`} sizes="(max-width: 860px) 92vw, 34vw" width="1100" height="733" alt="" loading="lazy" decoding="async" /></figure>
       </aside>
 
       <form id="rendez-vous" class="formulaire" novalidate data-messages={JSON.stringify(textes.messages)}>

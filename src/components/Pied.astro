@@ -58,7 +58,9 @@ const reseaux = [
 </footer>
 
 <style>
-  .pied { background: var(--ebene); color: var(--sable); padding-top: 72px; }
+  .pied { background: var(--ebene); color: var(--sable); padding-top: 72px; position: relative; }
+  /* Bordure de pagne kita en haut du pied de page */
+  .pied::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: var(--motif-kita) repeat-x left center / auto 14px; }
   .grille { display: grid; grid-template-columns: 1.6fr 1fr 1fr 0.8fr; gap: 40px; padding-bottom: 56px; }
   .marque { display: flex; gap: 14px; align-items: center; margin-bottom: 18px; }
   .marque img { width: 64px; height: auto; }

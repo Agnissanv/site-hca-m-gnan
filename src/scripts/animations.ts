@@ -120,17 +120,15 @@ function services() {
     .from(elements.map((li) => li.firstElementChild), { y: 22, autoAlpha: 0, duration: 0.8, ease: "power3.out", stagger: 0.08 }, 0.25);
 }
 
-/* ---------- Méthode : sur ordinateur, la section reste en place pendant que les étapes se tracent ---------- */
-function methode(petit: boolean) {
+/* ---------- Méthode : les 4 étapes apparaissent ensemble, en cascade rapide, dès qu'elles arrivent à l'écran ---------- */
+function methode(_petit: boolean) {
   const section = document.querySelector<HTMLElement>(".section-methode");
   if (!section) return;
   const etapes = gsap.utils.toArray<HTMLElement>(".etapes li");
-  const tl = petit
-    ? gsap.timeline({ scrollTrigger: declencheur(section.querySelector(".etapes")!, "top 85%") })
-    : gsap.timeline({ scrollTrigger: { trigger: section, start: "top top", end: "+=120%", pin: true, scrub: 0.8 } });
+  const tl = gsap.timeline({ scrollTrigger: declencheur(section.querySelector(".etapes")!, "top 85%") });
   etapes.forEach((li, i) => {
-    const t = petit ? i * 0.18 : i;
-    tl.from(li, { "--ligne": 0, duration: 0.9, ease: petit ? "power3.inOut" : "none" }, t)
+    const t = i * 0.12;
+    tl.from(li, { "--ligne": 0, duration: 0.8, ease: "power3.inOut" }, t)
       .from(li.querySelector(".etape-num"), { scale: 0, duration: 0.5, ease: "back.out(2)" }, t)
       .from(li.querySelectorAll("h3, p"), { y: 24, autoAlpha: 0, duration: 0.7, ease: "power3.out", stagger: 0.08 }, t + 0.2);
   });

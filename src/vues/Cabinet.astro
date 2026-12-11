@@ -6,7 +6,8 @@ interface Props { langue: Langue }
 const { langue } = Astro.props;
 
 // Texte d'ambition et objectifs fournis par M. Gnan (13/11/2026).
-// PROVISOIRE : noms d'après la DFE, fonctions et photos à confirmer par le client.
+// Fonctions, parcours et expérience des associés : fournis par M. Gnan (11/12/2026).
+// PROVISOIRE : photos des associés (initiales en attendant).
 const textes = {
   fr: {
     titre: "Le cabinet",
@@ -27,10 +28,10 @@ const textes = {
     ],
     equipeEtiquette: "L'équipe",
     equipeTitre: "Les associés",
-    experience: "Plus de 20 ans d'expérience cumulée au service des entreprises.",
+    experience: "Plus de 32 ans d'expérience cumulée au service des entreprises.",
     equipe: [
-      { initiales: "JG", nom: "Joël GNAN", fonction: "Gérant, comptable associé" },
-      { initiales: "PM", nom: "Paul M'BODI ASSOMA", fonction: "Associé" },
+      { initiales: "JG", nom: "Joël GNAN", fonction: "Gérant associé", parcours: "Diplômé du DSCG. Spécialiste de la structuration financière et de la recherche de financement, plus de 9 ans d'expérience." },
+      { initiales: "PM", nom: "Paul M'BODI ASSOMA", fonction: "Associé, expert-comptable", parcours: "Inscrit au Tableau de l'Ordre des Experts-Comptables et Comptables Agréés de Côte d'Ivoire (OECCI) depuis 1994, matricule 94.0019.1.12.L." },
     ],
     suiteTitre: "Faisons connaissance.",
     rdv: "Prendre rendez-vous",
@@ -55,10 +56,10 @@ const textes = {
     ],
     equipeEtiquette: "The team",
     equipeTitre: "The partners",
-    experience: "Over 20 years of combined experience serving businesses.",
+    experience: "Over 32 years of combined experience serving businesses.",
     equipe: [
-      { initiales: "JG", nom: "Joël GNAN", fonction: "Managing Partner, accountant" },
-      { initiales: "PM", nom: "Paul M'BODI ASSOMA", fonction: "Partner" },
+      { initiales: "JG", nom: "Joël GNAN", fonction: "Managing Partner", parcours: "Holder of the DSCG (French higher diploma in accounting and management). Specialist in financial structuring and fundraising, with over 9 years of experience." },
+      { initiales: "PM", nom: "Paul M'BODI ASSOMA", fonction: "Partner, chartered accountant", parcours: "Registered with the Order of Chartered Accountants of Côte d'Ivoire (OECCI) since 1994, registration no. 94.0019.1.12.L." },
     ],
     suiteTitre: "Let's get acquainted.",
     rdv: "Book an appointment",
@@ -90,15 +91,16 @@ const textes = {
     <div class="conteneur">
       <div class="entete-section">
         <h2 id="titre-equipe">{textes.equipeTitre}</h2>
-        <p class="provisoire" style="display:inline-block">{textes.experience}</p>
+        <p>{textes.experience}</p>
       </div>
       <ul class="equipe">
         {textes.equipe.map((m) => (
-          <li class="provisoire">
+          <li>
             <span class="portrait" aria-hidden="true">{m.initiales}</span>
             <div>
               <h3>{m.nom}</h3>
-              <p>{m.fonction}</p>
+              <p class="fonction">{m.fonction}</p>
+              <p class="parcours">{m.parcours}</p>
             </div>
           </li>
         ))}
@@ -122,7 +124,7 @@ const textes = {
   .pointage { border-bottom: 1px solid var(--trait); font-size: 1.1rem; }
 
   .equipe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); gap: 28px; }
-  .equipe li { display: flex; gap: 20px; align-items: center; background: var(--fond); padding: 22px; border-radius: var(--rayon); }
+  .equipe li { display: flex; gap: 20px; align-items: flex-start; background: var(--fond); padding: 22px; border-radius: var(--rayon); }
   .portrait {
     flex: none; width: 96px; height: 96px; border-radius: 50%;
     display: grid; place-items: center;
@@ -130,7 +132,9 @@ const textes = {
     font: 700 1.6rem/1 var(--f-display); color: var(--brun);
   }
   .equipe h3 { margin-bottom: 4px; }
-  .equipe p { margin: 0; color: var(--brun); }
+  .equipe p { margin: 0; }
+  .equipe .fonction { color: var(--brun); font-weight: 600; margin-bottom: 8px; }
+  .equipe .parcours { color: var(--texte-doux); font-size: 0.97rem; line-height: 1.55; }
 
   .suite { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
 

@@ -48,11 +48,11 @@ const textes = {
       { titre: "Le suivi mensuel", texte: "Nous tenons ensuite vos comptes chaque mois et vous prévenons avant chaque échéance." },
     ],
     cabinetTitre: "Le cabinet",
-    cabinetTexte: "Horizon Comptable Afrique réunit deux associés qui cumulent plus de vingt ans d'expérience auprès des entreprises ivoiriennes.",
+    cabinetTexte: "Horizon Comptable Afrique réunit deux associés qui cumulent plus de 32 ans d'expérience auprès des entreprises ivoiriennes.",
     confidentialite: "Vos chiffres et vos documents restent au cabinet. Ils ne sont communiqués à personne sans votre accord.",
     equipe: [
-      { initiales: "JG", nom: "Joël GNAN", fonction: "Gérant, comptable associé" },
-      { initiales: "PM", nom: "Paul M'BODI ASSOMA", fonction: "Associé" },
+      { initiales: "JG", nom: "Joël GNAN", fonction: "Gérant associé, diplômé du DSCG" },
+      { initiales: "PM", nom: "Paul M'BODI ASSOMA", fonction: "Associé, expert-comptable inscrit à l'OECCI" },
     ],
     cabinetLien: "Découvrir le cabinet",
     questionsTitre: "Questions fréquentes",
@@ -87,11 +87,11 @@ const textes = {
       { titre: "Monthly follow-up", texte: "From then on we keep your books every month and remind you before each deadline." },
     ],
     cabinetTitre: "The firm",
-    cabinetTexte: "Horizon Comptable Afrique brings together two partners with over twenty years of combined experience working with Ivorian businesses.",
+    cabinetTexte: "Horizon Comptable Afrique brings together two partners with over 32 years of combined experience working with Ivorian businesses.",
     confidentialite: "Your figures and documents stay with the firm. They are never shared without your consent.",
     equipe: [
-      { initiales: "JG", nom: "Joël GNAN", fonction: "Managing Partner, accountant" },
-      { initiales: "PM", nom: "Paul M'BODI ASSOMA", fonction: "Partner" },
+      { initiales: "JG", nom: "Joël GNAN", fonction: "Managing Partner, DSCG graduate" },
+      { initiales: "PM", nom: "Paul M'BODI ASSOMA", fonction: "Partner, chartered accountant (OECCI)" },
     ],
     cabinetLien: "About the firm",
     questionsTitre: "Frequently asked questions",
@@ -172,13 +172,13 @@ const textes = {
     <div class="conteneur cabinet">
       <div>
         <h2 id="titre-cabinet">{textes.cabinetTitre}</h2>
-        <p class="cabinet-texte" data-anim="monter"><span class="provisoire">{textes.cabinetTexte}</span></p>
+        <p class="cabinet-texte" data-anim="monter">{textes.cabinetTexte}</p>
         <p class="cabinet-note" data-anim="monter">{textes.confidentialite}</p>
         <a class="lien-suite" data-anim="monter" href={url("cabinet", langue)}>{textes.cabinetLien}</a>
       </div>
       <ul class="associes">
         {textes.equipe.map((m) => (
-          <li class="provisoire">
+          <li>
             <span class="portrait" aria-hidden="true">{m.initiales}</span>
             <span><strong>{m.nom}</strong><br />{m.fonction}</span>
           </li>

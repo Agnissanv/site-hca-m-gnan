@@ -24,6 +24,27 @@
       }
     },
     {
+      "id": "equipe",
+      "sujet": "Les associés",
+      "mots": [
+        "associe",
+        "equipe",
+        "qui etes",
+        "fondateur",
+        "gerant",
+        "expert-comptable",
+        "expert comptable",
+        "oecci",
+        "experience",
+        "dscg"
+      ],
+      "reponse": "Le cabinet est dirigé par deux associés qui cumulent plus de 32 ans d'expérience. Paul M'BODI ASSOMA est expert-comptable, inscrit au Tableau de l'OECCI depuis 1994. Joël GNAN, gérant associé, est diplômé du DSCG et spécialiste de la structuration financière et de la recherche de financement.",
+      "action": {
+        "libelle": "Découvrir le cabinet",
+        "lien": "/a-propos"
+      }
+    },
+    {
       "id": "fne",
       "sujet": "La FNE",
       "mots": [

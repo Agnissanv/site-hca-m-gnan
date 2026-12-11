@@ -8,10 +8,10 @@ export const cabinet = {
   ville: "Abidjan, Côte d'Ivoire",
   domaine: "https://horizoncomptable.com",
   email: "contact@horizoncomptable.com",
-  // PROVISOIRE : ligne du cabinet figurant sur la DFE, en attendant le numéro WhatsApp choisi par M. Gnan.
+  // Numéro WhatsApp confirmé par M. Gnan le 11/12/2026.
   whatsapp: "2250708094521",
   telephone: "+225 07 08 09 45 21",
-  numeroProvisoire: true,
+  numeroProvisoire: false,
   // PROVISOIRE : pages créées par Code A-Z au démarrage du projet.
   facebook: "#",
   linkedin: "#",

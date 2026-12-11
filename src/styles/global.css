@@ -213,20 +213,6 @@ main { overflow-x: clip; }
   .bulle, .frappe span { animation: none; }
 }
 
-/* ---------- Motifs ivoiriens (dessinés pour le site, couleurs du logo) ---------- */
-:root {
-  --motif-kita: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Crect width='48' height='24' fill='%23E0A12E'/%3E%3Cpath d='M0 24L12 0L24 24Z' fill='%236E4426'/%3E%3Cpath d='M24 0L36 24L48 0Z' fill='%2357602D'/%3E%3Cpath d='M9 24L12 18L15 24ZM33 0L36 6L39 0Z' fill='%23F2E6CF'/%3E%3C/svg%3E");
-  --motif-losanges: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='22' viewBox='0 0 40 22'%3E%3Cpath d='M20 2L30 11L20 20L10 11Z' fill='none' stroke='%236E4426' stroke-width='2'/%3E%3Cpath d='M20 7L24 11L20 15L16 11Z' fill='%23E0A12E'/%3E%3Cpath d='M0 11H8M32 11H40' stroke='%236E4426' stroke-width='2'/%3E%3C/svg%3E");
-  --sceau-croix: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%236E4426' stroke-width='7' stroke-linecap='round'%3E%3Cpath d='M50 14V86M14 50H86'/%3E%3Cpath d='M30 14Q14 14 14 30M70 14Q86 14 86 30M14 70Q14 86 30 86M86 70Q86 86 70 86'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='9' fill='%23E0A12E'/%3E%3C/svg%3E");
-  --sceau-losange: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%2357602D' stroke-width='7' stroke-linejoin='round'%3E%3Cpath d='M50 12L88 50L50 88L12 50Z'/%3E%3Cpath d='M50 32L68 50L50 68L32 50Z'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='6' fill='%23E0A12E'/%3E%3C/svg%3E");
-}
-/* Chaîne de losanges sous l'en-tête des pages intérieures */
-.page-tete { position: relative; }
-.page-tete::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; transform: translateY(50%);
-  background: var(--motif-losanges) repeat-x center / auto 22px; opacity: 0.55; pointer-events: none; z-index: 2;
-}
-
 /* Photos d'illustration (Services, Contact) */
 .photo-illustration { margin: 28px 0 0; border-radius: 18px; overflow: hidden; aspect-ratio: 3 / 2; background: var(--sable-fonce); box-shadow: 0 18px 40px -24px rgba(36, 24, 15, 0.45); }
 .photo-illustration img { width: 100%; height: 100%; object-fit: cover; display: block; }

@@ -108,7 +108,7 @@ const textes = {
   </section>
 
   {textes.services.map((s, i) => (
-    <section id={s.id} class:list={["bande", "service", i % 2 === 1 ? "bande-claire sceau-losange" : "sceau-croix"]} aria-labelledby={`titre-${s.id}`}>
+    <section id={s.id} class:list={["bande", "service", { "bande-claire": i % 2 === 1 }]} aria-labelledby={`titre-${s.id}`}>
       <div class="conteneur service-grille">
         <div>
           <h2 id={`titre-${s.id}`}>{s.titre}</h2>
@@ -145,16 +145,6 @@ const textes = {
   .service { scroll-margin-top: 80px; padding-block: clamp(48px, 7vw, 88px); }
   .service-grille { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 6vw, 80px); align-items: start; }
   .service h2 { margin-bottom: 16px; }
-  .service { position: relative; overflow: hidden; }
-  .service-grille { position: relative; z-index: 1; }
-  /* Sceau géométrique en filigrane, dans le coin de chaque service */
-  .service::after {
-    content: ""; position: absolute; right: -40px; top: 36px; width: 220px; height: 220px;
-    background: no-repeat center / contain; opacity: 0.07; pointer-events: none;
-  }
-  .sceau-croix::after { background-image: var(--sceau-croix); }
-  .sceau-losange::after { background-image: var(--sceau-losange); }
-  @media (max-width: 860px) { .service::after { width: 140px; height: 140px; right: -30px; top: 20px; } }
   .pointage { border-bottom: 1px solid var(--trait); }
   .appel { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px; }
   .appel h2 { margin-bottom: 10px; }

@@ -33,6 +33,7 @@ const donneesStructurees = {
   url: cabinet.domaine,
   logo: `${cabinet.domaine}/img/logo-hca.jpg`,
   email: cabinet.email,
+  telephone: cabinet.telephone,
   areaServed: { "@type": "Country", name: "Côte d'Ivoire" },
   address: { "@type": "PostalAddress", addressLocality: "Abidjan", addressCountry: "CI" },
   availableLanguage: ["fr", "en"],
@@ -60,7 +61,9 @@ const donneesStructurees = {
     <link rel="alternate" hreflang="x-default" href={versions[0].href} />
     {(!indexer || apercu) && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#FFFFFF" />
-    <link rel="icon" type="image/png" href={lien("/img/embleme-hca.png")} />
+    <link rel="icon" href={lien("/favicon.ico")} sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href={lien("/img/icone-192.png")} />
+    <link rel="apple-touch-icon" href={lien("/apple-touch-icon.png")} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={langue === "fr" ? "fr_CI" : "en_GB"} />
     <meta property="og:locale:alternate" content={langue === "fr" ? "en_GB" : "fr_CI"} />

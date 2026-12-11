@@ -53,6 +53,7 @@ const reseaux = [
   </div>
   <div class="conteneur bas">
     <p>© {annee} {cabinet.raisonSociale} · RCCM {cabinet.legal.rccm}</p>
+    <p class="signature">{langue === "fr" ? "Site réalisé par" : "Website by"} <a href="https://agnissanisaac.com/?utm_source=horizoncomptable.com&utm_medium=signature" target="_blank" rel="noopener">Code A-Z</a></p>
   </div>
 </footer>
 
@@ -69,7 +70,10 @@ const reseaux = [
   a { text-decoration: none; }
   a:hover { color: var(--soleil); }
   .bas { border-top: 1px solid rgba(242, 230, 207, 0.18); padding-block: 22px; font: 400 0.85rem/1.5 var(--f-texte); color: var(--sable-fonce); }
+  .bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
   .bas p { margin: 0; }
+  .signature a { color: var(--sable); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(242, 230, 207, 0.4); text-underline-offset: 3px; }
+  .signature a:hover { text-decoration-color: var(--soleil); color: var(--soleil); }
   @media (max-width: 860px) {
     .grille { grid-template-columns: 1fr 1fr; }
     .identite { grid-column: 1 / -1; }

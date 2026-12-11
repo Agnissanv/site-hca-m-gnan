@@ -36,16 +36,28 @@ const l = cabinet.legal;
 
         <h2 id="donnees">Données personnelles</h2>
         <p>Le cabinet est responsable du traitement des données collectées sur ce site, au sens de la loi n° 2013-450 du 19 juin 2013 relative à la protection des données à caractère personnel.</p>
-        <p><strong>Données collectées.</strong> Les informations que vous saisissez dans le formulaire de contact ou de rendez-vous (nom, entreprise, téléphone, e-mail, message) et les questions posées à l'assistant virtuel.</p>
-        <p><strong>Utilisation.</strong> Ces informations servent uniquement à répondre à votre demande et à organiser un éventuel rendez-vous. Elles ne sont ni vendues ni cédées.</p>
-        <p><strong>Durée de conservation.</strong> Les demandes sans suite sont supprimées au plus tard trois ans après le dernier échange.</p>
+        <p><strong>Données collectées.</strong> Les informations que vous saisissez dans le formulaire de contact ou de rendez-vous (nom, entreprise, téléphone, e-mail, message), les questions posées à l'assistant virtuel, ainsi que des données techniques traitées automatiquement pour la sécurité du site (adresse IP, type de navigateur).</p>
+        <p><strong>Utilisation.</strong> Ces informations servent uniquement à répondre à votre demande, à organiser un éventuel rendez-vous et à protéger le site contre les envois automatiques. Elles ne sont ni vendues ni cédées.</p>
+        <p><strong>Prestataires techniques.</strong> Pour faire fonctionner le site, le cabinet fait appel à des prestataires qui traitent certaines de ces données pour son compte&nbsp;:</p>
+        <ul>
+          <li>Cloudflare, Inc. (États-Unis)&nbsp;: hébergement du site, protection anti-robots du formulaire et mesure d'audience&nbsp;;</li>
+          <li>Resend, Inc. (États-Unis)&nbsp;: acheminement des messages du formulaire vers la boîte e-mail du cabinet&nbsp;;</li>
+          <li>Zoho Corporation&nbsp;: messagerie électronique du cabinet&nbsp;;</li>
+          <li>Google LLC (États-Unis)&nbsp;: service d'intelligence artificielle utilisé par l'assistant virtuel.</li>
+        </ul>
+        <p>Ces prestataires sont établis ou disposent de serveurs hors de Côte d'Ivoire&nbsp;: vos données peuvent donc être transférées à l'étranger, uniquement pour les finalités décrites ci-dessus.</p>
+        <p><strong>Durée de conservation.</strong> Les demandes sans suite sont supprimées au plus tard trois ans après le dernier échange. Les données techniques ne sont conservées que le temps nécessaire à la sécurité du site.</p>
         <p><strong>Vos droits.</strong> Vous pouvez demander l'accès à vos données, leur rectification ou leur suppression, et vous opposer à leur traitement, en écrivant à <a href={`mailto:${cabinet.email}`}>{cabinet.email}</a>. Vous pouvez aussi saisir l'Autorité de Régulation des Télécommunications/TIC de Côte d'Ivoire (ARTCI).</p>
 
         <h2>Assistant virtuel</h2>
-        <p>Les réponses de l'assistant sont fournies à titre informatif et ne constituent pas un conseil comptable, fiscal ou juridique. Pour toute situation particulière, contactez le cabinet. Les questions posées peuvent être traitées par un service d'intelligence artificielle tiers&nbsp;: n'y indiquez pas d'informations confidentielles.</p>
+        <p>Les réponses de l'assistant sont fournies à titre informatif et ne constituent pas un conseil comptable, fiscal ou juridique. Pour toute situation particulière, contactez le cabinet.</p>
+        <p>Certaines questions reçoivent une réponse préparée par le cabinet. Les autres sont transmises au service Gemini de Google, qui peut les conserver et les utiliser pour améliorer ses services&nbsp;; elles peuvent être lues par des personnes chargées de cette amélioration. N'indiquez donc dans l'assistant aucune information personnelle ou confidentielle (nom, numéro, données financières). Les informations saisies dans le formulaire de contact ne sont jamais transmises à ce service.</p>
 
         <h2>Mesure d'audience et cookies</h2>
-        <p>Ce site mesure sa fréquentation sans cookie et sans suivi individuel des visiteurs. Aucun cookie publicitaire n'est déposé.</p>
+        <p>Ce site mesure sa fréquentation avec Cloudflare Web Analytics, sans cookie et sans suivi individuel des visiteurs. Aucun cookie publicitaire ou de traçage n'est déposé.</p>
+
+        <h2>Conception du site</h2>
+        <p>Site conçu et réalisé par Code A-Z, <a href="https://agnissanisaac.com" rel="noopener" target="_blank">agnissanisaac.com</a>.</p>
       </div>
     </section>
   </Base>
@@ -80,16 +92,28 @@ const l = cabinet.legal;
 
         <h2 id="donnees">Personal data</h2>
         <p>The firm is the data controller for the data collected on this website, within the meaning of Ivorian Law No. 2013-450 of 19 June 2013 on the protection of personal data.</p>
-        <p><strong>Data collected.</strong> The information you enter in the contact or appointment form (name, company, phone, email, message) and the questions you ask the virtual assistant.</p>
-        <p><strong>Use.</strong> This information is used solely to respond to your request and, where relevant, to arrange a meeting. It is never sold or transferred.</p>
-        <p><strong>Retention period.</strong> Requests that do not lead to an engagement are deleted no later than three years after the last exchange.</p>
+        <p><strong>Data collected.</strong> The information you enter in the contact or appointment form (name, company, phone, email, message), the questions you ask the virtual assistant, and technical data processed automatically to keep the website secure (IP address, browser type).</p>
+        <p><strong>Use.</strong> This information is used solely to respond to your request, to arrange a meeting where relevant and to protect the website against automated submissions. It is never sold or transferred.</p>
+        <p><strong>Technical service providers.</strong> To run the website, the firm relies on providers that process some of this data on its behalf:</p>
+        <ul>
+          <li>Cloudflare, Inc. (United States): website hosting, anti-robot protection of the form and audience measurement;</li>
+          <li>Resend, Inc. (United States): delivery of form messages to the firm's mailbox;</li>
+          <li>Zoho Corporation: the firm's email service;</li>
+          <li>Google LLC (United States): artificial intelligence service used by the virtual assistant.</li>
+        </ul>
+        <p>These providers are based or have servers outside Côte d'Ivoire, so your data may be transferred abroad, solely for the purposes described above.</p>
+        <p><strong>Retention period.</strong> Requests that do not lead to an engagement are deleted no later than three years after the last exchange. Technical data is kept only as long as needed to keep the website secure.</p>
         <p><strong>Your rights.</strong> You may request access to, correction or deletion of your data, and object to its processing, by writing to <a href={`mailto:${cabinet.email}`}>{cabinet.email}</a>. You may also refer the matter to the Côte d'Ivoire Telecommunications/ICT Regulatory Authority (ARTCI).</p>
 
         <h2>Virtual assistant</h2>
-        <p>The assistant's answers are for information only and do not constitute accounting, tax or legal advice. For any specific situation, please contact the firm. Questions may be processed by a third-party artificial intelligence service: please do not include confidential information.</p>
+        <p>The assistant's answers are for information only and do not constitute accounting, tax or legal advice. For any specific situation, please contact the firm.</p>
+        <p>Some questions receive an answer prepared by the firm. Others are sent to Google's Gemini service, which may keep them and use them to improve its services; they may be read by people working on these improvements. Please do not enter any personal or confidential information in the assistant (name, number, financial data). Information entered in the contact form is never sent to this service.</p>
 
         <h2>Audience measurement and cookies</h2>
-        <p>This website measures its traffic without cookies and without tracking individual visitors. No advertising cookies are used.</p>
+        <p>This website measures its traffic with Cloudflare Web Analytics, without cookies and without tracking individual visitors. No advertising or tracking cookies are used.</p>
+
+        <h2>Website design</h2>
+        <p>Website designed and built by Code A-Z, <a href="https://agnissanisaac.com" rel="noopener" target="_blank">agnissanisaac.com</a>.</p>
       </div>
     </section>
   </Base>
@@ -99,6 +123,8 @@ const l = cabinet.legal;
   .texte-legal { max-width: 760px; }
   .texte-legal h2 { font-size: 1.5rem; margin: 40px 0 12px; }
   .texte-legal h2:first-child { margin-top: 0; }
-  .texte-legal p { font-size: 1.05rem; }
+  .texte-legal p, .texte-legal li { font-size: 1.05rem; }
+  .texte-legal ul { padding-left: 1.2em; margin: 0 0 1em; }
+  .texte-legal li { margin-bottom: 6px; }
   .note { font-style: italic; color: var(--brun); border-left: 3px solid var(--soleil); padding-left: 14px; }
 </style>

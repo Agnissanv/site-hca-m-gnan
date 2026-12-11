@@ -3,7 +3,7 @@
   "repli": "Je n'ai pas de réponse précise à cette question. Le cabinet peut vous répondre directement : prenez rendez-vous ou écrivez-nous sur WhatsApp.",
   "repliAction": {
     "libelle": "Contacter le cabinet",
-    "lien": "/contact"
+    "lien": "/contact/"
   },
   "entrees": [
     {
@@ -20,7 +20,7 @@
       "reponse": "Le cabinet accompagne les PME et les entrepreneurs en comptabilité et fiscalité, paie et gestion sociale (CNPS), conseil et gestion financière, audit et contrôle, création d'entreprise, et digitalisation (dont la FNE).",
       "action": {
         "libelle": "Voir les services",
-        "lien": "/services"
+        "lien": "/services/"
       }
     },
     {
@@ -41,7 +41,7 @@
       "reponse": "Le cabinet est dirigé par deux associés qui cumulent plus de 32 ans d'expérience. Paul M'BODI ASSOMA est expert-comptable, inscrit au Tableau de l'OECCI depuis 1994. Joël GNAN, gérant associé, est diplômé du DSCG et spécialiste de la structuration financière et de la recherche de financement.",
       "action": {
         "libelle": "Découvrir le cabinet",
-        "lien": "/a-propos"
+        "lien": "/a-propos/"
       }
     },
     {
@@ -57,7 +57,7 @@
       "reponse": "La facture normalisée électronique (FNE) est le dispositif de la Direction Générale des Impôts pour l'émission des factures. Le cabinet vous aide à savoir si vous êtes concerné, à mettre l'outil en place et à l'utiliser au quotidien. Pour votre cas précis, le mieux est d'en parler avec nous.",
       "action": {
         "libelle": "Prendre rendez-vous",
-        "lien": "/contact#rendez-vous"
+        "lien": "/contact/#rendez-vous"
       }
     },
     {
@@ -78,7 +78,7 @@
       "reponse": "Être en règle, c'est déposer vos déclarations fiscales (DGI) et sociales (CNPS) dans les délais et régler les sommes dues. Si vous avez du retard, nous faisons d'abord un état des lieux et régularisons votre situation, puis nous prenons en charge vos déclarations au fil des mois.",
       "action": {
         "libelle": "Prendre rendez-vous",
-        "lien": "/contact#rendez-vous"
+        "lien": "/contact/#rendez-vous"
       }
     },
     {
@@ -97,7 +97,7 @@
       "reponse": "Nous vous aidons à choisir la forme juridique adaptée à votre projet (entreprise individuelle, SARL…), à préparer les documents et à accomplir les formalités d'immatriculation et de déclaration fiscale. Ensuite, nous pouvons tenir votre comptabilité dès le premier jour.",
       "action": {
         "libelle": "En parler avec nous",
-        "lien": "/contact#rendez-vous"
+        "lien": "/contact/#rendez-vous"
       }
     },
     {
@@ -114,7 +114,7 @@
       "reponse": "Le meilleur moyen d'éviter un redressement : une comptabilité régulière, des déclarations exactes et des pièces justificatives bien classées. Si vous recevez un avis de vérification, contactez-nous sans attendre : nous préparons le dossier avec vous.",
       "action": {
         "libelle": "Prendre rendez-vous",
-        "lien": "/contact#rendez-vous"
+        "lien": "/contact/#rendez-vous"
       }
     },
     {
@@ -134,7 +134,7 @@
       "reponse": "Nos honoraires dépendent de la taille de votre entreprise et des missions confiées. Nous proposons des formules adaptées aux petites entreprises et aux entrepreneurs. Décrivez-nous votre activité : nous vous ferons une proposition claire.",
       "action": {
         "libelle": "Demander une proposition",
-        "lien": "/contact"
+        "lien": "/contact/"
       }
     },
     {
@@ -152,7 +152,7 @@
       "reponse": "Nous établissons vos bulletins de paie, calculons les cotisations et effectuons vos déclarations à la CNPS. Vous restez à jour de vos obligations d'employeur, sans y passer vos soirées.",
       "action": {
         "libelle": "Voir les services",
-        "lien": "/services"
+        "lien": "/services/"
       }
     },
     {
@@ -184,7 +184,7 @@
       "reponse": "Vous pouvez demander un rendez-vous depuis la page Contact ou nous écrire directement sur WhatsApp. Nous revenons vers vous rapidement pour fixer un créneau.",
       "action": {
         "libelle": "Demander un rendez-vous",
-        "lien": "/contact#rendez-vous"
+        "lien": "/contact/#rendez-vous"
       }
     },
     {

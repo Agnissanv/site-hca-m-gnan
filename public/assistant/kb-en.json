@@ -3,7 +3,7 @@
   "repli": "I don't have a precise answer to that question. The firm can answer you directly: book an appointment or write to us on WhatsApp.",
   "repliAction": {
     "libelle": "Contact the firm",
-    "lien": "/en/contact"
+    "lien": "/en/contact/"
   },
   "entrees": [
     {
@@ -20,7 +20,7 @@
       "reponse": "The firm supports SMEs and entrepreneurs with accounting and tax, payroll and HR administration (CNPS), advisory and financial management, audit and review, business set-up, and digitalisation (including the FNE).",
       "action": {
         "libelle": "See our services",
-        "lien": "/en/services"
+        "lien": "/en/services/"
       }
     },
     {
@@ -40,7 +40,7 @@
       "reponse": "The firm is led by two partners with over 32 years of combined experience. Paul M'BODI ASSOMA is a chartered accountant, registered with the OECCI since 1994. Joël GNAN, managing partner, holds the DSCG and specialises in financial structuring and fundraising.",
       "action": {
         "libelle": "About the firm",
-        "lien": "/en/about"
+        "lien": "/en/about/"
       }
     },
     {
@@ -58,7 +58,7 @@
       "reponse": "The standardised electronic invoice (FNE) is the system set up by the Directorate General of Taxes (DGI) for issuing invoices. The firm helps you find out whether you are concerned, set up the tool and use it day to day. For your specific case, the best is to talk to us.",
       "action": {
         "libelle": "Book an appointment",
-        "lien": "/en/contact#rendez-vous"
+        "lien": "/en/contact/#rendez-vous"
       }
     },
     {
@@ -80,7 +80,7 @@
       "reponse": "Being compliant means filing your tax returns (DGI) and social security returns (CNPS) on time and paying the amounts due. If you are behind, we first review your situation and regularise it, then take care of your returns going forward.",
       "action": {
         "libelle": "Book an appointment",
-        "lien": "/en/contact#rendez-vous"
+        "lien": "/en/contact/#rendez-vous"
       }
     },
     {
@@ -103,7 +103,7 @@
       "reponse": "We help you choose the legal structure that suits your project (sole proprietorship, SARL…), prepare the documents and complete the registration and tax declaration formalities. We can then keep your accounts from day one.",
       "action": {
         "libelle": "Talk to us",
-        "lien": "/en/contact#rendez-vous"
+        "lien": "/en/contact/#rendez-vous"
       }
     },
     {
@@ -121,7 +121,7 @@
       "reponse": "The best way to avoid a reassessment: regular bookkeeping, accurate returns and well-organised supporting documents. If you receive a notice of tax audit, contact us without delay: we will prepare the file with you.",
       "action": {
         "libelle": "Book an appointment",
-        "lien": "/en/contact#rendez-vous"
+        "lien": "/en/contact/#rendez-vous"
       }
     },
     {
@@ -141,7 +141,7 @@
       "reponse": "Our fees depend on the size of your business and the work entrusted to us. We offer packages suited to small businesses and entrepreneurs. Tell us about your business and we will send you a clear proposal.",
       "action": {
         "libelle": "Request a proposal",
-        "lien": "/en/contact"
+        "lien": "/en/contact/"
       }
     },
     {
@@ -160,7 +160,7 @@
       "reponse": "We prepare your payslips, calculate contributions and file your returns with the CNPS. You stay on top of your employer obligations without spending your evenings on them.",
       "action": {
         "libelle": "See our services",
-        "lien": "/en/services"
+        "lien": "/en/services/"
       }
     },
     {
@@ -192,7 +192,7 @@
       "reponse": "You can request an appointment from the Contact page or write to us directly on WhatsApp. We will get back to you quickly to set a time.",
       "action": {
         "libelle": "Request an appointment",
-        "lien": "/en/contact#rendez-vous"
+        "lien": "/en/contact/#rendez-vous"
       }
     },
     {

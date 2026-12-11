@@ -27,7 +27,13 @@ export const cabinet = {
 // Le site peut être servi à la racine (horizoncomptable.com) ou dans un sous-dossier
 // (aperçu GitHub Pages : /site-hca-m-gnan/). Tous les liens internes passent par lien().
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
-export const lien = (chemin: string) => (/^(https?:|mailto:|tel:|#)/.test(chemin) ? chemin : `${BASE}${chemin}`);
+// Les pages sont servies avec une barre finale (/services/) : on l'ajoute pour éviter une redirection à chaque clic.
+const avecBarre = (chemin: string) => {
+  const [, page, suite] = chemin.match(/^([^?#]*)(.*)$/)!;
+  const dernier = page.split("/").pop()!;
+  return page.endsWith("/") || dernier.includes(".") ? chemin : `${page}/${suite}`;
+};
+export const lien = (chemin: string) => (/^(https?:|mailto:|tel:|#)/.test(chemin) ? chemin : `${BASE}${avecBarre(chemin)}`);
 
 export const lienWhatsApp = (message = "Bonjour, je souhaite échanger avec le cabinet Horizon Comptable Afrique.") =>
   `https://wa.me/${cabinet.whatsapp}?text=${encodeURIComponent(message)}`;

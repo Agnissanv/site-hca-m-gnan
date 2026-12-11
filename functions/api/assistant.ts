@@ -26,7 +26,7 @@ interface Contexte { request: Request; env: Env }
 interface EntreeBase { sujet: string; reponse: string }
 interface Base { entrees: EntreeBase[] }
 
-const MODELE_PAR_DEFAUT = "gemini-2.5-flash-lite";
+const MODELE_PAR_DEFAUT = "gemini-3.5-flash-lite";
 const QUESTIONS_PAR_HEURE = 20;     // par visiteur, pour préserver le quota gratuit
 const LONGUEUR_QUESTION = 400;
 const TOURS_HISTORIQUE = 6;

@@ -2,7 +2,7 @@
 # .dev.vars est ignoré par Git : n'y mettez jamais de vraies clés dans un fichier suivi.
 
 GEMINI_API_KEY=
-GEMINI_MODEL=gemini-2.5-flash-lite
+GEMINI_MODEL=gemini-3.5-flash-lite
 
 RESEND_API_KEY=
 EMAIL_EXPEDITEUR=Site Horizon Comptable <site@horizoncomptable.com>

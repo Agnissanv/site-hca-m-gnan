@@ -173,8 +173,8 @@ main { overflow-x: clip; }
 /* Transition fondue entre les pages (navigateurs qui la gèrent ; sans effet ailleurs) */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  ::view-transition-old(root) { animation: 0.35s cubic-bezier(.4, 0, 1, 1) both page-sortie; }
-  ::view-transition-new(root) { animation: 0.55s cubic-bezier(.22, .61, .36, 1) both page-entree; }
+  ::view-transition-old(root) { animation: 0.22s cubic-bezier(.4, 0, 1, 1) both page-sortie; }
+  ::view-transition-new(root) { animation: 0.4s cubic-bezier(.22, .61, .36, 1) both page-entree; }
   @keyframes page-sortie { to { opacity: 0; transform: translateY(-12px); } }
   @keyframes page-entree { from { opacity: 0; transform: translateY(18px); } }
 }

@@ -71,7 +71,7 @@ const a = t.assistant;
 
   /* Veille : sans activité, les boutons s'effacent à moitié ; ils reviennent au moindre défilement ou toucher */
   .flottants > .pastille { transition: transform .45s cubic-bezier(.22, .61, .36, 1), opacity .45s ease, box-shadow .45s ease; }
-  .flottants.veille > .pastille { opacity: 0.3; transform: scale(0.88); box-shadow: 0 2px 8px rgba(36, 24, 15, 0.12); }
+  .flottants.veille > .pastille { opacity: 0.14; transform: scale(0.86); box-shadow: none; }
   .flottants.veille > .pastille:is(:hover, :focus-visible) { opacity: 1; transform: none; }
 
   .assistant {

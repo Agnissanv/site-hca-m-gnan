@@ -12,6 +12,8 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'ignore',
+  // Pages suivantes préchargées au survol ou au toucher d'un lien : changement de page quasi instantané.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [
     sitemap({
       // Les pages Témoignages restent hors du plan du site tant qu'elles sont vides.

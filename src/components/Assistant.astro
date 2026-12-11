@@ -65,6 +65,8 @@ const a = t.assistant;
   .pastille-assistant { background: var(--ebene); color: var(--sable); outline: 1px solid rgba(242, 230, 207, 0.28); outline-offset: -1px; }
   .icone-assistant { width: 20px; height: 20px; fill: none; stroke: var(--soleil); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .pastille-assistant[aria-expanded="true"] { visibility: hidden; }
+  /* Discussion ouverte : les autres boutons s'effacent pour ne rien recouvrir */
+  .flottants:has(.pastille-assistant[aria-expanded="true"]) > .pastille { opacity: 0; pointer-events: none; }
 
   /* Remonter en haut : rond, clair, n'apparaît qu'après avoir défilé */
   .pastille-haut { width: 48px; height: 48px; padding: 0; justify-content: center; background: var(--papier); color: var(--ebene); border: 1px solid var(--trait); }

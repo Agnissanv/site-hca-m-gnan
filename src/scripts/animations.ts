@@ -74,16 +74,16 @@ function heros(petit: boolean) {
   const entree = gsap.timeline({ defaults: { ease: "expo.out" } });
   entree
     // La photo s'ouvre depuis un cadre arrondi jusqu'au plein écran, en reculant légèrement
-    .from(fond, { clipPath: petit ? "inset(10% 5% 10% 5% round 18px)" : "inset(16% 12% 16% 12% round 28px)", duration: 1.7, ease: "expo.inOut" })
-    .from(image, { scale: 1.32, duration: 2.6 }, 0)
+    .from(fond, { clipPath: petit ? "inset(10% 5% 10% 5% round 18px)" : "inset(16% 12% 16% 12% round 28px)", duration: 1.25, ease: "expo.inOut" })
+    .from(image, { scale: 1.25, duration: 2.1 }, 0)
     .from(lignes.lines, {
-      yPercent: 110, duration: 1.2, stagger: 0.11, ease: SORTIE,
+      yPercent: 110, duration: 1, stagger: 0.09, ease: SORTIE,
       onComplete: () => lignes.revert(), // le titre redevient un texte normal (redimensionnement, traduction…)
-    }, 0.95)
-    .from(chapeau, { y: 26, autoAlpha: 0, duration: 1.1 }, 1.35)
-    .from(".entete .barre", { y: -18, autoAlpha: 0, duration: 1, clearProps: "transform,opacity,visibility" }, 1.15)
-    .from(".flottants", { y: 24, autoAlpha: 0, duration: 0.9, clearProps: "transform,opacity,visibility" }, 1.7)
-    .from(defiler, { autoAlpha: 0, duration: 0.8 }, 1.9);
+    }, 0.5)
+    .from(chapeau, { y: 26, autoAlpha: 0, duration: 0.9 }, 0.85)
+    .from(".entete .barre", { y: -18, autoAlpha: 0, duration: 1, clearProps: "transform,opacity,visibility" }, 0.7)
+    .from(".flottants", { y: 24, autoAlpha: 0, duration: 0.9, clearProps: "transform,opacity,visibility" }, 1.1)
+    .from(defiler, { autoAlpha: 0, duration: 0.8 }, 1.3);
 
   // Au défilement : la photo descend moins vite que la page (profondeur), le texte s'efface vers le haut
   gsap.timeline({ scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } })

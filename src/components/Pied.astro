@@ -38,6 +38,7 @@ const reseaux = [
       <ul>
         {menu.map((p) => <li><a href={url(p, langue)}>{t.nav[p]}</a></li>)}
         <li><a href={url("legal", langue)}>{t.nav.legal}</a></li>
+        <li><a href={url("legal", langue, "#donnees")}>{langue === "fr" ? "Confidentialité" : "Privacy"}</a></li>
       </ul>
     </div>
 

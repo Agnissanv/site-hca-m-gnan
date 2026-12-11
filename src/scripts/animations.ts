@@ -186,6 +186,7 @@ function boutonsMagnetiques() {
 /* ---------- Défilement doux (ordinateur uniquement) ---------- */
 function defilementDoux() {
   const lenis = new Lenis({ lerp: 0.11, anchors: { offset: -90 } });
+  (window as unknown as { lenis?: Lenis }).lenis = lenis; // utilisé par le bouton « remonter en haut »
   lenis.on("scroll", ScrollTrigger.update);
   const tic = (temps: number) => lenis.raf(temps * 1000);
   gsap.ticker.add(tic);
@@ -195,7 +196,7 @@ function defilementDoux() {
     racine.classList.contains("menu-ouvert") ? lenis.stop() : lenis.start();
   });
   observateur.observe(racine, { attributes: true, attributeFilter: ["class"] });
-  return () => { observateur.disconnect(); gsap.ticker.remove(tic); lenis.destroy(); };
+  return () => { observateur.disconnect(); gsap.ticker.remove(tic); lenis.destroy(); delete (window as unknown as { lenis?: Lenis }).lenis; };
 }
 
 function lancer() {

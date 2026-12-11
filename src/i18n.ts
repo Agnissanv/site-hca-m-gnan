@@ -46,6 +46,7 @@ export const ui = {
     assistant: {
       pastille: `Une question${nbsp}?`,
       whatsappAria: "Écrire au cabinet sur WhatsApp",
+      haut: "Remonter en haut de la page",
       titre: "Assistant Horizon",
       statut: "Répond en quelques secondes",
       ecrit: "écrit…",
@@ -77,6 +78,7 @@ export const ui = {
     assistant: {
       pastille: "Got a question?",
       whatsappAria: "Message the firm on WhatsApp",
+      haut: "Back to top",
       titre: "Horizon Assistant",
       statut: "Replies in seconds",
       ecrit: "typing…",

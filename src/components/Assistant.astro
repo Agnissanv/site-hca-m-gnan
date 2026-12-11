@@ -8,18 +8,20 @@ const t = ui[langue];
 const a = t.assistant;
 ---
 <div class="flottants">
+  <button class="pastille pastille-haut" type="button" aria-label={a.haut} hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+  </button>
   <a class="pastille pastille-wa" href={lienWhatsApp(t.messageWhatsApp)} target="_blank" rel="noopener" aria-label={a.whatsappAria}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" /><path class="combine" d="M9 8.5c.4 2.8 2.7 5.1 5.5 5.6l1-1.2-1.8-.9-.8.8a4 4 0 0 1-2.2-2.2l.8-.8-.9-1.8Z" /></svg>
     <span class="libelle-wa">WhatsApp</span>
   </a>
-  <button class="pastille pastille-assistant" type="button" aria-expanded="false" aria-controls="assistant">
-    <!-- Bulle de discussion avec point d'interrogation (icône « message-circle-question », Lucide, licence ISC) -->
+  <button class="pastille pastille-assistant" type="button" aria-expanded="false" aria-controls="assistant" aria-label={a.pastille}>
+    <!-- Casque d'assistance (icône « headset », Lucide, licence ISC) -->
     <svg class="icone-assistant" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-      <path d="M12 17h.01" />
+      <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" />
+      <path d="M21 16v2a4 4 0 0 1-4 4h-5" />
     </svg>
-    {a.pastille}
+    <span class="libelle-assistant">{a.pastille}</span>
   </button>
 </div>
 
@@ -62,6 +64,16 @@ const a = t.assistant;
   .icone-assistant { width: 20px; height: 20px; fill: none; stroke: var(--soleil); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .pastille-assistant[aria-expanded="true"] { visibility: hidden; }
 
+  /* Remonter en haut : rond, clair, n'apparaît qu'après avoir défilé */
+  .pastille-haut { width: 48px; height: 48px; padding: 0; justify-content: center; background: var(--papier); color: var(--ebene); border: 1px solid var(--trait); }
+  .pastille-haut svg { fill: none; stroke: var(--ebene); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .pastille-haut[hidden] { display: none; }
+
+  /* Veille : sans activité, les boutons s'effacent à moitié ; ils reviennent au moindre défilement ou toucher */
+  .flottants > .pastille { transition: transform .45s cubic-bezier(.22, .61, .36, 1), opacity .45s ease, box-shadow .45s ease; }
+  .flottants.veille > .pastille { opacity: 0.3; transform: scale(0.88); box-shadow: 0 2px 8px rgba(36, 24, 15, 0.12); }
+  .flottants.veille > .pastille:is(:hover, :focus-visible) { opacity: 1; transform: none; }
+
   .assistant {
     position: fixed; right: 18px; bottom: 18px; z-index: 60;
     width: min(400px, calc(100vw - 24px)); height: min(620px, calc(100vh - 110px));
@@ -101,12 +113,15 @@ const a = t.assistant;
   @media (max-width: 520px) {
     .flottants { right: 12px; bottom: 12px; grid-auto-flow: column; align-items: center; }
     .pastille { padding: 12px 15px; font-size: 0.92rem; }
-    .pastille-wa { width: 46px; height: 46px; padding: 0; justify-content: center; }
-    .libelle-wa { display: none; }
+    .pastille-wa, .pastille-assistant, .pastille-haut { width: 46px; height: 46px; padding: 0; justify-content: center; }
+    .libelle-wa, .libelle-assistant { display: none; }
+    .pastille svg { width: 22px; height: 22px; }
     .assistant { right: 8px; left: 8px; bottom: 8px; width: auto; height: min(80vh, 640px); }
   }
   @media (prefers-reduced-motion: reduce) {
     .assistant { animation: none; }
+    .flottants > .pastille { transition: opacity .2s; }
+    .flottants.veille > .pastille { transform: none; }
   }
 </style>
 
@@ -243,4 +258,45 @@ const a = t.assistant;
     await afficher();
     poser((e as CustomEvent<string>).detail);
   });
+</script>
+
+<script>
+  // Boutons flottants : « remonter en haut » visible après un peu de défilement,
+  // et mise en veille (boutons atténués) après quelques secondes sans activité.
+  const groupe = document.querySelector<HTMLElement>(".flottants")!;
+  const haut = groupe.querySelector<HTMLButtonElement>(".pastille-haut")!;
+  const SEUIL_HAUT = 600;   // px défilés avant d'afficher la flèche
+  const DELAI_VEILLE = 3000; // ms sans activité avant la veille
+  let minuterie = 0;
+
+  const majHaut = () => { haut.hidden = window.scrollY < SEUIL_HAUT; };
+
+  function reveiller() {
+    groupe.classList.remove("veille");
+    clearTimeout(minuterie);
+    minuterie = window.setTimeout(() => {
+      // Pas de veille tant que la souris est dessus ou qu'un bouton a le focus clavier
+      if (groupe.matches(":hover") || groupe.matches(":focus-within")) return reveiller();
+      groupe.classList.add("veille");
+    }, DELAI_VEILLE);
+  }
+
+  window.addEventListener("scroll", () => { majHaut(); reveiller(); }, { passive: true });
+  for (const evt of ["touchstart", "pointerdown", "keydown", "wheel"]) {
+    window.addEventListener(evt, reveiller, { passive: true });
+  }
+  groupe.addEventListener("pointerenter", reveiller);
+  groupe.addEventListener("focusin", reveiller);
+
+  haut.addEventListener("click", (e) => {
+    const doux = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const lenis = (window as unknown as { lenis?: { scrollTo: (cible: number, o?: object) => void } }).lenis;
+    if (lenis) lenis.scrollTo(0, { duration: 1.2 });
+    else window.scrollTo({ top: 0, behavior: doux ? "smooth" : "auto" });
+    // Au clavier seulement (detail = 0), le focus repart du début de la page
+    if (e.detail === 0) document.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+  });
+
+  majHaut();
+  reveiller();
 </script>

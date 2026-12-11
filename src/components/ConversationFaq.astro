@@ -226,7 +226,20 @@ const donnees = {
   vous: contenu.vous,
   echanges: contenu.echanges,
 };
+
+// Les mêmes questions-réponses en données structurées FAQPage (lues par Google, Bing et les moteurs IA).
+const faqStructuree = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: langue,
+  mainEntity: contenu.echanges.map((e) => ({
+    "@type": "Question",
+    name: e.question,
+    acceptedAnswer: { "@type": "Answer", text: e.reponses.join(" ") },
+  })),
+};
 ---
+<script type="application/ld+json" set:html={JSON.stringify(faqStructuree)} />
 <div class="conversation" data-conversation={JSON.stringify(donnees)} data-anim="monter">
   <div class="conv-fenetre" hidden>
     <header class="conv-tete">

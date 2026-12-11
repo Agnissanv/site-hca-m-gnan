@@ -24,9 +24,12 @@ const versions = langues.map((l) => ({ langue: l, href: new URL(url(page, l), As
 // Aperçu (GitHub Pages, etc.) : jamais indexé par les moteurs de recherche.
 const apercu = !(Astro.site?.hostname ?? "").endsWith("horizoncomptable.com");
 
+// Données structurées (Google, Bing et moteurs IA) : le cabinet et le site, reliés par leurs identifiants.
 const donneesStructurees = {
   "@context": "https://schema.org",
+  "@graph": [{
   "@type": "AccountingService",
+  "@id": `${cabinet.domaine}/#cabinet`,
   name: cabinet.raisonSociale,
   alternateName: cabinet.nom,
   url: cabinet.domaine,
@@ -36,8 +39,23 @@ const donneesStructurees = {
   areaServed: { "@type": "Country", name: "Côte d'Ivoire" },
   address: { "@type": "PostalAddress", addressLocality: "Abidjan", addressCountry: "CI" },
   availableLanguage: ["fr", "en"],
-  knowsAbout: ["Comptabilité SYSCOHADA", "Fiscalité", "Paie et CNPS", "Facture normalisée électronique", "Création d'entreprise"],
+  knowsAbout: ["Comptabilité SYSCOHADA", "Fiscalité", "Paie et CNPS", "Facture normalisée électronique", "Création d'entreprise", "Conseil financier", "Audit"],
+  description: langue === "fr"
+    ? "Cabinet comptable à Abidjan : tenue de comptabilité SYSCOHADA, déclarations fiscales (DGI) et sociales (CNPS), paie, facture normalisée électronique (FNE), conseil financier, audit et création d'entreprise, pour les entreprises et entrepreneurs de Côte d'Ivoire."
+    : "Accounting firm in Abidjan: SYSCOHADA bookkeeping, tax (DGI) and social security (CNPS) returns, payroll, standardised electronic invoicing (FNE), financial advice, audit and company formation for companies and entrepreneurs in Côte d'Ivoire.",
+  image: `${cabinet.domaine}/img/partage-fr.jpg`,
+  founder: { "@type": "Person", name: "Joël GNAN", jobTitle: langue === "fr" ? "Gérant associé" : "Managing Partner" },
+  contactPoint: { "@type": "ContactPoint", contactType: "customer service", telephone: cabinet.telephone, email: cabinet.email, availableLanguage: ["French", "English"] },
+  }, {
+    "@type": "WebSite",
+    "@id": `${cabinet.domaine}/#site`,
+    url: `${cabinet.domaine}/`,
+    name: cabinet.nom,
+    inLanguage: ["fr", "en"],
+    publisher: { "@id": `${cabinet.domaine}/#cabinet` },
+  }],
 };
+const imagePartage = new URL(lien(`/img/partage-${langue}.jpg`), Astro.site);
 ---
 <!doctype html>
 <html lang={langue}>
@@ -60,15 +78,26 @@ const donneesStructurees = {
     <link rel="alternate" hreflang="x-default" href={versions[0].href} />
     {(!indexer || apercu) && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#FFFFFF" />
-    <link rel="icon" href={lien("/favicon.ico")} sizes="48x48" />
-    <link rel="icon" type="image/png" sizes="192x192" href={lien("/img/icone-192.png")} />
-    <link rel="apple-touch-icon" href={lien("/apple-touch-icon.png")} />
+    <!-- ?v=2 : force les navigateurs à oublier l'ancienne icône mise en cache -->
+    <link rel="icon" href={lien("/favicon.ico?v=2")} sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href={lien("/img/icone-192.png?v=2")} />
+    <link rel="apple-touch-icon" href={lien("/apple-touch-icon.png?v=2")} />
+    <link rel="manifest" href={lien("/site.webmanifest")} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={langue === "fr" ? "fr_CI" : "en_GB"} />
     <meta property="og:locale:alternate" content={langue === "fr" ? "en_GB" : "fr_CI"} />
     <meta property="og:title" content={titreComplet} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(lien("/img/logo-hca.jpg"), Astro.site)} />
+    <meta property="og:site_name" content={cabinet.nom} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={imagePartage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={langue === "fr" ? "Horizon Comptable Afrique, cabinet comptable à Abidjan" : "Horizon Comptable Afrique, accounting firm in Abidjan"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titreComplet} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imagePartage} />
     <script type="application/ld+json" set:html={JSON.stringify(donneesStructurees)} />
     {heroPhoto && <link rel="preload" as="image" href={lien("/img/hero/bureau-comptable-2000.webp")} imagesrcset={[800, 1200, 1600, 2000, 2600].map((w) => `${lien(`/img/hero/bureau-comptable-${w}.webp`)} ${w}w`).join(", ")} imagesizes="100vw" fetchpriority="high" />}
   </head>

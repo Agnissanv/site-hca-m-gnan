@@ -1,0 +1,12 @@
+{
+  "name": "Horizon Comptable Afrique",
+  "short_name": "HCA",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FBF7F0",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    { "src": "/img/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

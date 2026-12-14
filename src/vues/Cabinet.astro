@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { url, type Langue } from "../i18n";
+import { lien } from "../config";
 
 interface Props { langue: Langue }
 const { langue } = Astro.props;
@@ -30,7 +31,7 @@ const textes = {
     equipeTitre: "Les associés",
     experience: "Plus de 32 ans d'expérience cumulée au service des entreprises.",
     equipe: [
-      { initiales: "JG", nom: "Joël GNAN", fonction: "Gérant associé", parcours: "Diplômé du DSCG. Spécialiste de la structuration financière et de la recherche de financement, plus de 9 ans d'expérience." },
+      { initiales: "JG", photo: "joel-gnan", nom: "Joël GNAN", fonction: "Gérant associé", parcours: "Diplômé du DSCG. Spécialiste de la structuration financière et de la recherche de financement, plus de 9 ans d'expérience." },
       { initiales: "PM", nom: "Paul M'BODI ASSOMA", fonction: "Associé, expert-comptable", parcours: "Inscrit au Tableau de l'Ordre des Experts-Comptables et Comptables Agréés de Côte d'Ivoire (OECCI) depuis 1994, matricule 94.0019.1.12.L." },
     ],
     suiteTitre: "Faisons connaissance.",
@@ -58,7 +59,7 @@ const textes = {
     equipeTitre: "The partners",
     experience: "Over 32 years of combined experience serving businesses.",
     equipe: [
-      { initiales: "JG", nom: "Joël GNAN", fonction: "Managing Partner", parcours: "Holder of the DSCG (French higher diploma in accounting and management). Specialist in financial structuring and fundraising, with over 9 years of experience." },
+      { initiales: "JG", photo: "joel-gnan", nom: "Joël GNAN", fonction: "Managing Partner", parcours: "Holder of the DSCG (French higher diploma in accounting and management). Specialist in financial structuring and fundraising, with over 9 years of experience." },
       { initiales: "PM", nom: "Paul M'BODI ASSOMA", fonction: "Partner, chartered accountant", parcours: "Registered with the Order of Chartered Accountants of Côte d'Ivoire (OECCI) since 1994, registration no. 94.0019.1.12.L." },
     ],
     suiteTitre: "Let's get acquainted.",
@@ -96,7 +97,9 @@ const textes = {
       <ul class="equipe">
         {textes.equipe.map((m) => (
           <li>
-            <span class="portrait" aria-hidden="true">{m.initiales}</span>
+            {m.photo
+              ? <img class="portrait" src={lien(`/img/equipe/${m.photo}-384.webp`)} width="384" height="384" alt={m.nom} loading="lazy" decoding="async" />
+              : <span class="portrait" aria-hidden="true">{m.initiales}</span>}
             <div>
               <h3>{m.nom}</h3>
               <p class="fonction">{m.fonction}</p>
@@ -125,6 +128,7 @@ const textes = {
 
   .equipe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); gap: 28px; }
   .equipe li { display: flex; gap: 20px; align-items: flex-start; background: var(--fond); padding: 22px; border-radius: var(--rayon); }
+  img.portrait { object-fit: cover; object-position: center 30%; background: var(--ebene); }
   .portrait {
     flex: none; width: 96px; height: 96px; border-radius: 50%;
     display: grid; place-items: center;

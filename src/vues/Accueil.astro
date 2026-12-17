@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import CompteEnT from "../components/CompteEnT.astro";
-import ConversationFaq from "../components/ConversationFaq.astro";
+import Faq from "../components/Faq.astro";
 import { url, type Langue } from "../i18n";
 import { lien } from "../config";
 
@@ -56,7 +56,7 @@ const textes = {
     ],
     cabinetLien: "Découvrir le cabinet",
     questionsTitre: "Questions fréquentes",
-    questionsTexte: "Choisissez une question dans la conversation, le cabinet vous répond. Pour votre situation précise, parlons-en directement.",
+    questionsTexte: "Les réponses aux questions que l'on nous pose le plus souvent. Pour votre situation précise, parlons-en directement.",
     appelTitre: "Un dossier à nous confier ?",
     appelTexte: "Dites-nous en quelques lignes où en est votre comptabilité. Nous vous recontactons pour fixer un rendez-vous.",
     rdv: "Prendre rendez-vous",
@@ -95,7 +95,7 @@ const textes = {
     ],
     cabinetLien: "About the firm",
     questionsTitre: "Frequently asked questions",
-    questionsTexte: "Pick a question in the conversation and the firm will answer. For your own situation, let's talk directly.",
+    questionsTexte: "Answers to the questions we are asked most often. For your own situation, let's talk directly.",
     appelTitre: "Have a file for us?",
     appelTexte: "Tell us in a few lines where your accounts stand. We'll get back to you to arrange a meeting.",
     rdv: "Book an appointment",
@@ -196,7 +196,7 @@ const textes = {
         <h2 id="titre-questions">{textes.questionsTitre}</h2>
         <p class="questions-texte" data-anim="monter">{textes.questionsTexte}</p>
       </div>
-      <ConversationFaq langue={langue} />
+      <Faq langue={langue} />
     </div>
   </section>
 
@@ -321,10 +321,10 @@ const textes = {
   }
 
   /* Questions */
-  .questions { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
+  .questions { display: grid; gap: clamp(28px, 4vw, 48px); }
   .questions > * { min-width: 0; }
   .questions h2 { margin-bottom: 16px; }
-  .questions-texte { color: var(--texte-doux); max-width: 38ch; }
+  .questions-texte { color: var(--texte-doux); max-width: 52ch; margin: 0; }
 
   /* Appel final : un encadré sable, pas une bande pleine largeur de plus */
   .appel { padding-bottom: clamp(56px, 8vw, 104px); }

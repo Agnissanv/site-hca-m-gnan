@@ -1,0 +1,296 @@
+---
+// Questions fréquentes : sommaire des questions à gauche, réponse dans un panneau à droite (ordinateur),
+// liste qui se déplie sur téléphone. Réponses écrites à l'avance, à faire valider par M. Gnan.
+// Toutes les réponses sont dans le HTML : lisibles par Google, Bing et les moteurs IA, même sans JavaScript.
+import { lienWhatsApp } from "../config";
+import { ui, url, type Langue } from "../i18n";
+
+interface Props { langue: Langue }
+const { langue } = Astro.props;
+
+type Question = { question: string; reponses: string[]; action?: { libelle: string; lien: string } };
+
+const rdv = url("contact", langue, "#rendez-vous");
+
+const contenu = {
+  fr: {
+    sommaire: "Liste des questions",
+    absente: "Votre question n'y est pas ?",
+    assistant: "Posez-la à notre assistant",
+    ou: "ou",
+    whatsapp: "écrivez-nous sur WhatsApp",
+    avis: "Réponses générales. Pour votre situation, le cabinet vous répond directement.",
+    questions: [
+      {
+        question: "Qu'est-ce que la facture normalisée électronique (FNE) ?",
+        reponses: [
+          "La FNE est la facture normalisée électronique, le dispositif mis en place par la Direction Générale des Impôts pour l'émission des factures.",
+          "Nous vous aidons à savoir si vous êtes concerné, à mettre l'outil en place et à l'utiliser au quotidien. Pour votre cas précis, le mieux est d'en parler ensemble.",
+        ],
+        action: { libelle: "Prendre rendez-vous", lien: rdv },
+      },
+      {
+        question: "Comment me mettre en règle avec la DGI et la CNPS ?",
+        reponses: [
+          "Être en règle, c'est déposer vos déclarations fiscales (DGI) et sociales (CNPS) dans les délais, et régler les sommes dues.",
+          "Si vous avez pris du retard, nous commençons par un état des lieux, puis nous régularisons votre situation. Ensuite, nous prenons en charge vos déclarations au fil des mois.",
+        ],
+        action: { libelle: "Prendre rendez-vous", lien: rdv },
+      },
+      {
+        question: "Quelles démarches pour créer mon entreprise ?",
+        reponses: [
+          "Nous vous aidons d'abord à choisir la forme juridique adaptée à votre projet : entreprise individuelle, SARL ou autre.",
+          "Nous préparons ensuite les documents et accomplissons avec vous les formalités d'immatriculation et de déclaration fiscale. Une fois l'entreprise créée, nous pouvons tenir votre comptabilité dès le premier jour.",
+        ],
+        action: { libelle: "En parler avec nous", lien: rdv },
+      },
+      {
+        question: "Comment éviter un redressement fiscal ?",
+        reponses: [
+          "Le meilleur moyen, c'est une comptabilité tenue régulièrement, des déclarations exactes et des pièces justificatives bien classées.",
+          "Si vous recevez un avis de vérification, contactez-nous sans attendre : nous préparons le dossier avec vous.",
+        ],
+        action: { libelle: "Prendre rendez-vous", lien: rdv },
+      },
+      {
+        question: "Vos services sont-ils accessibles à une petite entreprise ?",
+        reponses: [
+          "Oui. Nous proposons des formules adaptées aux petites entreprises et aux entrepreneurs.",
+          "Nos honoraires dépendent de la taille de votre entreprise et des missions que vous nous confiez. Décrivez-nous votre activité, nous vous ferons une proposition claire.",
+        ],
+        action: { libelle: "Demander une proposition", lien: url("contact", langue) },
+      },
+      {
+        question: "Pouvez-vous gérer la paie de mes employés ?",
+        reponses: [
+          "Oui. Nous établissons vos bulletins de paie, calculons les cotisations et effectuons vos déclarations à la CNPS.",
+          "Vous restez à jour de vos obligations d'employeur, sans y passer vos soirées.",
+        ],
+        action: { libelle: "Voir nos services", lien: url("services", langue) },
+      },
+      {
+        question: "Mes documents restent-ils confidentiels ?",
+        reponses: [
+          "Oui. Vos documents et vos chiffres sont traités de manière strictement confidentielle.",
+          "Ils ne servent qu'à votre dossier et ne sont communiqués à personne sans votre accord.",
+        ],
+      },
+      {
+        question: "Comment prendre rendez-vous ?",
+        reponses: [
+          "Vous pouvez demander un rendez-vous depuis la page Contact, ou nous écrire directement sur WhatsApp.",
+          "Nous revenons vers vous rapidement pour fixer un créneau.",
+        ],
+        action: { libelle: "Demander un rendez-vous", lien: rdv },
+      },
+    ] as Question[],
+  },
+  en: {
+    sommaire: "List of questions",
+    absente: "Can't find your question?",
+    assistant: "Ask our assistant",
+    ou: "or",
+    whatsapp: "message us on WhatsApp",
+    avis: "General answers. For your own situation, the firm will answer you directly.",
+    questions: [
+      {
+        question: "What is the standardised electronic invoice (FNE)?",
+        reponses: [
+          "The FNE is the standardised electronic invoice, the system set up by the Directorate General of Taxes (DGI) for issuing invoices.",
+          "We help you find out whether you are concerned, set up the tool and use it day to day. For your specific case, the best is to talk it through together.",
+        ],
+        action: { libelle: "Book an appointment", lien: rdv },
+      },
+      {
+        question: "How do I become compliant with the DGI and the CNPS?",
+        reponses: [
+          "Being compliant means filing your tax returns (DGI) and social security returns (CNPS) on time, and paying the amounts due.",
+          "If you have fallen behind, we start by reviewing your situation, then we regularise it. After that, we take care of your returns month after month.",
+        ],
+        action: { libelle: "Book an appointment", lien: rdv },
+      },
+      {
+        question: "What are the steps to set up my company?",
+        reponses: [
+          "First, we help you choose the legal structure that suits your project: sole proprietorship, SARL or another.",
+          "We then prepare the documents and complete the registration and tax declaration formalities with you. Once the company exists, we can keep your accounts from day one.",
+        ],
+        action: { libelle: "Talk to us", lien: rdv },
+      },
+      {
+        question: "How can I avoid a tax reassessment?",
+        reponses: [
+          "The best way is regular bookkeeping, accurate returns and well-organised supporting documents.",
+          "If you receive a notice of tax audit, contact us without delay: we will prepare the file with you.",
+        ],
+        action: { libelle: "Book an appointment", lien: rdv },
+      },
+      {
+        question: "Are your services affordable for a small business?",
+        reponses: [
+          "Yes. We offer packages suited to small businesses and entrepreneurs.",
+          "Our fees depend on the size of your business and the work you entrust to us. Tell us about your business and we will send you a clear proposal.",
+        ],
+        action: { libelle: "Request a proposal", lien: url("contact", langue) },
+      },
+      {
+        question: "Can you handle my employees' payroll?",
+        reponses: [
+          "Yes. We prepare your payslips, calculate contributions and file your returns with the CNPS.",
+          "You stay on top of your employer obligations without spending your evenings on them.",
+        ],
+        action: { libelle: "See our services", lien: url("services", langue) },
+      },
+      {
+        question: "Do my documents stay confidential?",
+        reponses: [
+          "Yes. Your documents and figures are treated as strictly confidential.",
+          "They are used only for your file and are never shared without your consent.",
+        ],
+      },
+      {
+        question: "How do I book an appointment?",
+        reponses: [
+          "You can request an appointment from the Contact page, or message us directly on WhatsApp.",
+          "We will get back to you quickly to set a time.",
+        ],
+        action: { libelle: "Request an appointment", lien: rdv },
+      },
+    ] as Question[],
+  },
+}[langue];
+
+const num = (i: number) => String(i + 1).padStart(2, "0");
+
+// Les mêmes questions-réponses en données structurées FAQPage (lues par Google, Bing et les moteurs IA).
+const faqStructuree = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: langue,
+  mainEntity: contenu.questions.map((q) => ({
+    "@type": "Question",
+    name: q.question,
+    acceptedAnswer: { "@type": "Answer", text: q.reponses.join(" ") },
+  })),
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(faqStructuree)} />
+<div class="faq-bloc" data-anim="monter">
+  <div class="faq" data-faq aria-label={contenu.sommaire} role="group" style={`--n: ${contenu.questions.length}`}>
+    {contenu.questions.map((q, i) => (
+      <>
+        <h3 class="faq-q">
+          <button type="button" id={`faq-q-${i}`} aria-expanded={i === 0 ? "true" : "false"} aria-controls={`faq-r-${i}`}>
+            <span class="faq-num" aria-hidden="true">{num(i)}</span>
+            <span class="faq-texte">{q.question}</span>
+            <svg class="faq-signe" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path class="faq-vertical" d="M12 5v14" /></svg>
+          </button>
+        </h3>
+        <div class="faq-r" id={`faq-r-${i}`} role="region" aria-labelledby={`faq-q-${i}`} data-actif={i === 0 ? "" : undefined}>
+          <p class="faq-r-tete" aria-hidden="true"><span>{num(i)}</span>{q.question}</p>
+          {q.reponses.map((r) => <p>{r}</p>)}
+          {q.action && <a class="faq-action" href={q.action.lien}>{q.action.libelle} <span aria-hidden="true">→</span></a>}
+        </div>
+      </>
+    ))}
+  </div>
+  <p class="faq-pied">
+    {contenu.absente}{" "}
+    <button type="button" class="faq-lien" data-ouvrir-assistant>{contenu.assistant}</button>{" "}
+    {contenu.ou}{" "}
+    <a class="faq-lien" href={lienWhatsApp(ui[langue].messageWhatsApp)} target="_blank" rel="noopener">{contenu.whatsapp}</a>.
+    <span class="faq-avis">{contenu.avis}</span>
+  </p>
+</div>
+
+<style>
+  .faq-bloc { min-width: 0; }
+  .faq { border-top: 1px solid var(--trait); }
+  .faq-q { margin: 0; font: inherit; }
+  .faq-q button {
+    position: relative; width: 100%; display: grid; grid-template-columns: 2.4em 1fr auto; align-items: center; gap: 12px;
+    padding: 20px 4px; background: none; border: 0; border-bottom: 1px solid var(--trait);
+    font: 500 1.04rem/1.4 var(--f-texte); color: var(--texte-doux); text-align: left; cursor: pointer;
+    transition: color 0.25s ease;
+  }
+  /* Trait jaune soleil sous la question active, comme la page en cours dans le menu */
+  .faq-q button::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--soleil);
+    transform: scaleX(0); transform-origin: left; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .faq-q button:hover { color: var(--ebene); }
+  .faq-q button[aria-expanded="true"] { color: var(--ebene); font-weight: 650; }
+  .faq-q button[aria-expanded="true"]::after { transform: scaleX(1); }
+  .faq-q button:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+  .faq-num { font: 600 0.82rem/1 var(--f-texte); color: var(--brun); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+  .faq-signe { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .faq-vertical { transform-origin: center; transition: transform 0.3s ease; }
+  .faq-q button[aria-expanded="true"] .faq-vertical { transform: scaleY(0); }
+
+  .faq-r { display: none; }
+  .faq-r[data-actif] { display: block; animation: faq-entree 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .faq-r p { margin: 0 0 14px; color: var(--texte-doux); line-height: 1.7; }
+  .faq-r-tete { display: none; }
+  .faq-action { display: inline-flex; gap: 8px; margin-top: 6px; font-weight: 600; color: var(--ebene); text-decoration: underline; text-decoration-color: var(--soleil); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .faq-action:hover { color: var(--brun); }
+
+  .faq-pied { margin: 28px 0 0; color: var(--texte-doux); font-size: 0.98rem; }
+  .faq-lien { padding: 0; background: none; border: 0; font: inherit; color: var(--ebene); font-weight: 600; text-decoration: underline; text-decoration-color: var(--soleil); text-underline-offset: 4px; cursor: pointer; }
+  .faq-avis { display: block; margin-top: 6px; font-size: 0.88rem; opacity: 0.85; }
+
+  @keyframes faq-entree { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .faq-r[data-actif] { animation: none; } }
+
+  /* Ordinateur : sommaire à gauche, panneau de réponse à droite */
+  @media (min-width: 861px) {
+    .faq {
+      display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(36px, 5vw, 80px);
+      grid-template-rows: repeat(var(--n), auto) 1fr;
+    }
+    .faq-q { grid-column: 1; }
+    .faq-signe { display: none; }
+    .faq-q button { grid-template-columns: 2.4em 1fr; }
+    .faq-r { grid-column: 2; grid-row: 1 / -1; align-self: start; margin-top: 18px; padding: clamp(28px, 3.4vw, 44px); background: var(--sable); border-radius: var(--rayon); }
+    .faq-r-tete { display: block; margin: 0 0 18px !important; font: 650 1.3rem/1.35 var(--f-display) !important; color: var(--ebene) !important; }
+    .faq-r-tete span { display: block; margin-bottom: 10px; font: 600 0.82rem/1 var(--f-texte); color: var(--brun); }
+  }
+  /* Téléphone : liste qui se déplie, la réponse sous sa question */
+  @media (max-width: 860px) {
+    .faq-r[data-actif] { padding: 4px 4px 22px calc(2.4em + 16px); border-bottom: 1px solid var(--trait); }
+    .faq-q:has(+ .faq-r[data-actif]) button { border-bottom-color: transparent; }
+    .faq-q:has(+ .faq-r[data-actif]) button::after { display: none; }
+  }
+</style>
+
+<script>
+  const ordinateur = window.matchMedia("(min-width: 861px)");
+  document.querySelectorAll<HTMLElement>("[data-faq]").forEach((faq) => {
+    const boutons = [...faq.querySelectorAll<HTMLButtonElement>(".faq-q button")];
+    const ouvrir = (b: HTMLButtonElement) => {
+      const deja = b.getAttribute("aria-expanded") === "true";
+      // Sur ordinateur une réponse est toujours affichée ; sur téléphone, recliquer referme
+      if (deja && ordinateur.matches) return;
+      boutons.forEach((autre) => {
+        const actif = autre === b && !deja;
+        autre.setAttribute("aria-expanded", String(actif));
+        document.getElementById(autre.getAttribute("aria-controls")!)?.toggleAttribute("data-actif", actif);
+      });
+    };
+    boutons.forEach((b, i) => {
+      b.addEventListener("click", () => ouvrir(b));
+      b.addEventListener("keydown", (e) => {
+        const cible = e.key === "ArrowDown" ? boutons[i + 1] : e.key === "ArrowUp" ? boutons[i - 1] : e.key === "Home" ? boutons[0] : e.key === "End" ? boutons.at(-1) : undefined;
+        if (!cible) return;
+        e.preventDefault();
+        cible.focus();
+      });
+    });
+    // En repassant sur ordinateur, s'assurer qu'une réponse reste affichée
+    ordinateur.addEventListener("change", () => {
+      if (ordinateur.matches && !boutons.some((b) => b.getAttribute("aria-expanded") === "true")) ouvrir(boutons[0]);
+    });
+  });
+  document.querySelectorAll("[data-ouvrir-assistant]").forEach((b) =>
+    b.addEventListener("click", () => document.querySelector<HTMLButtonElement>(".pastille-assistant")?.click()));
+</script>

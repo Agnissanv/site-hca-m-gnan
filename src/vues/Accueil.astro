@@ -2,8 +2,8 @@
 import Base from "../layouts/Base.astro";
 import CompteEnT from "../components/CompteEnT.astro";
 import Faq from "../components/Faq.astro";
-import { url, type Langue } from "../i18n";
-import { lien } from "../config";
+import { ui, url, type Langue } from "../i18n";
+import { lien, lienWhatsApp } from "../config";
 import { contenus, urlService, type IdService } from "../services";
 
 interface Props { langue: Langue }
@@ -27,7 +27,10 @@ const textes = {
     titre: "Accueil",
     description: "Cabinet de conseil à Abidjan : comptabilité et fiscalité, paie, gestion financière, audit, création d'entreprise et digitalisation (FNE) pour les PME et les entrepreneurs de Côte d'Ivoire.",
     titreHero: "Pilotez votre entreprise. Nous sécurisons vos chiffres.",
-    chapeau: "Comptabilité et fiscalité, paie, conseil financier, audit, création d'entreprise et digitalisation. Vous avancez l'esprit tranquille, avec des interlocuteurs qui connaissent votre dossier.",
+    chapeau: "Votre partenaire en comptabilité, fiscalité, gestion financière et accompagnement des entreprises dans toute l'Afrique.",
+    chapeauSuite: "Nous accompagnons les entrepreneurs, TPE, PME, commerçants et organisations dans la maîtrise de leurs obligations et l'amélioration de leurs performances.",
+    devis: "Demander un devis",
+    conseiller: "Parler à un conseiller",
     situationsTitre: "Vous vous reconnaissez ?",
     situationsTexte: "Derrière chaque entreprise, il y a quelqu'un qui porte tout. Voici ce que nous pouvons vous retirer des épaules.",
     servicesTitre: "Six métiers pour accompagner votre entreprise",
@@ -53,7 +56,7 @@ const textes = {
     confidentialite: "Vos chiffres et vos documents restent au cabinet. Ils ne sont communiqués à personne sans votre accord.",
     equipe: [
       { initiales: "JG", photo: "joel-gnan", nom: "Joël GNAN", fonction: "Gérant associé, diplômé du DSCG" },
-      { initiales: "PM", nom: "Paul M'BODI ASSOMA", fonction: "Associé, expert-comptable inscrit à l'OECCI" },
+      { initiales: "PM", photo: "paul-mbodi-assoma", nom: "Paul M'BODI ASSOMA", fonction: "Associé, expert-comptable inscrit à l'OECCI" },
     ],
     cabinetLien: "Découvrir le cabinet",
     questionsTitre: "Questions fréquentes",
@@ -66,7 +69,10 @@ const textes = {
     titre: "Home",
     description: "Advisory firm in Abidjan: accounting and tax, payroll, financial management, audit, business set-up and digitalisation (FNE) for SMEs and entrepreneurs in Côte d'Ivoire.",
     titreHero: "Run your business. We keep your figures safe.",
-    chapeau: "Accounting and tax, payroll, financial advice, audit, business set-up and digitalisation. You move forward with peace of mind, with people who know your file.",
+    chapeau: "Your partner in accounting, tax, financial management and business support across Africa.",
+    chapeauSuite: "We help entrepreneurs, small and medium-sized businesses, traders and organisations to manage their obligations and improve their performance.",
+    devis: "Request a quote",
+    conseiller: "Talk to an adviser",
     situationsTitre: "Does this sound familiar?",
     situationsTexte: "Behind every business there is someone carrying it all. Here is what we can take off your shoulders.",
     servicesTitre: "Six areas of expertise for your business",
@@ -92,7 +98,7 @@ const textes = {
     confidentialite: "Your figures and documents stay with the firm. They are never shared without your consent.",
     equipe: [
       { initiales: "JG", photo: "joel-gnan", nom: "Joël GNAN", fonction: "Managing Partner, DSCG graduate" },
-      { initiales: "PM", nom: "Paul M'BODI ASSOMA", fonction: "Partner, chartered accountant (OECCI)" },
+      { initiales: "PM", photo: "paul-mbodi-assoma", nom: "Paul M'BODI ASSOMA", fonction: "Partner, chartered accountant (OECCI)" },
     ],
     cabinetLien: "About the firm",
     questionsTitre: "Frequently asked questions",
@@ -118,7 +124,11 @@ const textes = {
     <div class="conteneur">
       <div class="hero-texte">
         <h1>{textes.titreHero.split(/(?<=\.) /).map((phrase, i) => <>{i > 0 && <br />}{phrase}</>)}</h1>
-        <p class="hero-chapeau">{textes.chapeau}</p>
+        <p class="hero-chapeau"><strong>{textes.chapeau}</strong> {textes.chapeauSuite}</p>
+        <div class="actions hero-actions">
+          <a class="bouton bouton-soleil" href={url("contact", langue, "#devis")}>{textes.devis}</a>
+          <a class="bouton hero-contour" href={lienWhatsApp(ui[langue].messageWhatsApp)} target="_blank" rel="noopener">{textes.conseiller}</a>
+        </div>
       </div>
     </div>
     <div class="defiler" aria-hidden="true"><span></span></div>
@@ -245,6 +255,10 @@ const textes = {
     margin: 0; max-width: 56ch; font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.6;
     color: rgba(255, 255, 255, 0.9); text-shadow: 0 1px 12px rgba(36, 24, 15, 0.8);
   }
+  .hero-chapeau strong { display: block; margin-bottom: 8px; font-weight: 650; color: #fff; }
+  .hero-actions { margin-top: 28px; }
+  .hero-contour { border-color: rgba(255, 255, 255, 0.75); color: #fff; background: rgba(36, 24, 15, 0.35); }
+  .hero-contour:hover { background: #fff; border-color: #fff; color: var(--ebene); }
   /* Invitation à défiler : un trait qui coule vers le bas */
   .defiler { position: absolute; left: 50%; bottom: 22px; width: 1px; height: 52px; margin-left: -0.5px; overflow: hidden; background: rgba(255, 255, 255, 0.18); }
   .defiler span { position: absolute; inset: 0; background: var(--soleil); transform: translateY(-100%); animation: couler 2.2s cubic-bezier(.65, 0, .35, 1) infinite; }

@@ -81,6 +81,7 @@ function heros(petit: boolean) {
       onComplete: () => lignes.revert(), // le titre redevient un texte normal (redimensionnement, traduction…)
     }, 0.5)
     .from(chapeau, { y: 26, autoAlpha: 0, duration: 0.9 }, 0.85)
+    .from(hero.querySelector(".hero-actions"), { y: 22, autoAlpha: 0, duration: 0.8 }, 1)
     .from(".entete .barre", { y: -18, autoAlpha: 0, duration: 1, clearProps: "transform,opacity,visibility" }, 0.7)
     .from(".flottants", { y: 24, autoAlpha: 0, duration: 0.9, clearProps: "transform,opacity,visibility" }, 1.1)
     .from(defiler, { autoAlpha: 0, duration: 0.8 }, 1.3);

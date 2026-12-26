@@ -74,6 +74,8 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .bande { padding-block: clamp(64px, 9vw, 120px); }
 .bande-claire { background: var(--sable); }
 .bande-sombre { background: var(--ebene); color: var(--sable); }
+/* Dernier bandeau d'une page : brun, pour ne pas se confondre avec le pied de page ébène */
+main > .bande-sombre:last-of-type { background: var(--brun); }
 .bande-sombre .etiquette { color: var(--soleil); }
 .bande-sombre a:hover { color: var(--soleil); }
 

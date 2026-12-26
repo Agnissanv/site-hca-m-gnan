@@ -26,7 +26,7 @@ export const url = (page: Page, langue: Langue, ancre = "") => lien(routes[page]
 /** Menu principal, dans l'ordre proposé par M. Gnan (sans les « nos »).
     « Références » viendra ici quand il aura fourni des noms de clients avec leur accord. */
 export const menu: { page: Page; ancre?: string; nom: "accueil" | "cabinet" | "services" | "formations" | "publications" | "contact" }[] = [
-  { page: "accueil", nom: "accueil" }, // affiché seulement dans le menu du téléphone et le pied de page
+  { page: "accueil", nom: "accueil" }, // affiché seulement dans le menu du téléphone
   { page: "cabinet", nom: "cabinet" },
   { page: "services", nom: "services" },
   { page: "formations", nom: "formations" },
@@ -56,7 +56,6 @@ export const ui = {
     navAria: "Navigation principale",
     langueAria: "Langue du site",
     nousJoindre: "Nous joindre",
-    leSite: "Le site",
     nousSuivre: "Nous suivre",
     signature: "La comptabilité au service de votre vision",
     resume: "Comptabilité et fiscalité, paie, conseil financier, audit, création d'entreprise et digitalisation, pour les entreprises en Afrique et à l'international.",
@@ -90,7 +89,6 @@ export const ui = {
     navAria: "Main navigation",
     langueAria: "Site language",
     nousJoindre: "Get in touch",
-    leSite: "Site",
     nousSuivre: "Follow us",
     signature: "Accounting at the service of your vision",
     resume: "Accounting and tax, payroll, financial advice, audit, business set-up and digitalisation for businesses across Africa and internationally.",

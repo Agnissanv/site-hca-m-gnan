@@ -64,7 +64,7 @@ function heros(petit: boolean) {
   const hero = document.querySelector<HTMLElement>(".hero");
   if (!hero) return;
   const fond = hero.querySelector(".hero-fond");
-  const image = hero.querySelector(".hero-fond img");
+  const image = hero.querySelector(".hero-media");
   const titre = hero.querySelector<HTMLElement>("h1");
   const chapeau = hero.querySelector(".hero-chapeau");
   const defiler = hero.querySelector(".defiler");

@@ -24,10 +24,9 @@ export const url = (page: Page, langue: Langue, ancre = "") => lien(routes[page]
 
 /** Menu principal, dans l'ordre proposé par M. Gnan (sans les « nos »).
     « Références » viendra ici quand il aura fourni des noms de clients avec leur accord. */
-export const menu: { page: Page; ancre?: string; nom: "accueil" | "cabinet" | "equipe" | "services" | "publications" | "contact" }[] = [
+export const menu: { page: Page; ancre?: string; nom: "accueil" | "cabinet" | "services" | "publications" | "contact" }[] = [
   { page: "accueil", nom: "accueil" }, // affiché seulement dans le menu du téléphone et le pied de page
   { page: "cabinet", nom: "cabinet" },
-  { page: "cabinet", nom: "equipe", ancre: "#equipe" },
   { page: "services", nom: "services" },
   { page: "publications", nom: "publications" },
   { page: "contact", nom: "contact" },
@@ -44,7 +43,7 @@ const nbsp = " ";
 
 export const ui = {
   fr: {
-    nav: { accueil: "Accueil", cabinet: "Qui sommes-nous", equipe: "Équipe", services: "Services", publications: "Publications", contact: "Contact", legal: "Mentions légales", temoignages: "Témoignages" },
+    nav: { accueil: "Accueil", cabinet: "Qui sommes-nous", services: "Services", publications: "Publications", contact: "Contact", legal: "Mentions légales", temoignages: "Témoignages" },
     rdv: "Prendre rendez-vous",
     allerContenu: "Aller au contenu",
     accueilAria: "Horizon Comptable Afrique, accueil",
@@ -78,7 +77,7 @@ export const ui = {
     },
   },
   en: {
-    nav: { accueil: "Home", cabinet: "About us", equipe: "Team", services: "Services", publications: "Publications", contact: "Contact", legal: "Legal notice", temoignages: "Testimonials" },
+    nav: { accueil: "Home", cabinet: "About us", services: "Services", publications: "Publications", contact: "Contact", legal: "Legal notice", temoignages: "Testimonials" },
     rdv: "Book an appointment",
     allerContenu: "Skip to content",
     accueilAria: "Horizon Comptable Afrique, home",

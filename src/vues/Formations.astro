@@ -1,0 +1,179 @@
+---
+// Page Formations : textes envoyés par M. Gnan le 26/12/2026 (domaines, public, approche, engagements, phrases de fin).
+// L'ouverture et « ce que vivent les équipes » sont rédigés à partir de ses textes ; anglais : notre traduction.
+// Agrément FDFP : notifié mais pas encore retiré (26/12/2026) ; ne rien afficher avant que le client ait le document.
+import Base from "../layouts/Base.astro";
+import { url, zoneDesservie, type Langue } from "../i18n";
+import { cabinet, lien, lienWhatsApp } from "../config";
+
+interface Props { langue: Langue }
+const { langue } = Astro.props;
+
+const textes = {
+  fr: {
+    titre: "Formations en comptabilité, fiscalité et gestion",
+    description: "Formations pratiques en SYSCOHADA, fiscalité, FNE, paie, trésorerie et logiciels comptables. En présentiel, à distance ou dans votre entreprise.",
+    titrePage: "Formations",
+    chapeau: "Formez-vous aujourd'hui pour mieux réussir demain.",
+    demander: "Demander une formation", whatsapp: "Écrire sur WhatsApp",
+    message: "Bonjour, je souhaite des informations sur vos formations.",
+    vecuTitre: "Savoir faire, et ne plus douter",
+    vecuTexte: "Une déclaration à remplir, un logiciel mal maîtrisé, une règle qui change : quand on n'est pas sûr de soi, chaque tâche pèse. Bien formé, vous travaillez avec assurance, et vos équipes aussi.",
+    domaines: "Domaines d'intervention",
+    domainesTexte: "Chaque formation est construite en fonction du besoin de votre entreprise.",
+    liste: ["Comptabilité générale et SYSCOHADA", "Fiscalité des entreprises en Afrique", "Facturation Normalisée Électronique (FNE)", "Gestion de la paie et obligations sociales", "Gestion financière et trésorerie", "Audit et contrôle de gestion", "Logiciels comptables et outils numériques", "Entrepreneuriat et management"],
+    approche: "Notre approche pédagogique",
+    approcheTexte: "Chez Horizon Comptable Afrique Formation, nous privilégions une pédagogie axée sur la pratique, les études de cas, les exercices d'application et les situations réelles rencontrées en entreprise.",
+    formats: [
+      { nom: "En présentiel", texte: "Vous échangez directement avec le formateur." },
+      { nom: "À distance", texte: "Vous suivez la formation de là où vous êtes." },
+      { nom: "Au sein de votre organisation", texte: "Vos équipes se forment ensemble, sur leur lieu de travail." },
+    ],
+    attestation: "Une attestation vous est remise à la fin de la formation.",
+    engagements: "Nos engagements",
+    engagementsListe: ["Des contenus adaptés aux réalités professionnelles", "Une approche pédagogique pratique", "Un accompagnement orienté vers les résultats", "Une transmission de compétences directement applicables"],
+    public: "À qui s'adressent nos formations ?",
+    publicTexte: "Que vous débutiez ou que vous dirigiez une équipe, vous avez votre place.",
+    publicListe: ["Étudiants et jeunes diplômés", "Comptables et gestionnaires", "Entrepreneurs", "Responsables administratifs et financiers", "Entreprises", "Associations et organisations professionnelles"],
+    appelTitre: "La compétence au service de la performance",
+    appelTexte: "Contactez-nous pour solliciter une formation sur mesure. Dites-nous qui vous souhaitez former et sur quel sujet : nous vous répondons avec une proposition et un devis.",
+  },
+  en: {
+    titre: "Training in accounting, tax and management",
+    description: "Practical training in SYSCOHADA, tax, e-invoicing (FNE), payroll, cash management and accounting software. In person, online or at your company.",
+    titrePage: "Training",
+    chapeau: "Train today to succeed better tomorrow.",
+    demander: "Request training", whatsapp: "Message us on WhatsApp",
+    message: "Hello, I would like information about your training courses.",
+    vecuTitre: "Know what to do, and stop doubting",
+    vecuTexte: "A return to fill in, software you have not mastered, a rule that changes: when you are unsure of yourself, every task weighs on you. With the right training, you work with confidence, and so do your teams.",
+    domaines: "Areas of training",
+    domainesTexte: "Every course is built around the needs of your business.",
+    liste: ["General accounting and SYSCOHADA", "Business taxation in Africa", "Standardised electronic invoicing (FNE)", "Payroll and social security obligations", "Financial and cash management", "Audit and management control", "Accounting software and digital tools", "Entrepreneurship and management"],
+    approche: "Our teaching approach",
+    approcheTexte: "At Horizon Comptable Afrique Formation, we favour hands-on teaching based on practice, case studies, exercises and real situations met in business.",
+    formats: [
+      { nom: "In person", texte: "You talk directly with the trainer." },
+      { nom: "Online", texte: "You follow the course from wherever you are." },
+      { nom: "Within your organisation", texte: "Your teams train together, at their workplace." },
+    ],
+    attestation: "You receive a certificate of attendance at the end of the course.",
+    engagements: "Our commitments",
+    engagementsListe: ["Content suited to the realities of work", "A practical teaching approach", "Support focused on results", "Skills you can apply straight away"],
+    public: "Who is our training for?",
+    publicTexte: "Whether you are starting out or leading a team, there is a place for you.",
+    publicListe: ["Students and recent graduates", "Accountants and managers", "Entrepreneurs", "Administrative and finance officers", "Companies", "Associations and professional organisations"],
+    appelTitre: "Skills at the service of performance",
+    appelTexte: "Contact us to request tailor-made training. Tell us who you want to train and on what subject: we will reply with a proposal and a quote.",
+  },
+}[langue];
+
+const lienDemande = url("contact", langue, "?service=formations#devis");
+const donnees = {
+  "@context": "https://schema.org",
+  "@type": "Service", name: textes.titre, serviceType: textes.titrePage, description: textes.description,
+  url: new URL(url("formations", langue), Astro.site).toString(),
+  provider: { "@id": `${cabinet.domaine}/#cabinet` },
+  areaServed: zoneDesservie,
+};
+---
+<Base titre={textes.titre} description={textes.description} langue={langue} page="formations">
+  <script type="application/ld+json" set:html={JSON.stringify(donnees)} />
+
+  <section class="page-tete">
+    <div class="conteneur tete">
+      <div>
+        <h1>{textes.titrePage}</h1>
+        <p class="chapeau">{textes.chapeau}</p>
+        <div class="actions">
+          <a class="bouton bouton-plein" href={lienDemande}>{textes.demander}</a>
+          <a class="bouton bouton-contour" href={lienWhatsApp(textes.message)} target="_blank" rel="noopener">{textes.whatsapp}</a>
+        </div>
+      </div>
+      <figure class="photo-illustration tete-photo"><img src={lien("/img/services/formations-1100.webp")} srcset={`${lien("/img/services/formations-640.webp")} 640w, ${lien("/img/services/formations-1100.webp")} 1100w`} sizes="(max-width: 860px) 92vw, 46vw" width="1100" height="733" alt="" fetchpriority="high" decoding="async" /></figure>
+    </div>
+  </section>
+
+  <section class="bande" aria-labelledby="titre-vecu">
+    <div class="conteneur deux">
+      <h2 id="titre-vecu">{textes.vecuTitre}</h2>
+      <p class="chapeau sans-marge" data-anim="monter">{textes.vecuTexte}</p>
+    </div>
+  </section>
+
+  <section class="bande bande-claire" aria-labelledby="titre-domaines">
+    <div class="conteneur">
+      <div class="deux tete-liste">
+        <h2 id="titre-domaines">{textes.domaines}</h2>
+        <p class="doux" data-anim="monter">{textes.domainesTexte}</p>
+      </div>
+      <ul class="pointage domaines">{textes.liste.map((d) => <li>{d}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="bande" aria-labelledby="titre-approche">
+    <div class="conteneur deux">
+      <div>
+        <h2 id="titre-approche">{textes.approche}</h2>
+        <p class="doux approche-texte" data-anim="monter">{textes.approcheTexte}</p>
+        <p class="attestation" data-anim="monter">{textes.attestation}</p>
+      </div>
+      <ul class="formats">
+        {textes.formats.map((f) => <li data-anim="monter"><h3>{f.nom}</h3><p>{f.texte}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bande bande-claire" aria-labelledby="titre-public">
+    <div class="conteneur deux">
+      <div>
+        <h2 id="titre-public">{textes.public}</h2>
+        <p class="doux approche-texte" data-anim="monter">{textes.publicTexte}</p>
+      </div>
+      <ul class="pointage">{textes.publicListe.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="bande" aria-labelledby="titre-engagements">
+    <div class="conteneur deux">
+      <h2 id="titre-engagements">{textes.engagements}</h2>
+      <ul class="pointage engagements">{textes.engagementsListe.map((e) => <li>{e}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="bande bande-sombre" aria-labelledby="titre-appel">
+    <div class="conteneur appel">
+      <div>
+        <h2 id="titre-appel">{textes.appelTitre}</h2>
+        <p class="appel-texte" data-anim="monter">{textes.appelTexte}</p>
+        <p class="appel-liens" data-anim="monter"><a href={lienWhatsApp(textes.message)} target="_blank" rel="noopener">{cabinet.telephone}</a><a href={`mailto:${cabinet.email}`}>{cabinet.email}</a></p>
+      </div>
+      <div class="actions"><a class="bouton bouton-plein" href={lienDemande}>{textes.demander}</a></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .tete { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .tete .actions { margin-top: 28px; }
+  .tete-photo { margin: 0; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 20px clamp(28px, 6vw, 80px); align-items: start; }
+  .sans-marge, .doux { margin: 0; }
+  .doux { color: var(--texte-doux); }
+  .tete-liste { margin-bottom: clamp(24px, 4vw, 44px); }
+  .domaines { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(28px, 6vw, 80px); }
+  .approche-texte { margin-top: 18px; }
+  .attestation { margin: 28px 0 0; padding-left: 16px; border-left: 3px solid var(--soleil); font-weight: 600; max-width: 44ch; }
+  .formats { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ebene); }
+  .formats li { padding-block: 22px; border-bottom: 1px solid var(--trait); }
+  .formats h3 { font-size: 1.25rem; margin-bottom: 6px; }
+  .formats p { margin: 0; color: var(--texte-doux); }
+  .engagements li { font-size: 1.12rem; font-weight: 550; }
+  .appel { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px; }
+  .appel-texte { margin: 14px 0 0; max-width: 60ch; color: var(--sable-fonce); }
+  .appel-liens { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 18px 0 0; }
+  @media (max-width: 860px) {
+    .tete, .deux, .domaines { grid-template-columns: 1fr; }
+    .formats { margin-top: 16px; }
+  }
+</style>

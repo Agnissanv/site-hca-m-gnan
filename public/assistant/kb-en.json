@@ -24,6 +24,22 @@
       }
     },
     {
+      "id": "formations",
+      "sujet": "Training",
+      "mots": [
+        "training",
+        "a course",
+        "courses",
+        "trainer",
+        "learn"
+      ],
+      "reponse": "We train students, professionals and company teams: SYSCOHADA, tax, FNE, payroll, cash management, audit and management control, accounting software, entrepreneurship and management. Courses are adapted to your needs, in person, online or within your organisation. You receive a certificate of attendance at the end.",
+      "action": {
+        "libelle": "See our training",
+        "lien": "/en/training/"
+      }
+    },
+    {
       "id": "equipe",
       "sujet": "The partners",
       "mots": [

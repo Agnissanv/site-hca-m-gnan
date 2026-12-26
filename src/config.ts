@@ -18,7 +18,6 @@ export const cabinet = {
   legal: {
     forme: "Société à responsabilité limitée (SARL)",
     capital: "3 000 000 FCFA",
-    rccm: "CI-DIV-01-2026-B12-00090",
     siege: "Quartier Jérusalem Forestier, BP 189 Divo, Côte d'Ivoire",
     directeurPublication: "M. GNAN Younegnre Joël, Gérant",
   },

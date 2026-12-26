@@ -193,6 +193,7 @@ const t = ui[langue];
           <label class="large">{textes.service}
             <select name="service">
               {idsServices.map((id) => <option value={contenus.fr[id].titre} data-id={id}>{contenus[langue][id].titre}</option>)}
+              <option value="Formations" data-id="formations">{langue === "fr" ? "Formations" : "Training"}</option>
               <option value="Plusieurs services ou à préciser" data-id="" selected>{textes.serviceAutre}</option>
             </select>
           </label>

@@ -4,7 +4,7 @@
 import { lien } from "./config";
 
 export type Langue = "fr" | "en";
-export type Page = "accueil" | "cabinet" | "services" | "contact" | "legal" | "temoignages" | "publications";
+export type Page = "accueil" | "cabinet" | "services" | "formations" | "contact" | "legal" | "temoignages" | "publications";
 
 export const langues: Langue[] = ["fr", "en"];
 
@@ -13,6 +13,7 @@ export const routes: Record<Page, Record<Langue, string>> = {
   accueil: { fr: "/", en: "/en/" },
   cabinet: { fr: "/a-propos", en: "/en/about" },
   services: { fr: "/services", en: "/en/services" },
+  formations: { fr: "/formations", en: "/en/training" },
   contact: { fr: "/contact", en: "/en/contact" },
   legal: { fr: "/mentions-legales", en: "/en/legal" },
   publications: { fr: "/publications", en: "/en/publications" },
@@ -24,10 +25,11 @@ export const url = (page: Page, langue: Langue, ancre = "") => lien(routes[page]
 
 /** Menu principal, dans l'ordre proposé par M. Gnan (sans les « nos »).
     « Références » viendra ici quand il aura fourni des noms de clients avec leur accord. */
-export const menu: { page: Page; ancre?: string; nom: "accueil" | "cabinet" | "services" | "publications" | "contact" }[] = [
+export const menu: { page: Page; ancre?: string; nom: "accueil" | "cabinet" | "services" | "formations" | "publications" | "contact" }[] = [
   { page: "accueil", nom: "accueil" }, // affiché seulement dans le menu du téléphone et le pied de page
   { page: "cabinet", nom: "cabinet" },
   { page: "services", nom: "services" },
+  { page: "formations", nom: "formations" },
   { page: "publications", nom: "publications" },
   { page: "contact", nom: "contact" },
 ];
@@ -43,7 +45,7 @@ const nbsp = " ";
 
 export const ui = {
   fr: {
-    nav: { accueil: "Accueil", cabinet: "Qui sommes-nous", services: "Services", publications: "Publications", contact: "Contact", legal: "Mentions légales", temoignages: "Témoignages" },
+    nav: { accueil: "Accueil", cabinet: "Qui sommes-nous", services: "Services", formations: "Formations", publications: "Publications", contact: "Contact", legal: "Mentions légales", temoignages: "Témoignages" },
     rdv: "Prendre rendez-vous",
     allerContenu: "Aller au contenu",
     accueilAria: "Horizon Comptable Afrique, accueil",
@@ -77,7 +79,7 @@ export const ui = {
     },
   },
   en: {
-    nav: { accueil: "Home", cabinet: "About us", services: "Services", publications: "Publications", contact: "Contact", legal: "Legal notice", temoignages: "Testimonials" },
+    nav: { accueil: "Home", cabinet: "About us", services: "Services", formations: "Training", publications: "Publications", contact: "Contact", legal: "Legal notice", temoignages: "Testimonials" },
     rdv: "Book an appointment",
     allerContenu: "Skip to content",
     accueilAria: "Horizon Comptable Afrique, home",

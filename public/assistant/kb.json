@@ -24,6 +24,31 @@
       }
     },
     {
+      "id": "formations",
+      "sujet": "Les formations",
+      "mots": [
+        "une formation",
+        "la formation",
+        "de formation",
+        "vos formations",
+        "des formations",
+        "les formations",
+        "formation sur mesure",
+        "se former",
+        "me former",
+        "former mon",
+        "former mes",
+        "former nos",
+        "formateur",
+        "attestation de formation"
+      ],
+      "reponse": "Nous formons les étudiants, les professionnels et les équipes d'entreprise : SYSCOHADA, fiscalité, FNE, paie, trésorerie, audit et contrôle de gestion, logiciels comptables, entrepreneuriat et management. La formation est adaptée à votre besoin, en présentiel, à distance ou dans votre organisation. Une attestation est remise à la fin.",
+      "action": {
+        "libelle": "Voir les formations",
+        "lien": "/formations/"
+      }
+    },
+    {
       "id": "equipe",
       "sujet": "Les associés",
       "mots": [

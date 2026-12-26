@@ -10,8 +10,39 @@ const reseaux = [
   { nom: "LinkedIn", href: cabinet.linkedin },
   { nom: "Facebook", href: cabinet.facebook },
 ].filter((r) => r.href.startsWith("http"));
+
+// Bloc demandé par M. Gnan le 26/12/2026, sur le modèle de Deloitte, sans les pays du Maghreb.
+// « Nous intervenons » et non « Notre présence » : aucun bureau confirmé hors d'Abidjan.
+// « Nos alliances » : à ajouter quand il aura de vrais partenaires à citer.
+const travailler = {
+  fr: {
+    titre: "Travailler avec nous", contacter: "Nous contacter", rejoindre: "Nous rejoindre", qui: "Qui sommes-nous\u00a0?", bureau: "Notre bureau à Abidjan",
+    objet: "Candidature", afrique: "Nous intervenons en Afrique",
+    pays: ["Bénin", "Cameroun", "Côte d'Ivoire", "Gabon", "RDC", "Sénégal", "Togo"],
+  },
+  en: {
+    titre: "Work with us", contacter: "Contact us", rejoindre: "Join us", qui: "Who we are", bureau: "Our office in Abidjan",
+    objet: "Job application", afrique: "We work across Africa",
+    pays: ["Benin", "Cameroon", "Côte d'Ivoire", "Gabon", "DRC", "Senegal", "Togo"],
+  },
+}[langue];
 ---
 <footer class="pied">
+  <div class="conteneur travailler">
+    <div>
+      <h2>{travailler.titre}</h2>
+      <ul class="grands-liens">
+        <li><a href={url("contact", langue)}>{travailler.contacter}</a></li>
+        <li><a href={`mailto:${cabinet.email}?subject=${encodeURIComponent(travailler.objet)}`}>{travailler.rejoindre}</a></li>
+        <li><a href={url("cabinet", langue)}>{travailler.qui}</a></li>
+        <li><a href={url("contact", langue)}>{travailler.bureau}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>{travailler.afrique}</h3>
+      <ul class="pays">{travailler.pays.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </div>
   <div class="conteneur grille">
     <div class="identite">
       <div class="marque">
@@ -28,7 +59,7 @@ const reseaux = [
       <p class="etiquette">{t.nousJoindre}</p>
       <ul>
         <li>{cabinet.ville}</li>
-        <li><a href={lienWhatsApp(t.messageWhatsApp)} class={cabinet.numeroProvisoire ? "provisoire" : undefined}>WhatsApp{langue === "fr" ? " :" : ":"} {cabinet.telephone}</a></li>
+        <li><a href={lienWhatsApp(t.messageWhatsApp)} class={cabinet.numeroProvisoire ? "provisoire" : undefined}>WhatsApp{langue === "fr" ? " :" : ":"} <span class="numero">{cabinet.telephone}</span></a></li>
         <li><a href={`mailto:${cabinet.email}`}>{cabinet.email}</a></li>
       </ul>
     </div>
@@ -53,13 +84,24 @@ const reseaux = [
     )}
   </div>
   <div class="conteneur bas">
-    <p>© {annee} {cabinet.raisonSociale} · RCCM {cabinet.legal.rccm}</p>
+    <p>© {annee} {cabinet.raisonSociale}</p>
     <p class="signature">{langue === "fr" ? "Site réalisé par" : "Website by"} <a href="https://agnissanisaac.com/?utm_source=horizoncomptable.com&utm_medium=signature" target="_blank" rel="noopener">Code A-Z</a></p>
   </div>
 </footer>
 
 <style>
   .pied { background: var(--ebene); color: var(--sable); padding-top: 72px; }
+  .travailler { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(28px, 6vw, 80px); padding-bottom: 56px; }
+  .travailler h2 { color: var(--papier); margin-bottom: 28px; }
+  .travailler h3 { color: var(--papier); font-size: 1.35rem; margin: 10px 0 24px; }
+  .numero { white-space: nowrap; }
+  .grands-liens { gap: 16px; font-size: 1.25rem; }
+  .grands-liens a { text-decoration: none; }
+  .grands-liens a:hover { text-decoration: underline; text-decoration-color: var(--soleil); text-underline-offset: 6px; }
+  .pays { grid-template-columns: 1fr 1fr; gap: 14px 28px; color: var(--sable-fonce); }
+  .travailler + .grille { padding-top: 56px; position: relative; }
+  .travailler + .grille::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: rgba(242, 230, 207, 0.18); }
+  @media (max-width: 700px) { .travailler { grid-template-columns: 1fr; } }
   .grille { display: grid; grid-template-columns: 1.6fr 1fr 1fr 0.8fr; gap: 40px; padding-bottom: 56px; }
   .marque { display: flex; gap: 14px; align-items: center; margin-bottom: 18px; }
   .marque img { width: 64px; height: auto; }

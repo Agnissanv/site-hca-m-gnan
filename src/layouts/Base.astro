@@ -28,7 +28,7 @@ const apercu = !(Astro.site?.hostname ?? "").endsWith("horizoncomptable.com");
 const donneesStructurees = {
   "@context": "https://schema.org",
   "@graph": [{
-  "@type": "AccountingService",
+  "@type": ["AccountingService", "ProfessionalService"],
   "@id": `${cabinet.domaine}/#cabinet`,
   name: cabinet.raisonSociale,
   alternateName: cabinet.nom,
@@ -39,10 +39,10 @@ const donneesStructurees = {
   areaServed: { "@type": "Country", name: "Côte d'Ivoire" },
   address: { "@type": "PostalAddress", addressLocality: "Abidjan", addressCountry: "CI" },
   availableLanguage: ["fr", "en"],
-  knowsAbout: ["Comptabilité SYSCOHADA", "Fiscalité", "Paie et CNPS", "Facture normalisée électronique", "Création d'entreprise", "Conseil financier", "Audit"],
+  knowsAbout: ["Comptabilité SYSCOHADA", "Fiscalité", "Paie et CNPS", "Facture normalisée électronique", "Création d'entreprise", "Conseil financier", "Business plan", "Audit", "Contrôle interne", "Digitalisation de la gestion"],
   description: langue === "fr"
-    ? "Cabinet comptable à Abidjan : tenue de comptabilité SYSCOHADA, déclarations fiscales (DGI) et sociales (CNPS), paie, facture normalisée électronique (FNE), conseil financier, audit et création d'entreprise, pour les entreprises et entrepreneurs de Côte d'Ivoire."
-    : "Accounting firm in Abidjan: SYSCOHADA bookkeeping, tax (DGI) and social security (CNPS) returns, payroll, standardised electronic invoicing (FNE), financial advice, audit and company formation for companies and entrepreneurs in Côte d'Ivoire.",
+    ? "Cabinet de conseil à Abidjan : comptabilité SYSCOHADA et fiscalité, paie et gestion sociale, conseil et gestion financière, audit et contrôle interne, création d'entreprise, digitalisation et facture normalisée électronique (FNE), pour les entreprises et entrepreneurs de Côte d'Ivoire."
+    : "Advisory firm in Abidjan: SYSCOHADA accounting and tax, payroll and HR administration, financial advice and management, audit and internal control, business set-up, digitalisation and standardised electronic invoicing (FNE), for companies and entrepreneurs in Côte d'Ivoire.",
   image: `${cabinet.domaine}/img/partage-fr.jpg`,
   founder: { "@type": "Person", name: "Joël GNAN", jobTitle: langue === "fr" ? "Gérant associé" : "Managing Partner" },
   contactPoint: { "@type": "ContactPoint", contactType: "customer service", telephone: cabinet.telephone, email: cabinet.email, availableLanguage: ["French", "English"] },

@@ -5,7 +5,7 @@
  * Variables d'environnement (tableau de bord Cloudflare Pages, ou .dev.vars en local) :
  *   RESEND_API_KEY      clé Resend (domaine horizoncomptable.com vérifié)
  *   EMAIL_EXPEDITEUR    ex. "Site Horizon Comptable <site@horizoncomptable.com>"
- *   EMAIL_DESTINATAIRE  ex. "contact@horizoncomptable.com" (boîte Zoho du cabinet)
+ *   EMAIL_DESTINATAIRE  ex. "contact@horizoncomptable.com" (boîte Microsoft 365 du cabinet)
  *   TURNSTILE_SECRET    clé secrète Turnstile (si absente, la vérification Turnstile est sautée)
  */
 

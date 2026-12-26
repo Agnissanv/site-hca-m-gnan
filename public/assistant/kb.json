@@ -213,6 +213,62 @@
         "discretion"
       ],
       "reponse": "Vos documents et vos chiffres sont traités de manière strictement confidentielle : ils ne servent qu'à votre dossier et ne sortent pas du cabinet."
+    },
+    {
+      "id": "financement",
+      "sujet": "Trésorerie et financement",
+      "mots": [
+        "tresorerie",
+        "rentabilite",
+        "rentable",
+        "financement",
+        "financer",
+        "banque",
+        "credit",
+        "pret bancaire",
+        "business plan",
+        "marge",
+        "charges"
+      ],
+      "reponse": "Nous suivons votre trésorerie, vos coûts et vos marges, pour voir ce que l'activité rapporte et où réduire les charges. Nous préparons aussi le business plan et vous accompagnons dans votre recherche de financement.",
+      "action": {
+        "libelle": "Voir ce service",
+        "lien": "/services/conseil-gestion-financiere/"
+      }
+    },
+    {
+      "id": "controle-interne",
+      "sujet": "Audit et contrôle interne",
+      "mots": [
+        "audit",
+        "caisse",
+        "stock",
+        "vol de",
+        "ecart",
+        "controle interne",
+        "procedure",
+        "fraude",
+        "detournement"
+      ],
+      "reponse": "Nous contrôlons la caisse, les stocks, les comptes et les procédures, puis nous vous remettons des recommandations concrètes et suivons leur mise en œuvre.",
+      "action": {
+        "libelle": "Voir ce service",
+        "lien": "/services/audit-controle/"
+      }
+    },
+    {
+      "id": "devis",
+      "sujet": "Demander un devis",
+      "mots": [
+        "devis",
+        "proposition",
+        "estimation"
+      ],
+      "reponse": "Indiquez-nous le service qui vous intéresse et quelques mots sur votre activité depuis la page Contact. Le cabinet étudie votre besoin et revient vers vous avec une proposition.",
+      "action": {
+        "libelle": "Demander un devis",
+        "lien": "/contact/#devis"
+      }
     }
   ]
 }

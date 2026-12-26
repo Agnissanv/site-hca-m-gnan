@@ -23,6 +23,7 @@ const textes = {
     whatsapp: "WhatsApp et téléphone",
     email: "Par e-mail",
     rencontrer: "Où nous rencontrer",
+    appeler: "Appeler directement",
     rencontrerTexte: "À Abidjan en rendez-vous, et par téléphone ou visioconférence partout en Afrique et à l'international.",
     demande: "Votre demande",
     poserQuestion: "Poser une question",
@@ -69,7 +70,7 @@ const textes = {
       suiteQuestion: "Le cabinet l'étudie et vous répond rapidement, par téléphone ou par e-mail.",
       suiteRdv: "Le cabinet vous rappelle rapidement pour confirmer le jour et l'heure du rendez-vous.",
       suiteDevis: "Le cabinet étudie votre besoin et vous recontacte rapidement avec une proposition.",
-      urgent: "Une urgence ? Écrivez-nous sur WhatsApp",
+      urgent: "Une urgence ? Écrivez-nous sur WhatsApp",
       autre: "Envoyer une autre demande",
     },
   },
@@ -83,6 +84,7 @@ const textes = {
     whatsapp: "WhatsApp and phone",
     email: "By email",
     rencontrer: "Where to meet us",
+    appeler: "Call us",
     rencontrerTexte: "In person in Abidjan, and by phone or video call anywhere in Africa and internationally.",
     demande: "Your request",
     poserQuestion: "Ask a question",
@@ -150,6 +152,7 @@ const t = ui[langue];
         <div class="moyen">
           <p class="etiquette">{textes.whatsapp}</p>
           <p><a class:list={["detail", { provisoire: cabinet.numeroProvisoire }]} href={lienWhatsApp(t.messageWhatsApp)} target="_blank" rel="noopener">{cabinet.telephone}</a></p>
+          <p><a href={`tel:+${cabinet.whatsapp}`}>{textes.appeler}</a></p>
         </div>
         <div class="moyen">
           <p class="etiquette">{textes.email}</p>

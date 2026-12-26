@@ -223,6 +223,61 @@
         "discretion"
       ],
       "reponse": "Your documents and figures are treated as strictly confidential: they are used only for your file and never leave the firm."
+    },
+    {
+      "id": "financement",
+      "sujet": "Cash flow and funding",
+      "mots": [
+        "cash flow",
+        "profitab",
+        "funding",
+        "finance my",
+        "bank",
+        "loan",
+        "credit",
+        "business plan",
+        "margin",
+        "reduce cost"
+      ],
+      "reponse": "We monitor your cash flow, costs and margins, to see what the business really earns and where to reduce costs. We also prepare your business plan and support your search for funding.",
+      "action": {
+        "libelle": "See this service",
+        "lien": "/en/services/financial-advisory/"
+      }
+    },
+    {
+      "id": "controle-interne",
+      "sujet": "Audit and internal control",
+      "mots": [
+        "internal control",
+        "cash register",
+        "cash till",
+        "stock",
+        "inventory",
+        "theft",
+        "fraud",
+        "discrepanc",
+        "procedure"
+      ],
+      "reponse": "We check cash, stock, accounts and procedures, then give you practical recommendations and follow up on their implementation.",
+      "action": {
+        "libelle": "See this service",
+        "lien": "/en/services/audit-control/"
+      }
+    },
+    {
+      "id": "devis",
+      "sujet": "Request a quote",
+      "mots": [
+        "quote",
+        "proposal",
+        "estimate"
+      ],
+      "reponse": "Tell us which service interests you and a few words about your business on the Contact page. The firm will study your needs and come back to you with a proposal.",
+      "action": {
+        "libelle": "Request a quote",
+        "lien": "/en/contact/#devis"
+      }
     }
   ]
 }

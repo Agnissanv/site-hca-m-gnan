@@ -1,68 +1,143 @@
 ---
 import Base from "../layouts/Base.astro";
-import { url, type Langue } from "../i18n";
+import { ui, url, type Langue } from "../i18n";
 import { lien } from "../config";
 
 interface Props { langue: Langue }
 const { langue } = Astro.props;
 
-// Texte d'ambition et objectifs fournis par M. Gnan (13/11/2026).
+// Texte de présentation (vision, mission, valeurs, approche, engagements, ambition) : rédigé par M. Gnan (26/12/2026),
+// repris tel quel ; il a demandé de retirer « Basé à Abidjan, en Côte d'Ivoire ». Anglais : notre traduction.
 // Fonctions, parcours et expérience des associés : fournis par M. Gnan (11/12/2026).
 // PROVISOIRE : photos des associés (initiales en attendant).
 const textes = {
   fr: {
     titre: "Qui sommes-nous",
     description: "Horizon Comptable Afrique accompagne les entrepreneurs, à Abidjan et dans toute l'Afrique, dans la bonne gestion de leur activité : comptabilité SYSCOHADA, fiscalité, social et conseil.",
-    etiquette: "Le cabinet",
     titrePage: "Qui sommes-nous ?",
-    chapeau: "Notre ambition est d'accompagner les entrepreneurs dans la bonne gestion de leurs activités, de sécuriser leur situation financière et fiscale et de contribuer durablement à leur croissance.",
-    projetEtiquette: "Notre projet",
-    projetTitre: "Ce que nous voulons pour chaque entreprise accompagnée",
-    projetTexte: "Particulier, entrepreneur ou PME, chacun mérite des comptes justes et une administration qui ne fait plus peur.",
-    objectifs: [
-      "Tenir une comptabilité fiable, régulière et conforme aux normes SYSCOHADA.",
-      "Respecter leurs obligations fiscales et sociales et éviter les pénalités.",
-      "Améliorer la gestion de leur trésorerie et maîtriser leurs charges.",
-      "Disposer d'informations financières fiables pour prendre de meilleures décisions.",
-      "Réduire les erreurs comptables et les risques de redressement fiscal.",
-      "Digitaliser leurs outils de gestion pour gagner du temps et en efficacité.",
+    chapeau: "Horizon Comptable Afrique est un cabinet de conseil et d'accompagnement des entreprises, spécialisé en comptabilité, fiscalité, gestion financière, paie, audit, formalités d'entreprise et solutions de gestion.",
+    presentationAria: "Présentation du cabinet",
+    presentation: "Notre cabinet accompagne les entrepreneurs, les petites et moyennes entreprises (PME), les grandes entreprises, les commerçants, les coopératives et les organisations dans la structuration, la sécurisation et le développement de leurs activités.",
+    presentationSuite: [
+      "Nous mettons notre expertise technique, notre connaissance de l'environnement économique et réglementaire ivoirien ainsi que notre approche orientée vers les résultats au service des dirigeants.",
+      "Notre ambition est de dépasser le cadre traditionnel de la prestation comptable pour devenir un véritable partenaire de gestion, capable d'apporter des réponses concrètes aux enjeux financiers, fiscaux, sociaux et organisationnels des entreprises.",
     ],
-    equipeEtiquette: "L'équipe",
+    visionTitre: "Notre vision",
+    vision: "Être un cabinet de référence dans l'accompagnement comptable, fiscal et financier des entreprises en Afrique, en contribuant à leur professionnalisation, à leur performance et à leur croissance durable.",
+    visionSuite: "Nous aspirons à bâtir une relation de confiance durable avec chaque client, fondée sur la compétence, la transparence, la proximité et la qualité de nos interventions.",
+    missionTitre: "Notre mission",
+    missionTexte: "Accompagner les entreprises à chaque étape de leur développement en leur apportant des solutions adaptées à leurs besoins en matière de comptabilité, de fiscalité, de gestion financière et d'organisation.",
+    mission: [
+      "Sécuriser les obligations comptables, fiscales et sociales de nos clients.",
+      "Améliorer la qualité de l'information financière.",
+      "Accompagner les dirigeants dans leurs décisions de gestion.",
+      "Optimiser l'organisation administrative et financière.",
+      "Prévenir les risques et renforcer le contrôle interne.",
+      "Favoriser la digitalisation des processus de gestion.",
+      "Contribuer à la pérennité et à la croissance des entreprises.",
+    ],
+    valeursTitre: "Nos valeurs fondamentales",
+    valeurs: [
+      { nom: "Professionnalisme", texte: "Nous privilégions la rigueur, la compétence technique et le respect des exigences professionnelles dans chacune de nos interventions." },
+      { nom: "Intégrité", texte: "Nous agissons avec honnêteté, transparence et responsabilité dans la conduite de nos missions." },
+      { nom: "Confidentialité", texte: "Nous accordons une importance particulière à la protection des informations financières, comptables et stratégiques qui nous sont confiées." },
+      { nom: "Proximité", texte: "Nous entretenons une relation directe et permanente avec nos clients afin de comprendre leurs réalités et de leur proposer des solutions adaptées." },
+      { nom: "Excellence", texte: "Nous recherchons continuellement l'amélioration de nos méthodes, de nos outils et de la qualité de nos prestations." },
+      { nom: "Innovation", texte: "Nous encourageons l'utilisation des solutions numériques et des outils modernes pour améliorer la gestion et la performance des entreprises." },
+    ],
+    approcheTitre: "Notre approche",
+    approcheTexte: "Chez Horizon Comptable Afrique, chaque entreprise possède ses propres réalités, ses contraintes et ses ambitions. C'est pourquoi nous privilégions une démarche structurée en quatre étapes.",
+    approche: [
+      { nom: "Écouter et comprendre", texte: "Analyser les besoins, les difficultés et les objectifs du client." },
+      { nom: "Diagnostiquer et conseiller", texte: "Identifier les risques, les insuffisances et les opportunités d'amélioration." },
+      { nom: "Agir et accompagner", texte: "Mettre en œuvre les solutions convenues avec le client." },
+      { nom: "Suivre et améliorer", texte: "Assurer un accompagnement régulier et mesurer les résultats obtenus." },
+    ],
+    engagementsTitre: "Nos engagements envers nos clients",
+    engagementsTexte: "Nous nous engageons à privilégier :",
+    engagements: [
+      "Un accompagnement adapté à la taille et au secteur d'activité de chaque entreprise.",
+      "Une communication claire et professionnelle.",
+      "Le respect des délais et des obligations convenues.",
+      "La confidentialité des informations.",
+      "Une veille sur les évolutions comptables, fiscales et sociales.",
+      "Des recommandations pratiques orientées vers les résultats.",
+    ],
+    ambitionTitre: "Notre ambition",
+    ambition: "Nous croyons qu'une entreprise performante repose sur une organisation solide, une information financière fiable et une gestion maîtrisée.",
+    ambitionSuite: "C'est dans cette perspective qu'Horizon Comptable Afrique entend contribuer à la professionnalisation du tissu économique ivoirien et africain, en mettant la comptabilité et le conseil au service de la vision des entrepreneurs.",
+    partenaire: "Votre partenaire de confiance en comptabilité, fiscalité, audit, conseil et gestion.",
     equipeTitre: "Les associés",
     experience: "Plus de 32 ans d'expérience cumulée au service des entreprises.",
     equipe: [
       { initiales: "JG", photo: "joel-gnan", nom: "Joël GNAN", fonction: "Gérant associé", parcours: "Diplômé du DSCG. Spécialiste de la structuration financière et de la recherche de financement, plus de 9 ans d'expérience." },
       { initiales: "PM", photo: "paul-mbodi-assoma", nom: "Paul M'BODI ASSOMA", fonction: "Associé, expert-comptable", parcours: "Inscrit au Tableau de l'Ordre des Experts-Comptables et Comptables Agréés de Côte d'Ivoire (OECCI) depuis 1994, matricule 94.0019.1.12.L." },
     ],
-    suiteTitre: "Faisons connaissance.",
     rdv: "Prendre rendez-vous",
     voirServices: "Voir nos services",
   },
   en: {
     titre: "About us",
-    description: "Horizon Comptable Afrique helps entrepreneurs in Abidjan and across Africa manage their business well: SYSCOHADA accounting, tax, payroll and advisory.",
-    etiquette: "The firm",
+    description: "Horizon Comptable Afrique supports businesses in accounting, tax, management and audit: its vision, mission, values, approach and partners.",
     titrePage: "Who we are",
-    chapeau: "Our ambition is to help entrepreneurs manage their business well, to secure their financial and tax position and to contribute lastingly to their growth.",
-    projetEtiquette: "Our mission",
-    projetTitre: "What we want for every business we support",
-    projetTexte: "Individual, entrepreneur or SME, everyone deserves accurate accounts and a tax administration that no longer feels intimidating.",
-    objectifs: [
-      "Keep reliable, regular accounts that comply with SYSCOHADA standards.",
-      "Meet their tax and social security obligations and avoid penalties.",
-      "Improve their cash management and keep their costs under control.",
-      "Have reliable financial information to make better decisions.",
-      "Reduce accounting errors and the risk of tax reassessment.",
-      "Digitalise their management tools to save time and work more efficiently.",
+    chapeau: "Horizon Comptable Afrique is a business advisory and support firm specialising in accounting, tax, financial management, payroll, audit, company formalities and management solutions.",
+    presentationAria: "About the firm",
+    presentation: "Our firm supports entrepreneurs, small and medium-sized enterprises (SMEs), large companies, traders, cooperatives and organisations in structuring, securing and developing their activities.",
+    presentationSuite: [
+      "We put our technical expertise, our knowledge of the Ivorian economic and regulatory environment and our results-oriented approach at the service of business leaders.",
+      "Our ambition is to go beyond traditional accounting services and become a true management partner, able to provide concrete answers to the financial, tax, social and organisational challenges businesses face.",
     ],
-    equipeEtiquette: "The team",
+    visionTitre: "Our vision",
+    vision: "To be a leading firm in accounting, tax and financial support for businesses in Africa, contributing to their professionalisation, their performance and their lasting growth.",
+    visionSuite: "We aim to build a lasting relationship of trust with every client, founded on competence, transparency, closeness and the quality of our work.",
+    missionTitre: "Our mission",
+    missionTexte: "To support businesses at every stage of their development with solutions suited to their needs in accounting, tax, financial management and organisation.",
+    mission: [
+      "Secure our clients' accounting, tax and social security obligations.",
+      "Improve the quality of financial information.",
+      "Support business leaders in their management decisions.",
+      "Optimise administrative and financial organisation.",
+      "Prevent risks and strengthen internal control.",
+      "Encourage the digitalisation of management processes.",
+      "Contribute to the continuity and growth of businesses.",
+    ],
+    valeursTitre: "Our core values",
+    valeurs: [
+      { nom: "Professionalism", texte: "We put rigour, technical competence and professional standards first in every assignment." },
+      { nom: "Integrity", texte: "We act with honesty, transparency and responsibility in carrying out our work." },
+      { nom: "Confidentiality", texte: "We attach particular importance to protecting the financial, accounting and strategic information entrusted to us." },
+      { nom: "Closeness", texte: "We maintain a direct and ongoing relationship with our clients, to understand their realities and offer them suitable solutions." },
+      { nom: "Excellence", texte: "We continually seek to improve our methods, our tools and the quality of our services." },
+      { nom: "Innovation", texte: "We encourage the use of digital solutions and modern tools to improve business management and performance." },
+    ],
+    approcheTitre: "Our approach",
+    approcheTexte: "At Horizon Comptable Afrique, we know that every business has its own realities, constraints and ambitions. That is why we favour a structured approach in four steps.",
+    approche: [
+      { nom: "Listen and understand", texte: "Analyse the client's needs, difficulties and objectives." },
+      { nom: "Diagnose and advise", texte: "Identify risks, shortcomings and opportunities for improvement." },
+      { nom: "Act and support", texte: "Implement the solutions agreed with the client." },
+      { nom: "Follow up and improve", texte: "Provide regular support and measure the results obtained." },
+    ],
+    engagementsTitre: "Our commitments to our clients",
+    engagementsTexte: "We undertake to prioritise:",
+    engagements: [
+      "Support suited to the size and sector of each business.",
+      "Clear and professional communication.",
+      "Respect for agreed deadlines and obligations.",
+      "Confidentiality of information.",
+      "Monitoring of accounting, tax and social security developments.",
+      "Practical, results-oriented recommendations.",
+    ],
+    ambitionTitre: "Our ambition",
+    ambition: "We believe that a high-performing business rests on solid organisation, reliable financial information and well-controlled management.",
+    ambitionSuite: "It is in this spirit that Horizon Comptable Afrique intends to contribute to the professionalisation of the Ivorian and African economies, putting accounting and advice at the service of entrepreneurs' vision.",
+    partenaire: "Your trusted partner in accounting, tax, audit, advice and management.",
     equipeTitre: "The partners",
     experience: "Over 32 years of combined experience serving businesses.",
     equipe: [
       { initiales: "JG", photo: "joel-gnan", nom: "Joël GNAN", fonction: "Managing Partner", parcours: "Holder of the DSCG (French higher diploma in accounting and management). Specialist in financial structuring and fundraising, with over 9 years of experience." },
       { initiales: "PM", photo: "paul-mbodi-assoma", nom: "Paul M'BODI ASSOMA", fonction: "Partner, chartered accountant", parcours: "Registered with the Order of Chartered Accountants of Côte d'Ivoire (OECCI) since 1994, registration no. 94.0019.1.12.L." },
     ],
-    suiteTitre: "Let's get acquainted.",
     rdv: "Book an appointment",
     voirServices: "See our services",
   },
@@ -76,15 +151,55 @@ const textes = {
     </div>
   </section>
 
-  <section class="bande" aria-labelledby="titre-projet">
+  <section class="bande" aria-label={textes.presentationAria}>
+    <div class="conteneur deux-colonnes">
+      <p class="fort" data-anim="monter">{textes.presentation}</p>
+      <div class="suite-texte">
+        {textes.presentationSuite.map((t) => <p data-anim="monter">{t}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="bande bande-sombre" aria-labelledby="titre-vision">
+    <div class="conteneur vision">
+      <h2 id="titre-vision">{textes.visionTitre}</h2>
+      <div>
+        <p class="grand" data-anim="monter">{textes.vision}</p>
+        <p class="apres" data-anim="monter">{textes.visionSuite}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bande" aria-labelledby="titre-mission">
     <div class="conteneur deux-colonnes">
       <div class="entete-section">
-        <h2 id="titre-projet">{textes.projetTitre}</h2>
-        <p data-anim="monter">{textes.projetTexte}</p>
+        <h2 id="titre-mission">{textes.missionTitre}</h2>
+        <p data-anim="monter">{textes.missionTexte}</p>
       </div>
       <ul class="pointage">
-        {textes.objectifs.map((o) => <li>{o}</li>)}
+        {textes.mission.map((o) => <li>{o}</li>)}
       </ul>
+    </div>
+  </section>
+
+  <section class="bande bande-claire" aria-labelledby="titre-valeurs">
+    <div class="conteneur">
+      <h2 id="titre-valeurs">{textes.valeursTitre}</h2>
+      <ul class="valeurs" data-anim="groupe">
+        {textes.valeurs.map((v) => <li><h3>{v.nom}</h3><p>{v.texte}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bande" aria-labelledby="titre-approche">
+    <div class="conteneur deux-colonnes">
+      <div class="entete-section">
+        <h2 id="titre-approche">{textes.approcheTitre}</h2>
+        <p data-anim="monter">{textes.approcheTexte}</p>
+      </div>
+      <ol class="approche" data-anim="groupe">
+        {textes.approche.map((e, i) => <li><span aria-hidden="true">{i + 1}</span><div><h3>{e.nom}</h3><p>{e.texte}</p></div></li>)}
+      </ol>
     </div>
   </section>
 
@@ -111,12 +226,29 @@ const textes = {
     </div>
   </section>
 
-  <section class="bande" aria-labelledby="titre-suite">
-    <div class="conteneur suite">
-      <h2 id="titre-suite">{textes.suiteTitre}</h2>
-      <div class="actions">
-        <a class="bouton bouton-plein" href={url("contact", langue, "#rendez-vous")}>{textes.rdv}</a>
-        <a class="bouton bouton-contour" href={url("services", langue)}>{textes.voirServices}</a>
+  <section class="bande" aria-labelledby="titre-engagements">
+    <div class="conteneur deux-colonnes">
+      <div class="entete-section">
+        <h2 id="titre-engagements">{textes.engagementsTitre}</h2>
+        <p data-anim="monter">{textes.engagementsTexte}</p>
+      </div>
+      <ul class="pointage">
+        {textes.engagements.map((o) => <li>{o}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bande bande-sombre" aria-labelledby="titre-ambition">
+    <div class="conteneur vision">
+      <h2 id="titre-ambition">{textes.ambitionTitre}</h2>
+      <div>
+        <p class="grand" data-anim="monter">{textes.ambition}</p>
+        <p class="apres" data-anim="monter">{textes.ambitionSuite}</p>
+        <p class="signature" data-anim="monter"><strong>{ui[langue].signature}.</strong> {textes.partenaire}</p>
+        <div class="actions" data-anim="monter">
+          <a class="bouton bouton-plein" href={url("contact", langue, "#rendez-vous")}>{textes.rdv}</a>
+          <a class="bouton bouton-contour" href={url("services", langue)}>{textes.voirServices}</a>
+        </div>
       </div>
     </div>
   </section>
@@ -141,10 +273,31 @@ const textes = {
   .equipe .fonction { color: var(--brun); font-weight: 600; margin-bottom: 8px; }
   .equipe .parcours { color: var(--texte-doux); font-size: 0.97rem; line-height: 1.55; }
 
-  .suite { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+  .page-tete .chapeau { max-width: 58ch; }
+  .fort { margin: 0; font-size: clamp(1.2rem, 1.9vw, 1.45rem); line-height: 1.5; font-weight: 600; }
+  .suite-texte p { margin: 0 0 18px; color: var(--texte-doux); font-size: 1.08rem; }
+  .suite-texte p:last-child { margin-bottom: 0; }
+
+  .vision { display: grid; grid-template-columns: 1fr 2fr; gap: 20px clamp(32px, 6vw, 80px); align-items: start; }
+  .grand { margin: 0; font: 600 clamp(1.35rem, 2.5vw, 1.95rem)/1.4 var(--f-display); letter-spacing: -0.01em; color: var(--papier); }
+  .apres { margin: 22px 0 0; max-width: 62ch; color: var(--sable-fonce); }
+  .signature { margin: 28px 0 0; padding-left: 16px; border-left: 3px solid var(--soleil); color: var(--sable-fonce); }
+  .signature strong { display: block; color: var(--papier); }
+  .vision .actions { margin-top: 32px; }
+
+  .valeurs { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px clamp(28px, 4vw, 56px); }
+  .valeurs li { border-top: 2px solid var(--ebene); padding-top: 18px; }
+  .valeurs h3, .approche h3 { margin-bottom: 8px; }
+  .valeurs p, .approche p { margin: 0; color: var(--texte-doux); }
+
+  .approche { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--trait); }
+  .approche li { display: grid; grid-template-columns: 44px 1fr; padding-block: 22px; border-top: 1px solid var(--trait); }
+  .approche span { font: 700 1.35rem/1.3 var(--f-display); color: var(--brun); }
 
   @media (max-width: 860px) {
-    .deux-colonnes { grid-template-columns: 1fr; }
+    .deux-colonnes, .vision { grid-template-columns: 1fr; }
+    .valeurs { grid-template-columns: 1fr 1fr; }
     .equipe { grid-template-columns: 1fr; }
   }
+  @media (max-width: 560px) { .valeurs { grid-template-columns: 1fr; gap: 28px; } }
 </style>

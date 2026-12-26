@@ -10,24 +10,11 @@ import { article, idsArticles, urlArticle } from "../publications";
 interface Props { langue: Langue }
 const { langue } = Astro.props;
 
-// Photo du héros : bureau de comptable (graphiques financiers, calculatrice, carnet, ordinateur),
-// par Jakub Żerdzicki (licence Unsplash, usage commercial gratuit). https://unsplash.com/photos/heiYgqp0Tsk
-// Objectif : que le visiteur comprenne le métier du cabinet en moins de 5 secondes.
-// Hébergée sur le site depuis le 10/12/2026 (public/img/hero), en WebP. Les tons chauds
-// (sépia 40, saturation -15, exposition +6) ont été appliqués au téléchargement par le serveur
-// d'Unsplash. Pour une autre taille, reprendre photo-1707157284454-553ef0a4ed0d avec
-// ?fm=webp&fit=crop&q=72&sepia=40&sat=-15&exp=6&w=<largeur>.
-const largeursHero = [800, 1200, 1600, 2000, 2600];
-const photoHero = (largeur: number) => lien(`/img/hero/bureau-comptable-${largeur}.webp`);
-const photoHeroFloue = lien("/img/hero/bureau-comptable-flou.webp");
-
-// Vidéo de fond choisie par M. Gnan le 26/12/2026 (ordinateur seulement ; le téléphone garde la photo
-// du bureau pour ne pas consommer les données du visiteur). Pexels, usage commercial gratuit :
+// Vidéo de fond choisie par M. Gnan le 26/12/2026, sur tous les écrans. Pexels, usage commercial gratuit :
 // https://www.pexels.com/video/a-group-of-people-discussing-in-a-business-meeting-6774633/
-// Sans son, 1600x900, tons réchauffés, boucle fondue. L'image fixe est sa première vue.
-const videoHero = lien("/video/reunion-1600.mp4");
-const imageVideo = (largeur: number) => lien(`/img/hero/reunion-${largeur}.webp`);
-const imageVideoFloue = lien("/img/hero/reunion-flou.webp");
+// Sans son, tons réchauffés, boucle fondue. Deux versions : 1600x900, et un recadrage vertical léger
+// pour le téléphone (700 px et moins). L'image fixe est la première vue de chaque version.
+const image = (nom: string) => lien(`/img/hero/reunion-${nom}.webp`);
 
 // Refonte du 10/12/2026 : titres simples et factuels, textes tirés de l'entretien avec M. Gnan,
 // pas d'étiquettes au-dessus des titres, une mise en page différente pour chaque section.
@@ -41,7 +28,6 @@ const textes = {
     devis: "Demander un devis",
     conseiller: "Parler à un conseiller",
     nosServices: "Nos services",
-    pauseVideo: "Mettre la vidéo en pause", lireVideo: "Lire la vidéo",
     situationsTitre: "Vous vous reconnaissez ?",
     situationsTexte: "Derrière chaque entreprise, il y a quelqu'un qui porte tout. Voici ce que nous pouvons vous retirer des épaules.",
     servicesTitre: "Six métiers pour accompagner votre entreprise",
@@ -86,7 +72,6 @@ const textes = {
     devis: "Request a quote",
     conseiller: "Talk to an adviser",
     nosServices: "Our services",
-    pauseVideo: "Pause the video", lireVideo: "Play the video",
     situationsTitre: "Does this sound familiar?",
     situationsTexte: "Behind every business there is someone carrying it all. Here is what we can take off your shoulders.",
     servicesTitre: "Six areas of expertise for your business",
@@ -126,20 +111,13 @@ const textes = {
 ---
 <Base titre={textes.titre} description={textes.description} langue={langue} page="accueil" heroPhoto>
   <section class="hero">
-    <div class="hero-fond" aria-hidden="true" style={`--flou-tel: url("${photoHeroFloue}"); --flou: url("${imageVideoFloue}")`}>
+    <div class="hero-fond" aria-hidden="true" style={`--flou-tel: url("${image("tel-flou")}"); --flou: url("${image("flou")}")`}>
       <div class="hero-media">
         <picture>
-          <source media="(min-width: 961px)" srcset={[1200, 1600].map((w) => `${imageVideo(w)} ${w}w`).join(", ")} sizes="100vw" />
-          <img
-            src={photoHero(2000)}
-            srcset={largeursHero.map((w) => `${photoHero(w)} ${w}w`).join(", ")}
-            sizes="100vw"
-            alt=""
-            fetchpriority="high"
-            decoding="async"
-          />
+          <source media="(max-width: 700px)" srcset={image("tel")} />
+          <img src={image("1600")} srcset={`${image("1200")} 1200w, ${image("1600")} 1600w`} sizes="100vw" alt="" fetchpriority="high" decoding="async" />
         </picture>
-        <video class="hero-video" data-src={videoHero} muted loop playsinline preload="none" tabindex="-1"></video>
+        <video class="hero-video" data-src={lien("/video/reunion-1600.mp4")} data-src-tel={lien("/video/reunion-tel.mp4")} muted loop playsinline preload="none" tabindex="-1"></video>
       </div>
     </div>
     <div class="conteneur">
@@ -154,9 +132,6 @@ const textes = {
       </div>
     </div>
     <div class="defiler" aria-hidden="true"><span></span></div>
-    <button class="hero-pause" type="button" hidden aria-label={textes.pauseVideo} data-pause={textes.pauseVideo} data-lire={textes.lireVideo}>
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="ic-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="ic-lire" d="M8 5l11 7-11 7z" /></svg>
-    </button>
   </section>
 
   <section class="section-situations" aria-labelledby="titre-situations">
@@ -263,27 +238,19 @@ const textes = {
 </Base>
 
 <script>
-  // Vidéo de fond : chargée après la page, sur grand écran seulement. Jamais si le visiteur
-  // a demandé moins d'animations ou l'économie de données : il garde l'image fixe.
+  // Vidéo de fond : chargée après la page. Seul cas sans vidéo : le visiteur a demandé
+  // à son appareil de réduire les animations, il garde alors l'image fixe.
   const video = document.querySelector<HTMLVideoElement>(".hero-video");
-  const bouton = document.querySelector<HTMLButtonElement>(".hero-pause");
-  const economie = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-  const permis = matchMedia("(min-width: 961px) and (prefers-reduced-motion: no-preference)").matches && !economie;
-  if (video && bouton && permis) {
-    let enPause = false;
+  if (video && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
     const jouer = () => { video.play().catch(() => {}); };
     const lancer = () => {
-      video.src = video.dataset.src!;
-      video.addEventListener("playing", () => { video.classList.add("visible"); bouton.hidden = false; }, { once: true });
-      new IntersectionObserver(([e]) => { if (e.isIntersecting && !enPause) jouer(); else video.pause(); }).observe(video);
+      video.src = (matchMedia("(max-width: 700px)").matches ? video.dataset.srcTel : video.dataset.src)!;
+      video.addEventListener("playing", () => video.classList.add("visible"), { once: true });
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) jouer(); else video.pause(); }).observe(video);
+      // Certains téléphones (économie de batterie) refusent la lecture automatique : on relance au premier toucher.
+      addEventListener("touchend", () => { if (video.paused && scrollY < innerHeight) jouer(); }, { once: true, passive: true });
     };
     if (document.readyState === "complete") lancer(); else addEventListener("load", lancer, { once: true });
-    bouton.addEventListener("click", () => {
-      enPause = !enPause;
-      if (enPause) video.pause(); else jouer();
-      bouton.classList.toggle("en-pause", enPause);
-      bouton.setAttribute("aria-label", (enPause ? bouton.dataset.lire : bouton.dataset.pause)!);
-    });
   }
 </script>
 
@@ -309,22 +276,10 @@ const textes = {
   .hero-fond :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
   .hero-video { opacity: 0; transition: opacity .8s; }
   .hero-video.visible { opacity: 1; }
-  .hero-pause {
-    position: absolute; left: 22px; bottom: 22px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 50%; background: rgba(36, 24, 15, 0.5); color: #fff; cursor: pointer;
-  }
-  .hero-pause[hidden] { display: none; }
-  .hero-pause:hover { background: #fff; color: var(--ebene); }
-  .hero-pause .ic-lire, .hero-pause.en-pause .ic-pause { display: none; }
-  .hero-pause.en-pause .ic-lire { display: block; }
-  @media (max-width: 960px) {
-    .hero-fond { background-image: var(--flou-tel); --voile: 0.5; }
-    .hero-fond img { object-position: 50% 58%; }
-    .hero-video { display: none; }
-  }
+  @media (max-width: 700px) { .hero-fond { background-image: var(--flou-tel); --voile: 0.42; } }
   .hero-fond::after {
     content: ""; position: absolute; inset: 0;
-    /* Voile plus dense au centre, derrière le texte, et sous l'en-tête : la photo reste visible sur les bords */
+    /* Voile plus dense au centre, derrière le texte, et sous l'en-tête : la vidéo reste visible sur les bords */
     background:
       radial-gradient(ellipse 62% 62% at 50% 54%, rgba(36, 24, 15, 0.6) 0%, rgba(36, 24, 15, 0) 100%),
       linear-gradient(to bottom, rgba(36, 24, 15, 0.5) 0%, rgba(36, 24, 15, 0) 22%),
@@ -352,8 +307,6 @@ const textes = {
     .hero-actions { grid-template-columns: 1fr; gap: 12px; max-width: 340px; margin-top: 30px; }
     /* Laisse la place aux boutons WhatsApp et « Une question ? » sous le texte */
     .hero-texte { padding-bottom: 88px; }
-    /* Sur téléphone, la photo est recadrée en hauteur : on la centre sur la calculatrice et les graphiques */
-    .hero-fond, .hero-fond img { object-position: 62% 50%; background-position: 62% 50%; }
   }
 
   /* Situations : titre à gauche, texte à droite, puis le tableau sous l'horizon */

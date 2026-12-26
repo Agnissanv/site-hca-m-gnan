@@ -2,99 +2,37 @@
 import Base from "../layouts/Base.astro";
 import { url, type Langue } from "../i18n";
 import { lien } from "../config";
+import { contenus, idsServices, urlService } from "../services";
 
 interface Props { langue: Langue }
 const { langue } = Astro.props;
 
-// Les identifiants (ancres) restent les mêmes dans les deux langues.
+// Vue d'ensemble : chaque service a sa propre page (src/vues/Service.astro, contenu dans src/services.ts).
 const textes = {
   fr: {
     titre: "Services",
-    description: "Comptabilité SYSCOHADA, fiscalité, paie et CNPS, conseil financier, audit, création d'entreprise et FNE : les services du cabinet Horizon Comptable Afrique à Abidjan.",
-    etiquette: "Nos services",
-    titrePage: "Nos services",
-    chapeau: "Vous pouvez nous confier un seul service ou l'ensemble de votre gestion comptable. Nous adaptons notre accompagnement à la taille et au rythme de votre entreprise.",
+    description: "Comptabilité et fiscalité, paie, conseil financier, audit, création d'entreprise et digitalisation : les six métiers d'Horizon Comptable Afrique à Abidjan.",
+    titrePage: "Six métiers, un seul cabinet",
+    chapeau: "Créer, gérer, contrôler, financer, moderniser. À chaque étape de la vie de votre entreprise, vous savez à qui parler. Confiez-nous un seul besoin ou l'ensemble de votre gestion.",
     sommaireAria: "Accès direct aux services",
-    services: [
-      {
-        id: "comptabilite", titre: "Comptabilité et fiscalité",
-        texte: "Une comptabilité tenue chaque mois et des déclarations exactes, déposées à l'heure. C'est la base pour être tranquille face à l'administration.",
-        points: ["Tenue de la comptabilité selon le SYSCOHADA", "Saisie et classement de vos pièces justificatives", "États financiers annuels", "Déclarations fiscales périodiques et annuelles", "Reprise d'une comptabilité en retard"],
-      },
-      {
-        id: "paie", titre: "Paie et gestion sociale",
-        texte: "Vos salariés sont payés justement et vos cotisations déclarées. Vous restez en règle avec la CNPS sans y passer vos soirées.",
-        points: ["Bulletins de paie", "Calcul des cotisations sociales", "Déclarations CNPS", "Contrats de travail et formalités d'embauche", "Suivi de vos obligations d'employeur"],
-      },
-      {
-        id: "conseil", titre: "Conseil et gestion financière",
-        texte: "Des chiffres lisibles pour savoir où va votre argent, ce qui rapporte et ce qui coûte trop.",
-        points: ["Suivi de trésorerie", "Analyse de la rentabilité", "Maîtrise des charges", "Tableaux de bord", "Préparation de vos dossiers de financement"],
-      },
-      {
-        id: "audit", titre: "Audit et contrôle",
-        texte: "Un regard extérieur sur vos comptes et vos procédures, avant qu'un contrôleur ne le fasse.",
-        points: ["Revue de vos comptes", "Contrôle interne et procédures", "Diagnostic financier", "Préparation et accompagnement lors d'un contrôle fiscal"],
-      },
-      {
-        id: "creation", titre: "Création d'entreprise",
-        texte: "Bien démarrer, c'est choisir la bonne forme juridique, faire les formalités correctement et tenir une comptabilité dès le premier jour.",
-        points: ["Choix de la forme juridique", "Préparation des documents", "Formalités d'immatriculation et déclaration fiscale d'existence", "Mise en place de votre comptabilité"],
-      },
-      {
-        id: "digitalisation", titre: "Digitalisation et FNE",
-        texte: "Nous mettons en place la facture normalisée électronique et vos logiciels de gestion, puis nous formons les personnes qui s'en servent.",
-        points: ["Mise en place de la facture normalisée électronique (FNE)", "Choix et paramétrage d'un logiciel comptable", "Organisation de la transmission de vos pièces", "Formation de vos équipes"],
-      },
-    ],
-    appelEtiquette: "Un besoin précis ?",
-    appelTitre: "Dites-nous où vous en êtes.",
-    rdv: "Prendre rendez-vous",
+    decouvrir: "Découvrir ce service",
+    appelEtiquette: "Vous hésitez sur le service qu'il vous faut ?",
+    appelTitre: "Racontez-nous votre situation, nous vous orientons.",
+    devis: "Demander un devis",
   },
   en: {
     titre: "Services",
-    description: "SYSCOHADA accounting, tax, payroll and CNPS, financial advisory, audit, business set-up and FNE: the services of Horizon Comptable Afrique in Abidjan.",
-    etiquette: "Our services",
-    titrePage: "Our services",
-    chapeau: "You can hand us a single service or the whole accounting side of your business. We adapt our support to its size and pace.",
+    description: "Accounting and tax, payroll and HR administration, financial advisory, audit, business set-up and digitalisation (FNE): the six areas of expertise of Horizon Comptable Afrique in Abidjan.",
+    titrePage: "Six areas of expertise, one firm",
+    chapeau: "Starting, managing, checking, funding, modernising. At every stage of your company's life, you know who to talk to. Hand us a single need or the whole of your management.",
     sommaireAria: "Jump to a service",
-    services: [
-      {
-        id: "comptabilite", titre: "Accounting and tax",
-        texte: "Books kept every month and accurate returns filed on time. That is what lets you deal calmly with the tax authorities.",
-        points: ["Bookkeeping under SYSCOHADA", "Recording and filing of your supporting documents", "Annual financial statements", "Periodic and annual tax returns", "Catching up on overdue accounts"],
-      },
-      {
-        id: "paie", titre: "Payroll and HR administration",
-        texte: "Your employees are paid correctly and your contributions declared. You stay compliant with the CNPS without spending your evenings on it.",
-        points: ["Payslips", "Calculation of social security contributions", "CNPS returns", "Employment contracts and hiring formalities", "Follow-up of your employer obligations"],
-      },
-      {
-        id: "conseil", titre: "Advisory and financial management",
-        texte: "Clear figures that show where your money goes, what pays off and what costs too much.",
-        points: ["Cash-flow monitoring", "Profitability analysis", "Cost control", "Dashboards", "Preparation of your financing applications"],
-      },
-      {
-        id: "audit", titre: "Audit and review",
-        texte: "An outside look at your accounts and procedures, before a tax inspector takes one.",
-        points: ["Review of your accounts", "Internal control and procedures", "Financial diagnosis", "Preparation and support during a tax audit"],
-      },
-      {
-        id: "creation", titre: "Business set-up",
-        texte: "A good start means the right legal structure, formalities done properly and accounting in place from day one.",
-        points: ["Choice of legal structure", "Preparation of documents", "Registration formalities and tax declaration of existence", "Setting up your accounting"],
-      },
-      {
-        id: "digitalisation", titre: "Digitalisation and FNE",
-        texte: "We set up the standardised electronic invoice and your management software, then train the people who use them.",
-        points: ["Setting up the standardised electronic invoice (FNE)", "Choosing and configuring accounting software", "Organising how your documents reach us", "Training your team"],
-      },
-    ],
-    appelEtiquette: "A specific need?",
-    appelTitre: "Tell us where you stand.",
-    rdv: "Book an appointment",
+    decouvrir: "Discover this service",
+    appelEtiquette: "Not sure which service you need?",
+    appelTitre: "Tell us about your situation and we will point you in the right direction.",
+    devis: "Request a quote",
   },
 }[langue];
+const services = idsServices.map((id) => ({ id, ...contenus[langue][id] }));
 ---
 <Base titre={textes.titre} description={textes.description} langue={langue} page="services">
   <section class="page-tete">
@@ -102,22 +40,26 @@ const textes = {
       <h1>{textes.titrePage}</h1>
       <p class="chapeau">{textes.chapeau}</p>
       <nav class="sommaire" aria-label={textes.sommaireAria}>
-        {textes.services.map((s) => <a href={`#${s.id}`}>{s.titre}</a>)}
+        {services.map((s) => <a href={`#${s.id}`}>{s.titre}</a>)}
       </nav>
     </div>
   </section>
 
-  {textes.services.map((s, i) => (
+  {services.map((s, i) => (
     <section id={s.id} class:list={["bande", "service", { "bande-claire": i % 2 === 1 }]} aria-labelledby={`titre-${s.id}`}>
       <div class="conteneur service-grille">
         <div>
           <h2 id={`titre-${s.id}`}>{s.titre}</h2>
-          <p class="chapeau">{s.texte}</p>
+          <p class="service-vecu">{s.vecuTitre}</p>
+          <p class="chapeau">{s.vecuTexte}</p>
+          <div class="service-actions">
+            <a class="bouton bouton-plein" href={urlService(s.id, langue)} aria-label={`${textes.decouvrir}, ${s.titre}`}>{textes.decouvrir}</a>
+            <a class="lien-devis" href={url("contact", langue, `?service=${s.id}#devis`)} aria-label={`${textes.devis}, ${s.titre}`}>{textes.devis}</a>
+          </div>
+        </div>
+        <div>
           <figure class="photo-illustration"><img src={lien(`/img/services/${s.id}-640.webp`)} srcset={`${lien(`/img/services/${s.id}-640.webp`)} 640w, ${lien(`/img/services/${s.id}-1100.webp`)} 1100w`} sizes="(max-width: 860px) 92vw, 46vw" width="1100" height="733" alt="" loading="lazy" decoding="async" /></figure>
         </div>
-        <ul class="pointage">
-          {s.points.map((p) => <li>{p}</li>)}
-        </ul>
       </div>
     </section>
   ))}
@@ -129,7 +71,7 @@ const textes = {
         <p class="appel-texte" data-anim="monter">{textes.appelTitre}</p>
       </div>
       <div class="actions">
-        <a class="bouton bouton-plein" href={url("contact", langue, "#rendez-vous")}>{textes.rdv}</a>
+        <a class="bouton bouton-plein" href={url("contact", langue, "#devis")}>{textes.devis}</a>
       </div>
     </div>
   </section>
@@ -144,8 +86,14 @@ const textes = {
   .sommaire a:hover { border-color: var(--brun); color: var(--brun); }
   .service { scroll-margin-top: 80px; padding-block: clamp(48px, 7vw, 88px); }
   .service-grille { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 6vw, 80px); align-items: start; }
-  .service h2 { margin-bottom: 16px; }
-  .pointage { border-bottom: 1px solid var(--trait); }
+  .service-grille { align-items: center; }
+  .service-grille .photo-illustration { margin: 0; }
+  .service h2 { margin-bottom: 12px; }
+  .service-vecu { margin: 0 0 10px; font: 650 1.18rem/1.35 var(--f-display); color: var(--brun); }
+  .service-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 24px; }
+  .lien-devis { font-weight: 600; text-decoration-color: var(--soleil); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  /* Photo à gauche une fois sur deux (ordinateur) */
+  @media (min-width: 861px) { .service.bande-claire .service-grille > div:last-child { order: -1; } }
   .appel { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px; }
   .appel h2 { margin-bottom: 10px; }
   .appel-texte { margin: 0; color: var(--sable-fonce); }

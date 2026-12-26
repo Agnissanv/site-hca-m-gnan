@@ -47,7 +47,9 @@ export const onRequestPost = async ({ request, env }: Contexte): Promise<Respons
   const telephone = champ("telephone", 40);
   const email = champ("email", 120);
   const message = champ("message", 3000);
-  const type = champ("type", 20) === "rendez-vous" ? "rendez-vous" : "question";
+  const typeRecu = champ("type", 20);
+  const type = typeRecu === "rendez-vous" || typeRecu === "devis" ? typeRecu : "question";
+  const service = champ("service", 80);
   const date = champ("date", 20);
   const moment = champ("moment", 40);
   const format = champ("format", 80);
@@ -74,9 +76,12 @@ export const onRequestPost = async ({ request, env }: Contexte): Promise<Respons
   }
 
   const rdv = type === "rendez-vous";
-  const sujet = `${anglais ? "[EN] " : ""}${rdv ? "Demande de rendez-vous" : "Question depuis le site"} : ${nom}`;
+  const devis = type === "devis";
+  const intitule = devis ? "Demande de devis" : rdv ? "Demande de rendez-vous" : "Question";
+  const sujet = `${anglais ? "[EN] " : ""}${type === "question" ? "Question depuis le site" : intitule}${devis && service ? ` (${service})` : ""} : ${nom}`;
   const lignes: [string, string][] = [
-    ["Type de demande", rdv ? "Demande de rendez-vous" : "Question"],
+    ["Type de demande", intitule],
+    ...(devis ? ([["Service concerné", service || "—"]] as [string, string][]) : []),
     ["Langue du visiteur", anglais ? "anglais (répondre en anglais)" : "français"],
     ["Nom et prénoms", nom],
     ["Entreprise", entreprise || "—"],
@@ -87,7 +92,7 @@ export const onRequestPost = async ({ request, env }: Contexte): Promise<Respons
 
   const texte = `${lignes.map(([l, v]) => `${l} : ${v}`).join("\n")}\n\nMessage :\n${message}\n\n— Envoyé depuis le formulaire du site horizoncomptable.com`;
   const html = `<div style="font-family:Georgia,serif;font-size:15px;color:#24180F;line-height:1.5">
-  <p style="font-family:Arial,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6E4426;margin:0 0 12px">${rdv ? "Demande de rendez-vous" : "Question"} depuis le site</p>
+  <p style="font-family:Arial,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6E4426;margin:0 0 12px">${intitule} depuis le site</p>
   <table style="border-collapse:collapse;margin-bottom:16px">${lignes
     .map(([l, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#6E4426;vertical-align:top">${echapper(l)}</td><td style="padding:4px 0"><strong>${echapper(v)}</strong></td></tr>`)
     .join("")}</table>

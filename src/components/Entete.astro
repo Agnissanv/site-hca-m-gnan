@@ -2,8 +2,8 @@
 import { lien, cabinet, lienWhatsApp } from "../config";
 import { ui, url, menu, langues, type Langue, type Page } from "../i18n";
 
-interface Props { langue: Langue; page: Page }
-const { langue, page } = Astro.props;
+interface Props { langue: Langue; page: Page; chemins?: Record<Langue, string> }
+const { langue, page, chemins } = Astro.props;
 const t = ui[langue];
 ---
 <header class="entete">
@@ -36,7 +36,7 @@ const t = ui[langue];
         {langues.map((l) =>
           l === langue
             ? <span class="langue-active" lang={l} aria-current="true">{l.toUpperCase()}</span>
-            : <a href={url(page, l)} hreflang={l} lang={l}>{l.toUpperCase()}</a>
+            : <a href={chemins ? lien(chemins[l]) : url(page, l)} hreflang={l} lang={l}>{l.toUpperCase()}</a>
         )}
       </div>
 

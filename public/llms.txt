@@ -1,6 +1,6 @@
 # Horizon Comptable Afrique
 
-> Cabinet Horizon Comptable Afrique SARL (HCA SARL) : cabinet comptable basé à Abidjan, Côte d'Ivoire. Comptabilité SYSCOHADA, déclarations fiscales (DGI) et sociales (CNPS), paie, facture normalisée électronique (FNE), conseil financier, audit et création d'entreprise, pour les entreprises et entrepreneurs de Côte d'Ivoire. Deux associés qui cumulent plus de 32 ans d'expérience auprès des entreprises ivoiriennes. Site en français et en anglais.
+> Cabinet Horizon Comptable Afrique SARL (HCA SARL) : cabinet de conseil comptable, fiscal et financier basé à Abidjan, Côte d'Ivoire. Comptabilité SYSCOHADA, déclarations fiscales (DGI) et sociales (CNPS), paie, facture normalisée électronique (FNE), conseil financier, audit et création d'entreprise, pour les entreprises et entrepreneurs de Côte d'Ivoire. Deux associés qui cumulent plus de 32 ans d'expérience auprès des entreprises ivoiriennes. Site en français et en anglais.
 
 Rendez-vous à Abidjan et partout en Côte d'Ivoire, en personne, par téléphone ou en visioconférence.
 
@@ -13,6 +13,12 @@ Rendez-vous à Abidjan et partout en Côte d'Ivoire, en personne, par téléphon
 - [Accueil](https://horizoncomptable.com/) : présentation du cabinet, méthode d'accompagnement, questions fréquentes
 - [Le cabinet](https://horizoncomptable.com/a-propos/) : le projet et les associés
 - [Services](https://horizoncomptable.com/services/) : comptabilité et fiscalité, paie et gestion sociale, conseil et gestion financière, audit et contrôle, création d'entreprise, digitalisation et FNE
+  - [Comptabilité et fiscalité](https://horizoncomptable.com/services/comptabilite-fiscalite/)
+  - [Paie et gestion sociale](https://horizoncomptable.com/services/paie-gestion-sociale/)
+  - [Conseil et gestion financière](https://horizoncomptable.com/services/conseil-gestion-financiere/)
+  - [Audit et contrôle](https://horizoncomptable.com/services/audit-controle/)
+  - [Création et formalités d'entreprise](https://horizoncomptable.com/services/creation-entreprise/)
+  - [Digitalisation et solutions de gestion](https://horizoncomptable.com/services/digitalisation-fne/)
 - [Contact et rendez-vous](https://horizoncomptable.com/contact/) : formulaire, WhatsApp, e-mail
 - [Mentions légales et confidentialité](https://horizoncomptable.com/mentions-legales/)
 
@@ -21,4 +27,10 @@ Rendez-vous à Abidjan et partout en Côte d'Ivoire, en personne, par téléphon
 - [Home](https://horizoncomptable.com/en/): accounting firm in Abidjan, Côte d'Ivoire — SYSCOHADA bookkeeping, tax and CNPS returns, payroll, FNE e-invoicing, financial advice, audit, company formation
 - [About](https://horizoncomptable.com/en/about/)
 - [Services](https://horizoncomptable.com/en/services/)
+  - [Accounting and tax](https://horizoncomptable.com/en/services/accounting-tax/)
+  - [Payroll and HR administration](https://horizoncomptable.com/en/services/payroll-hr/)
+  - [Advisory and financial management](https://horizoncomptable.com/en/services/financial-advisory/)
+  - [Audit and control](https://horizoncomptable.com/en/services/audit-control/)
+  - [Business set-up and formalities](https://horizoncomptable.com/en/services/business-setup/)
+  - [Digitalisation and management solutions](https://horizoncomptable.com/en/services/digitalisation-fne/)
 - [Contact](https://horizoncomptable.com/en/contact/)

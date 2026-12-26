@@ -1,0 +1,182 @@
+---
+// Page d'un service : ce que vit le dirigeant d'abord, le détail des prestations ensuite.
+// Le contenu des six pages est dans src/services.ts.
+import Base from "../layouts/Base.astro";
+import { url, type Langue } from "../i18n";
+import { cabinet, lien, lienWhatsApp } from "../config";
+import { adresses, contenus, idsServices, urlService, type IdService } from "../services";
+
+interface Props { langue: Langue; id: IdService }
+const { langue, id } = Astro.props;
+const s = contenus[langue][id];
+const autres = idsServices.filter((i) => i !== id);
+
+const textes = {
+  fr: {
+    services: "Services", filAria: "Fil d'Ariane", ville: "à Abidjan",
+    devis: "Demander un devis", whatsapp: "Écrire sur WhatsApp",
+    probleme: "Ce que vous vivez", solution: "Ce que nous faisons pour vous",
+    prestations: "Nos prestations", avantages: "Les avantages pour votre entreprise",
+    appelTitre: "Besoin d'un accompagnement professionnel ?",
+    appelFort: "Horizon Comptable Afrique est à vos côtés.",
+    appelTexte: "Que vous soyez entrepreneur, dirigeant de PME, commerçant, coopérative ou organisation, nous vous accompagnons avec des solutions adaptées à vos besoins. Présentez-nous votre besoin et recevez une proposition d'accompagnement.",
+    autres: "Nos autres services",
+    message: `Bonjour, je souhaite un devis pour le service « ${s.titre} ».`,
+  },
+  en: {
+    services: "Services", filAria: "Breadcrumb", ville: "in Abidjan",
+    devis: "Request a quote", whatsapp: "Message us on WhatsApp",
+    probleme: "What you are going through", solution: "What we do for you",
+    prestations: "Our services", avantages: "The benefits for your business",
+    appelTitre: "Need professional support?",
+    appelFort: "Horizon Comptable Afrique is by your side.",
+    appelTexte: "Whether you are an entrepreneur, SME manager, trader, cooperative or organisation, we support you with solutions suited to your needs. Tell us what you need and receive a proposal.",
+    autres: "Our other services",
+    message: `Hello, I would like a quote for the "${s.titre}" service.`,
+  },
+}[langue];
+
+const lienDevis = url("contact", langue, `?service=${id}#devis`);
+const absolu = (chemin: string) => new URL(chemin, Astro.site).toString();
+const donnees = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service", name: s.titre, serviceType: s.titre, description: s.description,
+      url: absolu(urlService(id, langue)),
+      provider: { "@id": `${cabinet.domaine}/#cabinet` },
+      areaServed: { "@type": "Country", name: "Côte d'Ivoire" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: textes.services, item: absolu(url("services", langue)) },
+        { "@type": "ListItem", position: 2, name: s.titre, item: absolu(urlService(id, langue)) },
+      ],
+    },
+  ],
+};
+---
+<Base titre={`${s.titre} ${textes.ville}`} description={s.description} langue={langue} page="services" chemins={adresses[id]}>
+  <script type="application/ld+json" set:html={JSON.stringify(donnees)} />
+
+  <section class="page-tete">
+    <div class="conteneur tete">
+      <div>
+        <nav class="fil" aria-label={textes.filAria}><a href={url("services", langue)}>{textes.services}</a><span aria-hidden="true">/</span><span aria-current="page">{s.titre}</span></nav>
+        <h1>{s.titre}</h1>
+        <p class="chapeau">{s.accroche}</p>
+        <div class="actions">
+          <a class="bouton bouton-plein" href={lienDevis}>{textes.devis}</a>
+          <a class="bouton bouton-contour" href={lienWhatsApp(textes.message)} target="_blank" rel="noopener">{textes.whatsapp}</a>
+        </div>
+      </div>
+      <figure class="photo-illustration tete-photo"><img src={lien(`/img/services/${id}-1100.webp`)} srcset={`${lien(`/img/services/${id}-640.webp`)} 640w, ${lien(`/img/services/${id}-1100.webp`)} 1100w`} sizes="(max-width: 860px) 92vw, 46vw" width="1100" height="733" alt="" fetchpriority="high" decoding="async" /></figure>
+    </div>
+  </section>
+
+  <section class="bande" aria-labelledby="titre-vecu">
+    <div class="conteneur">
+      <div class="vecu-tete">
+        <h2 id="titre-vecu">{s.vecuTitre}</h2>
+        <p class="chapeau" data-anim="monter">{s.vecuTexte}</p>
+      </div>
+      <div class="vecu-noms" aria-hidden="true"><span>{textes.probleme}</span><span>{textes.solution}</span></div>
+      <ul class="vecu">
+        {s.situations.map((v) => (
+          <li data-anim="monter">
+            <h3><span class="visuellement-cache">{textes.probleme} : </span>{v.probleme}</h3>
+            <p><span class="visuellement-cache">{textes.solution} : </span>{v.solution}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bande bande-claire" aria-labelledby="titre-prestations">
+    <div class="conteneur">
+      <div class="prestations-tete">
+        <h2 id="titre-prestations">{textes.prestations}</h2>
+        <p data-anim="monter">{s.intro}</p>
+      </div>
+      <ul class="pointage prestations">
+        {s.prestations.map((p) => <li>{p}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bande" aria-labelledby="titre-avantages">
+    <div class="conteneur avantages">
+      <div>
+        <h2 id="titre-avantages">{s.fin}</h2>
+        <p class="avantages-nom" data-anim="monter">{textes.avantages}</p>
+      </div>
+      <ul class="pointage">
+        {s.avantages.map((a) => <li>{a}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bande bande-sombre" aria-labelledby="titre-appel">
+    <div class="conteneur appel">
+      <div>
+        <h2 id="titre-appel">{textes.appelTitre}</h2>
+        <p class="appel-fort" data-anim="monter">{textes.appelFort}</p>
+        <p class="appel-texte" data-anim="monter">{textes.appelTexte}</p>
+        <p class="appel-liens" data-anim="monter"><a href={lienWhatsApp(textes.message)} target="_blank" rel="noopener">{cabinet.telephone}</a><a href={`mailto:${cabinet.email}`}>{cabinet.email}</a></p>
+      </div>
+      <div class="actions"><a class="bouton bouton-plein" href={lienDevis}>{textes.devis}</a></div>
+    </div>
+  </section>
+
+  <nav class="autres" aria-labelledby="titre-autres">
+    <div class="conteneur">
+      <h2 id="titre-autres">{textes.autres}</h2>
+      <ul>
+        {autres.map((a) => <li><a href={urlService(a, langue)}>{contenus[langue][a].titre}</a></li>)}
+      </ul>
+    </div>
+  </nav>
+</Base>
+
+<style>
+  .tete { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .tete .actions { margin-top: 28px; }
+  .tete-photo { margin: 0; }
+  .fil { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 0.95rem; color: var(--brun); }
+
+  /* Ce que vit le client, puis notre réponse, ligne par ligne */
+  .vecu-tete { display: grid; grid-template-columns: 1fr 1fr; gap: 16px clamp(28px, 6vw, 80px); align-items: start; margin-bottom: clamp(32px, 5vw, 56px); }
+  .vecu-tete .chapeau { margin: 0; }
+  .vecu-noms, .vecu li { display: grid; grid-template-columns: 1fr 1fr; gap: 10px clamp(28px, 6vw, 80px); }
+  .vecu-noms { padding-bottom: 12px; font: 650 0.95rem/1.3 var(--f-texte); color: var(--brun); }
+  .vecu { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ebene); }
+  .vecu li { padding-block: 24px; border-bottom: 1px solid var(--trait); }
+  .vecu h3 { font-size: 1.25rem; }
+  .vecu p { margin: 0; color: var(--texte-doux); }
+
+  .prestations-tete { display: grid; grid-template-columns: 1fr 1fr; gap: 16px clamp(28px, 6vw, 80px); margin-bottom: clamp(24px, 4vw, 44px); }
+  .prestations-tete p { margin: 0; color: var(--texte-doux); }
+  .prestations { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(28px, 6vw, 80px); }
+
+  .avantages { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(28px, 6vw, 80px); align-items: start; }
+  .avantages-nom { margin: 14px 0 0; color: var(--texte-doux); }
+  .avantages .pointage li { font-size: 1.12rem; font-weight: 550; }
+
+  .appel { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px; }
+  .appel-fort { margin: 14px 0 8px; font-weight: 650; color: var(--papier); }
+  .appel-texte { margin: 0; max-width: 60ch; color: var(--sable-fonce); }
+  .appel-liens { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 18px 0 0; }
+
+  .autres { padding-block: clamp(40px, 6vw, 72px); }
+  .autres h2 { font-size: 1.4rem; margin-bottom: 18px; }
+  .autres ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .autres a { display: block; font: 550 0.95rem/1.2 var(--f-display); text-decoration: none; padding: 12px 16px; border: 1px solid rgba(36, 24, 15, 0.2); border-radius: 6px; }
+  .autres a:hover { border-color: var(--brun); color: var(--brun); }
+
+  @media (max-width: 860px) {
+    .tete, .vecu-tete, .vecu li, .prestations-tete, .prestations, .avantages { grid-template-columns: 1fr; }
+    .vecu-noms { display: none; }
+    .vecu p { padding-left: 14px; border-left: 3px solid var(--soleil); color: var(--ebene); }
+  }
+</style>

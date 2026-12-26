@@ -15,12 +15,14 @@ interface Props {
   indexer?: boolean;
   /** La page s'ouvre sur une grande photo : l'en-tête transparent passe en clair tant qu'on n'a pas défilé. */
   heroPhoto?: boolean;
+  /** Adresses de la page dans chaque langue, si elle n'est pas dans routes (pages de services) */
+  chemins?: Record<Langue, string>;
 }
-const { titre, description, langue, page, indexer = true, heroPhoto = false } = Astro.props;
+const { titre, description, langue, page, indexer = true, heroPhoto = false, chemins } = Astro.props;
 const t = ui[langue];
 const titreComplet = page === "accueil" ? `${cabinet.nom} · ${t.titreAccueil}` : `${titre} · ${cabinet.nom}`;
 const canonique = new URL(Astro.url.pathname, Astro.site);
-const versions = langues.map((l) => ({ langue: l, href: new URL(url(page, l), Astro.site).toString() }));
+const versions = langues.map((l) => ({ langue: l, href: new URL(chemins ? lien(chemins[l]) : url(page, l), Astro.site).toString() }));
 // Aperçu (GitHub Pages, etc.) : jamais indexé par les moteurs de recherche.
 const apercu = !(Astro.site?.hostname ?? "").endsWith("horizoncomptable.com");
 
@@ -55,7 +57,7 @@ const donneesStructurees = {
     publisher: { "@id": `${cabinet.domaine}/#cabinet` },
   }],
 };
-const imagePartage = new URL(lien(`/img/partage-${langue}.jpg`), Astro.site);
+const imagePartage = new URL(lien(`/img/partage-${langue}.jpg?v=2`), Astro.site);
 ---
 <!doctype html>
 <html lang={langue}>
@@ -93,7 +95,7 @@ const imagePartage = new URL(lien(`/img/partage-${langue}.jpg`), Astro.site);
     <meta property="og:image" content={imagePartage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={langue === "fr" ? "Horizon Comptable Afrique, cabinet comptable à Abidjan" : "Horizon Comptable Afrique, accounting firm in Abidjan"} />
+    <meta property="og:image:alt" content={langue === "fr" ? "Horizon Comptable Afrique, conseil comptable, financier et gestion à Abidjan" : "Horizon Comptable Afrique, accounting, finance and management advice in Abidjan"} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={titreComplet} />
     <meta name="twitter:description" content={description} />
@@ -103,7 +105,7 @@ const imagePartage = new URL(lien(`/img/partage-${langue}.jpg`), Astro.site);
   </head>
   <body class={heroPhoto ? "avec-photo" : undefined}>
     <a class="visuellement-cache" href="#contenu">{t.allerContenu}</a>
-    <Entete langue={langue} page={page} />
+    <Entete langue={langue} page={page} chemins={chemins} />
     <main id="contenu">
       <slot />
     </main>

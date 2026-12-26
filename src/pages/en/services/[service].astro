@@ -1,0 +1,7 @@
+---
+import Service from "../../../vues/Service.astro";
+import { cheminsStatiques, type IdService } from "../../../services";
+export const getStaticPaths = () => cheminsStatiques("en");
+const { id } = Astro.props as { id: IdService };
+---
+<Service langue="en" id={id} />

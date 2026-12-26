@@ -4,6 +4,7 @@ import CompteEnT from "../components/CompteEnT.astro";
 import Faq from "../components/Faq.astro";
 import { url, type Langue } from "../i18n";
 import { lien } from "../config";
+import { contenus, urlService, type IdService } from "../services";
 
 interface Props { langue: Langue }
 const { langue } = Astro.props;
@@ -32,14 +33,14 @@ const textes = {
     servicesTitre: "Six métiers pour accompagner votre entreprise",
     servicesTexte: "De la création à la croissance, confiez-nous un seul besoin ou l'ensemble de votre gestion.",
     services: [
-      { id: "comptabilite", titre: "Comptabilité et fiscalité", texte: "Des comptes à jour, des déclarations déposées et un appui en cas de contrôle fiscal." },
-      { id: "paie", titre: "Paie et gestion sociale", texte: "Bulletins, contrats de travail, congés et déclarations CNPS, suivis pour chaque salarié." },
-      { id: "conseil", titre: "Conseil et gestion financière", texte: "Budgets, trésorerie, rentabilité et business plans pour décider et financer vos projets." },
-      { id: "audit", titre: "Audit et contrôle", texte: "Contrôle de la caisse, des stocks et des procédures, pour repérer les risques et les corriger." },
-      { id: "creation", titre: "Création d'entreprise", texte: "Choix de la forme juridique, formalités au CEPICI, RCCM et compte contribuable." },
-      { id: "digitalisation", titre: "Digitalisation et FNE", texte: "Facture normalisée électronique, logiciels de gestion et formation de vos équipes." },
+      { id: "comptabilite", texte: "Des comptes à jour, des déclarations déposées et un appui en cas de contrôle fiscal." },
+      { id: "paie", texte: "Bulletins, contrats de travail, congés et déclarations CNPS, suivis pour chaque salarié." },
+      { id: "conseil", texte: "Budgets, trésorerie, rentabilité et business plans pour décider et financer vos projets." },
+      { id: "audit", texte: "Contrôle de la caisse, des stocks et des procédures, pour repérer les risques et les corriger." },
+      { id: "creation", texte: "Choix de la forme juridique, formalités au CEPICI, RCCM et compte contribuable." },
+      { id: "digitalisation", texte: "Facture normalisée électronique, logiciels de gestion et formation de vos équipes." },
     ],
-    servicesLien: "Le détail de nos services",
+    servicesLien: "Voir tous nos services",
     methodeTitre: "Comment se passe un accompagnement",
     etapes: [
       { titre: "Un premier échange", texte: "Vous nous expliquez votre situation en rendez-vous, par téléphone ou sur WhatsApp." },
@@ -71,12 +72,12 @@ const textes = {
     servicesTitre: "Six areas of expertise for your business",
     servicesTexte: "From start-up to growth, hand us a single need or the whole of your management.",
     services: [
-      { id: "comptabilite", titre: "Accounting and tax", texte: "Up-to-date books, returns filed and support during a tax audit." },
-      { id: "paie", titre: "Payroll and HR administration", texte: "Payslips, employment contracts, leave and CNPS returns, followed up for each employee." },
-      { id: "conseil", titre: "Advisory and financial management", texte: "Budgets, cash flow, profitability and business plans to decide and to fund your projects." },
-      { id: "audit", titre: "Audit and review", texte: "Checks on cash, stock and procedures, to spot the risks and correct them." },
-      { id: "creation", titre: "Business set-up", texte: "Choice of legal structure, CEPICI formalities, RCCM and taxpayer number." },
-      { id: "digitalisation", titre: "Digitalisation and FNE", texte: "Standardised electronic invoice, management software and training for your team." },
+      { id: "comptabilite", texte: "Up-to-date books, returns filed and support during a tax audit." },
+      { id: "paie", texte: "Payslips, employment contracts, leave and CNPS returns, followed up for each employee." },
+      { id: "conseil", texte: "Budgets, cash flow, profitability and business plans to decide and to fund your projects." },
+      { id: "audit", texte: "Checks on cash, stock and procedures, to spot the risks and correct them." },
+      { id: "creation", texte: "Choice of legal structure, CEPICI formalities, RCCM and taxpayer number." },
+      { id: "digitalisation", texte: "Standardised electronic invoice, management software and training for your team." },
     ],
     servicesLien: "See all our services",
     methodeTitre: "How we work with you",
@@ -143,8 +144,8 @@ const textes = {
       <ul class="services">
         {textes.services.map((s) => (
           <li>
-            <a href={url("services", langue, `#${s.id}`)}>
-              <h3>{s.titre}</h3>
+            <a href={urlService(s.id as IdService, langue)}>
+              <h3>{contenus[langue][s.id as IdService].titre}</h3>
               <p>{s.texte}</p>
             </a>
           </li>

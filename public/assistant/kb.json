@@ -134,7 +134,7 @@
       "reponse": "Nos honoraires dépendent de la taille de votre entreprise et des missions confiées. Nous proposons des formules adaptées aux petites entreprises et aux entrepreneurs. Décrivez-nous votre activité : nous vous ferons une proposition claire.",
       "action": {
         "libelle": "Demander une proposition",
-        "lien": "/contact/"
+        "lien": "/contact/#devis"
       }
     },
     {
@@ -152,7 +152,7 @@
       "reponse": "Nous établissons vos bulletins de paie, calculons les cotisations et effectuons vos déclarations à la CNPS. Vous restez à jour de vos obligations d'employeur, sans y passer vos soirées.",
       "action": {
         "libelle": "Voir les services",
-        "lien": "/services/"
+        "lien": "/services/paie-gestion-sociale/"
       }
     },
     {

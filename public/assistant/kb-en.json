@@ -141,7 +141,7 @@
       "reponse": "Our fees depend on the size of your business and the work entrusted to us. We offer packages suited to small businesses and entrepreneurs. Tell us about your business and we will send you a clear proposal.",
       "action": {
         "libelle": "Request a proposal",
-        "lien": "/en/contact/"
+        "lien": "/en/contact/#devis"
       }
     },
     {
@@ -160,7 +160,7 @@
       "reponse": "We prepare your payslips, calculate contributions and file your returns with the CNPS. You stay on top of your employer obligations without spending your evenings on them.",
       "action": {
         "libelle": "See our services",
-        "lien": "/en/services/"
+        "lien": "/en/services/payroll-hr/"
       }
     },
     {

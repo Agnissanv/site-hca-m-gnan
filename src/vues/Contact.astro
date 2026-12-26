@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { cabinet, lien, lienWhatsApp } from "../config";
 import { ui, url, type Langue } from "../i18n";
+import { contenus, idsServices } from "../services";
 
 interface Props { langue: Langue }
 const { langue } = Astro.props;
@@ -26,6 +27,9 @@ const textes = {
     demande: "Votre demande",
     poserQuestion: "Poser une question",
     demanderRdv: "Demander un rendez-vous",
+    demanderDevis: "Demander un devis",
+    service: "Service concerné",
+    serviceAutre: "Plusieurs services ou je ne sais pas encore",
     nom: "Nom et prénoms",
     entreprise: "Entreprise",
     telephone: "Téléphone ou WhatsApp",
@@ -48,6 +52,7 @@ const textes = {
     messages: {
       envoyerQuestion: "Envoyer ma question",
       envoyerRdv: "Demander le rendez-vous",
+      envoyerDevis: "Demander mon devis",
       envoi: "Envoi en cours…",
       manquants: "Complétez les champs marqués d'une étoile et cochez la case d'accord pour envoyer votre demande.",
       requis: "Ce champ est à compléter.",
@@ -60,8 +65,10 @@ const textes = {
       merci: "Merci",
       titreQuestion: "Votre question est bien arrivée au cabinet",
       titreRdv: "Votre demande de rendez-vous est bien arrivée",
+      titreDevis: "Votre demande de devis est bien arrivée",
       suiteQuestion: "Le cabinet l'étudie et vous répond rapidement, par téléphone ou par e-mail.",
       suiteRdv: "Le cabinet vous rappelle rapidement pour confirmer le jour et l'heure du rendez-vous.",
+      suiteDevis: "Le cabinet étudie votre besoin et vous recontacte rapidement avec une proposition.",
       urgent: "Une urgence ? Écrivez-nous sur WhatsApp",
       autre: "Envoyer une autre demande",
     },
@@ -80,6 +87,9 @@ const textes = {
     demande: "Your request",
     poserQuestion: "Ask a question",
     demanderRdv: "Request an appointment",
+    demanderDevis: "Request a quote",
+    service: "Service needed",
+    serviceAutre: "Several services or not sure yet",
     nom: "Full name",
     entreprise: "Company",
     telephone: "Phone or WhatsApp",
@@ -102,6 +112,7 @@ const textes = {
     messages: {
       envoyerQuestion: "Send my question",
       envoyerRdv: "Request the appointment",
+      envoyerDevis: "Request my quote",
       envoi: "Sending…",
       manquants: "Fill in the fields marked with an asterisk and tick the consent box to send your request.",
       requis: "This field is required.",
@@ -114,8 +125,10 @@ const textes = {
       merci: "Thank you",
       titreQuestion: "Your question has reached the firm",
       titreRdv: "Your appointment request has reached the firm",
+      titreDevis: "Your quote request has reached the firm",
       suiteQuestion: "The firm will review it and get back to you quickly, by phone or email.",
       suiteRdv: "The firm will call you back quickly to confirm the day and time of the meeting.",
+      suiteDevis: "The firm will review your needs and get back to you quickly with a proposal.",
       urgent: "Urgent? Write to us on WhatsApp",
       autre: "Send another request",
     },
@@ -151,10 +164,11 @@ const t = ui[langue];
 
       <form id="rendez-vous" class="formulaire" novalidate data-messages={JSON.stringify(textes.messages)}>
         <input type="hidden" name="langue" value={langue} />
-        <fieldset class="type">
+        <fieldset class="type" id="devis">
           <legend>{textes.demande}</legend>
           <label><input type="radio" name="type" value="question" checked /> {textes.poserQuestion}</label>
           <label><input type="radio" name="type" value="rendez-vous" /> {textes.demanderRdv}</label>
+          <label><input type="radio" name="type" value="devis" /> {textes.demanderDevis}</label>
         </fieldset>
 
         <div class="champs">
@@ -169,6 +183,15 @@ const t = ui[langue];
           </label>
           <label>{textes.courriel}
             <input name="email" type="email" autocomplete="email" />
+          </label>
+        </div>
+
+        <div class="champs devis" hidden>
+          <label class="large">{textes.service}
+            <select name="service">
+              {idsServices.map((id) => <option value={contenus.fr[id].titre} data-id={id}>{contenus[langue][id].titre}</option>)}
+              <option value="Plusieurs services ou à préciser" data-id="" selected>{textes.serviceAutre}</option>
+            </select>
           </label>
         </div>
 
@@ -236,7 +259,7 @@ const t = ui[langue];
   .detail { font: 550 1.05rem/1.4 var(--f-texte); display: inline-block; margin-top: 12px; }
 
   .formulaire { background: var(--papier); border-radius: 16px; padding: clamp(22px, 4vw, 40px); display: grid; gap: 22px; }
-  .type { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .type { scroll-margin-top: 130px; border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .type legend { font: 650 0.95rem/1.4 var(--f-texte); color: var(--brun); margin-bottom: 12px; }
   .type label {
     display: flex; gap: 10px; align-items: center; cursor: pointer;
@@ -305,16 +328,17 @@ const t = ui[langue];
 <script>
   const form = document.getElementById("rendez-vous") as HTMLFormElement;
   const blocRdv = form.querySelector<HTMLElement>(".rdv")!;
+  const blocDevis = form.querySelector<HTMLElement>(".devis")!;
   const envoyer = form.querySelector<HTMLButtonElement>(".envoyer")!;
   const etat = form.querySelector<HTMLElement>(".etat")!;
   const m = JSON.parse(form.dataset.messages ?? "{}") as Record<string, string>;
   const confirmation = form.querySelector<HTMLElement>(".confirmation")!;
 
-  function confirmer(nom: string, rdv: boolean) {
+  function confirmer(nom: string, type: string) {
     const prenom = nom.trim().split(/\s+/)[0] ?? "";
     confirmation.querySelector(".confirmation-merci")!.textContent = prenom ? `${m.merci} ${prenom}` : m.merci;
-    confirmation.querySelector(".confirmation-titre")!.textContent = rdv ? m.titreRdv : m.titreQuestion;
-    confirmation.querySelector(".confirmation-suite")!.textContent = rdv ? m.suiteRdv : m.suiteQuestion;
+    confirmation.querySelector(".confirmation-titre")!.textContent = type === "devis" ? m.titreDevis : type === "rendez-vous" ? m.titreRdv : m.titreQuestion;
+    confirmation.querySelector(".confirmation-suite")!.textContent = type === "devis" ? m.suiteDevis : type === "rendez-vous" ? m.suiteRdv : m.suiteQuestion;
     confirmation.hidden = false;
     form.classList.add("envoye");
     form.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
@@ -329,16 +353,27 @@ const t = ui[langue];
     (form.elements.namedItem("nom") as HTMLInputElement).focus();
   });
 
+  const typeChoisi = () => (form.elements.namedItem("type") as RadioNodeList).value;
   function majType() {
-    const rdv = (form.elements.namedItem("type") as RadioNodeList).value === "rendez-vous";
-    blocRdv.hidden = !rdv;
-    envoyer.textContent = rdv ? m.envoyerRdv : m.envoyerQuestion;
+    const type = typeChoisi();
+    blocRdv.hidden = type !== "rendez-vous";
+    blocDevis.hidden = type !== "devis";
+    envoyer.textContent = type === "devis" ? m.envoyerDevis : type === "rendez-vous" ? m.envoyerRdv : m.envoyerQuestion;
   }
   form.querySelectorAll<HTMLInputElement>('input[name="type"]').forEach((r) => r.addEventListener("change", majType));
-  if (location.hash === "#rendez-vous") {
-    (form.querySelector('input[value="rendez-vous"]') as HTMLInputElement).checked = true;
+  // L'adresse ouvre directement le bon type de demande : #rendez-vous ou ?service=paie#devis
+  function lireAdresse() {
+    const type = location.hash.slice(1);
+    if (type === "rendez-vous" || type === "devis") {
+      (form.querySelector(`input[name="type"][value="${type}"]`) as HTMLInputElement).checked = true;
+    }
+    const service = new URLSearchParams(location.search).get("service");
+    const option = [...form.querySelectorAll<HTMLOptionElement>('select[name="service"] option')].find((o) => o.dataset.id && o.dataset.id === service);
+    if (option) option.selected = true;
+    majType();
   }
-  majType();
+  window.addEventListener("hashchange", lireAdresse);
+  lireAdresse();
 
   function effacerErreurs() {
     form.querySelectorAll(".aide-erreur").forEach((a) => a.remove());
@@ -384,11 +419,11 @@ const t = ui[langue];
     try {
       const r = await fetch(`${import.meta.env.BASE_URL.replace(/\/$/, "")}/api/contact`, { method: "POST", body: new FormData(form) });
       if (r.ok) {
-        const rdv = (form.elements.namedItem("type") as RadioNodeList).value === "rendez-vous";
+        const type = typeChoisi();
         const nom = (form.elements.namedItem("nom") as HTMLInputElement).value;
         form.reset();
         majType();
-        confirmer(nom, rdv);
+        confirmer(nom, type);
       } else if (r.status === 404 || r.status === 405) {
         afficher("info", m.apercu); // Aperçu sans fonctions serveur (GitHub Pages, maquette locale)
       } else if (r.status === 400) {

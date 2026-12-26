@@ -1,6 +1,7 @@
 ---
 import { lien, cabinet, lienWhatsApp } from "../config";
 import { ui, url, menu, langues, type Langue, type Page } from "../i18n";
+import { contenus, idsServices, urlService } from "../services";
 
 interface Props { langue: Langue; page: Page; chemins?: Record<Langue, string> }
 const { langue, page, chemins } = Astro.props;
@@ -23,11 +24,26 @@ const t = ui[langue];
 
     <nav id="menu-principal" class="menu" aria-label={t.navAria}>
       <ul>
-        {menu.map((p, i) => (
-          <li style={`--i:${i}`}>
-            <a href={url(p, langue)} aria-current={p === page ? "page" : undefined}>
-              <span class="libelle">{t.nav[p]}</span>
+        {menu.map((m, i) => (
+          <li style={`--i:${i}`} class:list={{ "mobile-seul": m.nom === "accueil", "avec-sous": m.nom === "services" }}>
+            <a class="lien-menu" href={url(m.page, langue, m.ancre)} aria-current={m.page === page && !m.ancre ? "page" : undefined}>
+              <span class="libelle">{t.nav[m.nom]}</span>
             </a>
+            {m.nom === "services" && (
+              <Fragment>
+                <button class="ouvre-sous" type="button" aria-expanded="false" aria-controls="sous-services" aria-label={t.voirSousMenu}>
+                  <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
+                <div class="sous" id="sous-services">
+                  <ul>
+                    {idsServices.map((id) => (
+                      <li><a href={urlService(id, langue)} aria-current={lien(Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "")) === urlService(id, langue) ? "page" : undefined}>{contenus[langue][id].titre}</a></li>
+                    ))}
+                  </ul>
+                  <a class="sous-tout" href={url("services", langue)}>{t.tousServices}</a>
+                </div>
+              </Fragment>
+            )}
           </li>
         ))}
       </ul>
@@ -82,12 +98,37 @@ const t = ui[langue];
 
   /* ---- Ordinateur : menu en ligne ---- */
   .menu { display: flex; align-items: center; gap: 28px; }
-  .menu ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
-  .menu ul a { font: 560 1rem/1 var(--f-display); text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; }
-  .menu ul a[aria-current="page"] { border-color: var(--soleil); }
-  .menu ul a:hover { color: var(--olive); }
+  .menu ul { list-style: none; margin: 0; padding: 0; }
+  .menu > ul { display: flex; gap: 24px; }
+  .menu > ul > li { display: flex; align-items: center; position: relative; }
+  .lien-menu { font: 560 1rem/1 var(--f-display); text-decoration: none; white-space: nowrap; padding: 8px 0; border-bottom: 2px solid transparent; }
+  .lien-menu[aria-current="page"] { border-color: var(--soleil); }
+  .lien-menu:hover { color: var(--olive); }
+  .ouvre-sous { display: inline-grid; place-items: center; width: 28px; height: 32px; margin-right: -8px; border: 0; background: transparent; color: inherit; cursor: pointer; }
+  .ouvre-sous svg { transition: transform .25s var(--courbe); }
+  .sous a { text-decoration: none; color: var(--ebene); }
+
+  @media (min-width: 1181px) {
+    .mobile-seul { display: none !important; }
+    /* Panneau des six services : au survol, ou au clavier avec le petit bouton fléché */
+    .sous {
+      position: absolute; top: 100%; left: -22px; width: 330px;
+      padding: 10px; border-radius: var(--rayon); background: var(--fond);
+      box-shadow: 0 22px 48px -18px rgba(36, 24, 15, 0.42), 0 0 0 1px var(--trait);
+      opacity: 0; visibility: hidden; transform: translateY(6px);
+      transition: opacity .2s ease, transform .25s var(--courbe), visibility 0s linear .25s;
+    }
+    /* Passerelle invisible : le panneau ne se ferme pas entre le mot et la liste */
+    .avec-sous { padding-block: 14px; }
+    .avec-sous:not(.ferme):hover .sous, .avec-sous.deplie .sous { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+    .avec-sous:not(.ferme):hover .ouvre-sous svg, .avec-sous.deplie .ouvre-sous svg { transform: rotate(180deg); }
+    .sous a { display: block; padding: 11px 12px; border-radius: 6px; font: 530 0.97rem/1.3 var(--f-display); }
+    .sous a:hover, .sous a:focus-visible { background: var(--sable); }
+    .sous li a[aria-current="page"] { color: var(--brun); font-weight: 680; }
+    .sous-tout { margin-top: 8px; border-top: 1px solid var(--trait); border-radius: 0 0 6px 6px !important; color: var(--brun) !important; }
+  }
   /* Bouton de l'en-tête plus compact que ceux du contenu */
-  .menu .bouton { padding: 11px 20px; font-size: 0.95rem; }
+  .menu .bouton { white-space: nowrap; padding: 11px 20px; font-size: 0.95rem; }
   .menu-coordonnees { display: none; }
 
   /* Sélecteur de langue : FR / EN */
@@ -101,9 +142,10 @@ const t = ui[langue];
      au foncé (sur le fond sable), en suivant --p ; pas de bascule brutale. */
   :global(body.avec-photo) .entete .marque { color: color-mix(in srgb, var(--brun) calc(var(--p) * 100%), var(--papier)); }
   :global(body.avec-photo) .entete .nom-secondaire { color: color-mix(in srgb, var(--ebene) calc(var(--p) * 100%), var(--sable-fonce)); }
-  :global(body.avec-photo) .entete .menu ul a,
+  :global(body.avec-photo) .entete .lien-menu,
+  :global(body.avec-photo) .entete .ouvre-sous,
   :global(body.avec-photo) .entete .langues { color: color-mix(in srgb, var(--ebene) calc(var(--p) * 100%), var(--papier)); }
-  :global(body.avec-photo) .entete .menu ul a:hover { color: color-mix(in srgb, var(--olive) calc(var(--p) * 100%), var(--soleil)); }
+  :global(body.avec-photo) .entete .lien-menu:hover { color: color-mix(in srgb, var(--olive) calc(var(--p) * 100%), var(--soleil)); }
   :global(body.avec-photo) .entete .menu .bouton {
     background: color-mix(in srgb, var(--ebene) calc(var(--p) * 100%), var(--sable));
     color: color-mix(in srgb, var(--sable) calc(var(--p) * 100%), var(--ebene));
@@ -117,7 +159,7 @@ const t = ui[langue];
   .bascule { display: none; }
 
   /* ---- Téléphone et tablette : bouton burger + menu plein écran ---- */
-  @media (max-width: 900px) {
+  @media (max-width: 1180px) {
     /* Burger : deux traits fins de longueurs différentes, qui se croisent en « × » */
     .bascule {
       display: inline-grid; place-items: center;
@@ -152,21 +194,30 @@ const t = ui[langue];
     }
 
     /* Les liens, comme les lignes d'un registre : grands, séparés par un trait fin */
-    .menu ul { flex-direction: column; gap: 0; border-top: 1px solid var(--trait); }
-    .menu ul li { border-bottom: 1px solid var(--trait); }
-    .menu ul a {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 20px 2px; border-bottom: 0;
-      font: 650 clamp(1.7rem, 7.5vw, 2.1rem)/1.1 var(--f-display); letter-spacing: -0.02em;
+    .menu > ul { flex-direction: column; gap: 0; border-top: 1px solid var(--trait); }
+    .menu > ul > li { flex-wrap: wrap; border-bottom: 1px solid var(--trait); }
+    .lien-menu {
+      flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 16px 2px; border-bottom: 0;
+      font: 650 clamp(1.5rem, 6.6vw, 1.9rem)/1.1 var(--f-display); letter-spacing: -0.02em;
       color: var(--ebene);
     }
-    .menu ul a::after {
+    .menu > ul > li:not(.avec-sous) .lien-menu::after {
       content: "→"; font: 500 1.15rem/1 var(--f-display); color: var(--brun-doux);
       transition: transform .3s var(--courbe), color .3s;
     }
-    .menu ul a:hover::after, .menu ul a:focus-visible::after { transform: translateX(4px); color: var(--olive); }
-    .menu ul a[aria-current="page"] { color: var(--brun); }
-    .menu ul a[aria-current="page"] .libelle {
+    .menu > ul > li:not(.avec-sous) .lien-menu:hover::after, .menu > ul > li:not(.avec-sous) .lien-menu:focus-visible::after { transform: translateX(4px); color: var(--olive); }
+    /* Les six services se déplient sous « Services » */
+    .ouvre-sous { width: 48px; height: 48px; margin-right: -12px; color: var(--brun-doux); }
+    .ouvre-sous svg { width: 16px; height: 11px; }
+    .sous { display: none; flex-basis: 100%; padding: 0 0 16px 16px; border-left: 3px solid var(--soleil); margin-bottom: 16px; padding-bottom: 0; }
+    .avec-sous.deplie .sous { display: block; }
+    .avec-sous.deplie .ouvre-sous svg { transform: rotate(180deg); }
+    .sous a { display: block; padding: 12px 0; font: 530 1.06rem/1.3 var(--f-display); }
+    .sous li a[aria-current="page"] { color: var(--brun); font-weight: 680; }
+    .sous-tout { color: var(--brun); }
+    .lien-menu[aria-current="page"] { color: var(--brun); }
+    .lien-menu[aria-current="page"] .libelle {
       background: linear-gradient(var(--soleil), var(--soleil)) no-repeat 0 100% / 100% 3px;
       padding-bottom: 4px;
     }
@@ -186,25 +237,28 @@ const t = ui[langue];
     .menu-coordonnees p { margin: 0; }
 
     /* Arrivée des éléments l'un après l'autre */
-    .menu ul li, .menu .langues, .menu .bouton, .menu-coordonnees {
+    .menu > ul > li, .menu .langues, .menu .bouton, .menu-coordonnees {
       opacity: 0; transform: translateY(14px);
       transition: opacity .3s ease, transform .3s var(--courbe);
     }
-    .menu.ouvert ul li, .menu.ouvert .langues, .menu.ouvert .bouton, .menu.ouvert .menu-coordonnees {
+    .menu.ouvert > ul > li, .menu.ouvert .langues, .menu.ouvert .bouton, .menu.ouvert .menu-coordonnees {
       opacity: 1; transform: none;
       transition: opacity .5s ease, transform .6s var(--courbe), background-color .25s, color .25s;
       transition-delay: calc(90ms + var(--i) * 55ms);
     }
 
     /* Sur la photo de l'accueil, le contenu du menu ouvert garde les couleurs du fond sable */
-    :global(body.avec-photo) .entete .menu ul a,
+    :global(body.avec-photo) .entete .lien-menu,
     :global(body.avec-photo) .entete .langues { color: var(--ebene); }
-    :global(body.avec-photo) .entete .menu ul a[aria-current="page"] { color: var(--brun); }
+    :global(body.avec-photo) .entete .ouvre-sous { color: var(--brun-doux); }
+    :global(body.avec-photo) .entete .lien-menu[aria-current="page"] { color: var(--brun); }
     :global(body.avec-photo) .entete .menu .bouton { background: var(--ebene); color: var(--sable); }
   }
 
   /* Menu ouvert : la page derrière ne défile plus, les boutons flottants s'effacent */
   :global(html.menu-ouvert) { overflow: hidden; }
+  /* Ouvert pendant l'animation d'arrivée de l'accueil : sans cela, le panneau resterait enfermé dans la barre */
+  :global(html.menu-ouvert) .barre { transform: none !important; opacity: 1 !important; }
   :global(html.menu-ouvert .flottants) { opacity: 0; pointer-events: none; }
   :global(.flottants) { transition: opacity .3s ease; }
 </style>
@@ -247,14 +301,33 @@ const t = ui[langue];
 
   bouton?.addEventListener("click", () => basculerMenu(bouton.getAttribute("aria-expanded") !== "true"));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menu?.classList.contains("ouvert")) basculerMenu(false, true);
+    if (e.key !== "Escape") return;
+    if (sousMenu?.classList.contains("deplie") && !menu?.classList.contains("ouvert")) { deplier(false); boutonSous?.focus(); }
+    else if (menu?.classList.contains("ouvert")) basculerMenu(false, true);
+    else sousMenu?.classList.add("ferme"); // ouvert au survol : Échap le masque aussi
+  });
+
+  // Sous-menu des services : le bouton fléché l'ouvre (clavier, tactile, téléphone) ; la souris l'ouvre au survol
+  const sousMenu = document.querySelector<HTMLElement>(".avec-sous");
+  const boutonSous = sousMenu?.querySelector<HTMLButtonElement>(".ouvre-sous");
+  function deplier(ouvrir: boolean) {
+    sousMenu?.classList.toggle("deplie", ouvrir);
+    boutonSous?.setAttribute("aria-expanded", String(ouvrir));
+  }
+  boutonSous?.addEventListener("click", () => deplier(!sousMenu!.classList.contains("deplie")));
+  sousMenu?.addEventListener("mouseleave", () => sousMenu.classList.remove("ferme"));
+  sousMenu?.addEventListener("focusout", (e) => {
+    if (!menu?.classList.contains("ouvert") && !sousMenu.contains(e.relatedTarget as Node)) deplier(false);
+  });
+  document.addEventListener("click", (e) => {
+    if (!menu?.classList.contains("ouvert") && !sousMenu?.contains(e.target as Node)) deplier(false);
   });
   // Un lien vers une ancre de la même page (ex. #rendez-vous) referme le menu
   menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
     if (menu.classList.contains("ouvert")) basculerMenu(false);
   }));
   // Passage en largeur ordinateur : le menu mobile se referme
-  window.matchMedia("(min-width: 901px)").addEventListener("change", (e) => {
+  window.matchMedia("(min-width: 1181px)").addEventListener("change", (e) => {
     if (e.matches && menu?.classList.contains("ouvert")) basculerMenu(false);
   });
 </script>

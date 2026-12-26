@@ -41,7 +41,7 @@ export const contenus: Record<Langue, Record<IdService, ContenuService>> = {
       titre: "Comptabilité et fiscalité",
       accroche: "Une comptabilité fiable pour une entreprise en conformité.",
       intro: "Nous accompagnons les entreprises dans l'organisation, la tenue et le suivi de leur comptabilité, ainsi que dans la gestion de leurs obligations fiscales, conformément à la réglementation ivoirienne et aux normes comptables applicables.",
-      description: "Tenue de comptabilité, états financiers et DSF, déclarations fiscales, régularisation et assistance en cas de contrôle fiscal à Abidjan et en Côte d'Ivoire.",
+      description: "Tenue de comptabilité, états financiers et DSF, déclarations fiscales, régularisation et assistance en cas de contrôle fiscal à Abidjan, en Côte d'Ivoire et en Afrique.",
       vecuTitre: "L'échéance approche, et vous n'êtes pas prêt",
       vecuTexte: "Les factures s'accumulent, les dates limites reviennent, et chaque courrier de l'administration vous noue l'estomac. Ce poids, vous n'avez pas à le porter seul.",
       situations: [
@@ -58,7 +58,7 @@ export const contenus: Record<Langue, Record<IdService, ContenuService>> = {
       titre: "Paie et gestion sociale",
       accroche: "Une gestion du personnel maîtrisée et conforme.",
       intro: "Nous accompagnons les employeurs dans la gestion administrative de leurs salariés, le traitement de la paie et le respect de leurs obligations sociales.",
-      description: "Bulletins de paie, déclarations CNPS et CMU, contrats de travail, congés et gestion administrative du personnel pour les entreprises de Côte d'Ivoire.",
+      description: "Bulletins de paie, déclarations CNPS et CMU, contrats de travail, congés et gestion administrative du personnel pour les entreprises en Côte d'Ivoire et en Afrique.",
       vecuTitre: "Vos salariés comptent sur vous à la fin du mois",
       vecuTexte: "Une erreur sur un bulletin, et c'est la confiance de toute une équipe qui se fragilise. La paie touche à ce que vos collaborateurs ont de plus concret : leur salaire, leur famille, leurs droits.",
       situations: [
@@ -75,7 +75,7 @@ export const contenus: Record<Langue, Record<IdService, ContenuService>> = {
       titre: "Conseil et gestion financière",
       accroche: "Transformez vos chiffres en décisions stratégiques.",
       intro: "Nous accompagnons les dirigeants dans le pilotage de leur activité, l'analyse de leurs performances et la maîtrise de leurs ressources financières.",
-      description: "Business plan, budget prévisionnel, trésorerie, rentabilité, tableaux de bord et recherche de financement pour les dirigeants de Côte d'Ivoire.",
+      description: "Business plan, budget prévisionnel, trésorerie, rentabilité, tableaux de bord et recherche de financement pour les dirigeants en Côte d'Ivoire et en Afrique.",
       vecuTitre: "Vous travaillez dur. Mais où va l'argent ?",
       vecuTexte: "Les ventes sont là, et pourtant le compte est vide avant la fin du mois. Décider sans chiffres clairs, c'est avancer de nuit sans phares, avec le sort de toute une entreprise entre les mains.",
       situations: [
@@ -92,7 +92,7 @@ export const contenus: Record<Langue, Record<IdService, ContenuService>> = {
       titre: "Audit et contrôle",
       accroche: "Sécurisez vos opérations et renforcez votre contrôle interne.",
       intro: "Nous proposons des prestations de diagnostic, de contrôle et d'analyse destinées à améliorer la fiabilité de l'information financière et la maîtrise des risques de gestion.",
-      description: "Contrôle interne, contrôle de caisse et de stocks, revue des comptes, analyse des procédures et des risques de gestion pour les entreprises de Côte d'Ivoire.",
+      description: "Contrôle interne, contrôle de caisse et de stocks, revue des comptes, analyse des procédures et des risques de gestion pour les entreprises en Côte d'Ivoire et en Afrique.",
       vecuTitre: "Quelque chose ne colle pas, et vous le sentez",
       vecuTexte: "Un écart de caisse, un stock qui fond, des réponses floues. Le doute s'installe, et il use autant que la perte elle-même. Vous avez bâti cette entreprise, vous avez le droit de savoir.",
       situations: [
@@ -145,7 +145,7 @@ export const contenus: Record<Langue, Record<IdService, ContenuService>> = {
       titre: "Accounting and tax",
       accroche: "Reliable accounts for a compliant business.",
       intro: "We help businesses organise, keep and monitor their accounts and manage their tax obligations, in line with Ivorian regulations and the applicable accounting standards.",
-      description: "Bookkeeping, financial statements and DSF, tax returns, regularisation and support during tax audits in Abidjan and across Côte d'Ivoire.",
+      description: "Bookkeeping, financial statements and DSF, tax returns, regularisation and support during tax audits in Abidjan, Côte d'Ivoire and across Africa.",
       vecuTitre: "The deadline is coming, and you are not ready",
       vecuTexte: "Invoices pile up, due dates keep coming back, and every letter from the tax office ties your stomach in knots. You don't have to carry that weight alone.",
       situations: [
@@ -162,7 +162,7 @@ export const contenus: Record<Langue, Record<IdService, ContenuService>> = {
       titre: "Payroll and HR administration",
       accroche: "Staff management that is controlled and compliant.",
       intro: "We support employers with the administration of their staff, payroll processing and compliance with their social security obligations.",
-      description: "Payslips, CNPS and CMU returns, employment contracts, leave and staff administration for businesses in Côte d'Ivoire.",
+      description: "Payslips, CNPS and CMU returns, employment contracts, leave and staff administration for businesses in Côte d'Ivoire and across Africa.",
       vecuTitre: "Your employees count on you at the end of the month",
       vecuTexte: "One mistake on a payslip can shake the trust of a whole team. Payroll touches what matters most to your people: their salary, their family, their rights.",
       situations: [
@@ -179,7 +179,7 @@ export const contenus: Record<Langue, Record<IdService, ContenuService>> = {
       titre: "Advisory and financial management",
       accroche: "Turn your figures into strategic decisions.",
       intro: "We support business leaders in steering their activity, analysing their performance and controlling their financial resources.",
-      description: "Business plans, budgets, cash flow, profitability, dashboards and funding applications for business leaders in Côte d'Ivoire.",
+      description: "Business plans, budgets, cash flow, profitability, dashboards and funding applications for business leaders in Côte d'Ivoire and across Africa.",
       vecuTitre: "You work hard. But where does the money go?",
       vecuTexte: "Sales are coming in, yet the account is empty before the month is over. Deciding without clear figures is like driving at night without headlights, with a whole business in your hands.",
       situations: [
@@ -196,7 +196,7 @@ export const contenus: Record<Langue, Record<IdService, ContenuService>> = {
       titre: "Audit and control",
       accroche: "Secure your operations and strengthen your internal control.",
       intro: "We provide diagnosis, control and analysis services designed to improve the reliability of financial information and the management of business risks.",
-      description: "Internal control, cash and stock checks, account reviews, analysis of procedures and business risks for companies in Côte d'Ivoire.",
+      description: "Internal control, cash and stock checks, account reviews, analysis of procedures and business risks for companies in Côte d'Ivoire and across Africa.",
       vecuTitre: "Something doesn't add up, and you can feel it",
       vecuTexte: "A gap in the till, stock that melts away, vague answers. Doubt sets in, and it wears you down as much as the loss itself. You built this business, and you have a right to know.",
       situations: [

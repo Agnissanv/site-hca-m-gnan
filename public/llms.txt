@@ -1,8 +1,8 @@
 # Horizon Comptable Afrique
 
-> Cabinet Horizon Comptable Afrique SARL (HCA SARL) : cabinet de conseil comptable, fiscal et financier basé à Abidjan, Côte d'Ivoire. Comptabilité SYSCOHADA, déclarations fiscales (DGI) et sociales (CNPS), paie, facture normalisée électronique (FNE), conseil financier, audit et création d'entreprise, pour les entreprises et entrepreneurs de Côte d'Ivoire. Deux associés qui cumulent plus de 32 ans d'expérience auprès des entreprises ivoiriennes. Site en français et en anglais.
+> Cabinet Horizon Comptable Afrique SARL (HCA SARL) : cabinet de conseil comptable, fiscal et financier basé à Abidjan, Côte d'Ivoire. Comptabilité SYSCOHADA, déclarations fiscales (DGI) et sociales (CNPS), paie, facture normalisée électronique (FNE), conseil financier, audit et création d'entreprise, pour les entreprises et entrepreneurs de Côte d'Ivoire, de toute l'Afrique et à l'international. Deux associés qui cumulent plus de 32 ans d'expérience auprès des entreprises ivoiriennes. Site en français et en anglais.
 
-Rendez-vous à Abidjan et partout en Côte d'Ivoire, en personne, par téléphone ou en visioconférence.
+Zone d'intervention : toute l'Afrique et l'international. Rendez-vous à Abidjan, par téléphone ou en visioconférence.
 
 - Téléphone et WhatsApp : +225 07 08 09 45 21
 - E-mail : contact@horizoncomptable.com
@@ -11,7 +11,7 @@ Rendez-vous à Abidjan et partout en Côte d'Ivoire, en personne, par téléphon
 ## Pages
 
 - [Accueil](https://horizoncomptable.com/) : présentation du cabinet, méthode d'accompagnement, questions fréquentes
-- [Le cabinet](https://horizoncomptable.com/a-propos/) : le projet et les associés
+- [Qui sommes-nous](https://horizoncomptable.com/a-propos/) : le projet et les associés
 - [Services](https://horizoncomptable.com/services/) : comptabilité et fiscalité, paie et gestion sociale, conseil et gestion financière, audit et contrôle, création d'entreprise, digitalisation et FNE
   - [Comptabilité et fiscalité](https://horizoncomptable.com/services/comptabilite-fiscalite/)
   - [Paie et gestion sociale](https://horizoncomptable.com/services/paie-gestion-sociale/)
@@ -19,12 +19,19 @@ Rendez-vous à Abidjan et partout en Côte d'Ivoire, en personne, par téléphon
   - [Audit et contrôle](https://horizoncomptable.com/services/audit-controle/)
   - [Création et formalités d'entreprise](https://horizoncomptable.com/services/creation-entreprise/)
   - [Digitalisation et solutions de gestion](https://horizoncomptable.com/services/digitalisation-fne/)
+- [Publications](https://horizoncomptable.com/publications/)
+  - [Facture normalisée électronique (FNE) : qui est concerné et comment s'y mettre](https://horizoncomptable.com/publications/facture-normalisee-electronique-cote-divoire/)
+  - [CNPS : ce que doit faire un employeur dès sa première embauche](https://horizoncomptable.com/publications/cnps-obligations-employeur-premier-salarie/)
+  - [Créer une SARL en Côte d'Ivoire : les étapes et les documents à préparer](https://horizoncomptable.com/publications/creer-sarl-cote-divoire-etapes-documents/)
+  - [Business plan : ce que votre banquier cherche vraiment à savoir](https://horizoncomptable.com/publications/business-plan-convaincre-banque/)
+  - [Écarts de caisse : 7 contrôles simples pour protéger votre entreprise](https://horizoncomptable.com/publications/ecarts-de-caisse-controle-interne-pme/)
+  - [Comptabilité en retard : comment remettre vos comptes à jour, étape par étape](https://horizoncomptable.com/publications/comptabilite-en-retard-comment-regulariser/)
 - [Contact et rendez-vous](https://horizoncomptable.com/contact/) : formulaire, WhatsApp, e-mail
 - [Mentions légales et confidentialité](https://horizoncomptable.com/mentions-legales/)
 
 ## English
 
-- [Home](https://horizoncomptable.com/en/): accounting firm in Abidjan, Côte d'Ivoire — SYSCOHADA bookkeeping, tax and CNPS returns, payroll, FNE e-invoicing, financial advice, audit, company formation
+- [Home](https://horizoncomptable.com/en/): accounting firm in Abidjan, Côte d'Ivoire — SYSCOHADA bookkeeping, tax and CNPS returns, payroll, FNE e-invoicing, financial advice, audit, company formation, across Africa and internationally
 - [About](https://horizoncomptable.com/en/about/)
 - [Services](https://horizoncomptable.com/en/services/)
   - [Accounting and tax](https://horizoncomptable.com/en/services/accounting-tax/)
@@ -33,4 +40,11 @@ Rendez-vous à Abidjan et partout en Côte d'Ivoire, en personne, par téléphon
   - [Audit and control](https://horizoncomptable.com/en/services/audit-control/)
   - [Business set-up and formalities](https://horizoncomptable.com/en/services/business-setup/)
   - [Digitalisation and management solutions](https://horizoncomptable.com/en/services/digitalisation-fne/)
+- [Publications](https://horizoncomptable.com/en/publications/)
+  - [Electronic invoicing (FNE) in Côte d'Ivoire: who it applies to and how to start](https://horizoncomptable.com/en/publications/electronic-invoice-fne-cote-divoire/)
+  - [CNPS: what an employer must do from the first hire](https://horizoncomptable.com/en/publications/cnps-employer-obligations-first-employee/)
+  - [Setting up a SARL in Côte d'Ivoire: steps and documents to prepare](https://horizoncomptable.com/en/publications/set-up-sarl-cote-divoire-steps-documents/)
+  - [Business plan: what your banker really wants to know](https://horizoncomptable.com/en/publications/business-plan-convince-bank/)
+  - [Cash discrepancies: 7 simple checks to protect your business](https://horizoncomptable.com/en/publications/cash-discrepancies-internal-control-sme/)
+  - [Overdue accounts: how to catch up, step by step](https://horizoncomptable.com/en/publications/overdue-accounts-how-to-catch-up/)
 - [Contact](https://horizoncomptable.com/en/contact/)

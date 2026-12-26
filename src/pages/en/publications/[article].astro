@@ -1,0 +1,7 @@
+---
+import Publication from "../../../vues/Publication.astro";
+import { cheminsArticles, type IdArticle } from "../../../publications";
+export const getStaticPaths = () => cheminsArticles("en");
+const { id } = Astro.props as { id: IdArticle };
+---
+<Publication langue="en" id={id} />

@@ -5,7 +5,7 @@ import Entete from "../components/Entete.astro";
 import Pied from "../components/Pied.astro";
 import Assistant from "../components/Assistant.astro";
 import { cabinet, lien } from "../config";
-import { ui, url, langues, type Langue, type Page } from "../i18n";
+import { ui, url, langues, zoneDesservie, type Langue, type Page } from "../i18n";
 
 interface Props {
   titre: string;
@@ -17,10 +17,13 @@ interface Props {
   heroPhoto?: boolean;
   /** Adresses de la page dans chaque langue, si elle n'est pas dans routes (pages de services) */
   chemins?: Record<Langue, string>;
+  /** Date de publication (AAAA-MM-JJ), pour les articles */
+  publieLe?: string;
 }
-const { titre, description, langue, page, indexer = true, heroPhoto = false, chemins } = Astro.props;
+const { titre, description, langue, page, indexer = true, heroPhoto = false, chemins, publieLe } = Astro.props;
 const t = ui[langue];
-const titreComplet = page === "accueil" ? `${cabinet.nom} · ${t.titreAccueil}` : `${titre} · ${cabinet.nom}`;
+// Articles : le titre seul, pour rester lisible en entier dans Google.
+const titreComplet = page === "accueil" ? `${cabinet.nom} · ${t.titreAccueil}` : publieLe ? titre : `${titre} · ${cabinet.nom}`;
 const canonique = new URL(Astro.url.pathname, Astro.site);
 const versions = langues.map((l) => ({ langue: l, href: new URL(chemins ? lien(chemins[l]) : url(page, l), Astro.site).toString() }));
 // Aperçu (GitHub Pages, etc.) : jamais indexé par les moteurs de recherche.
@@ -38,13 +41,13 @@ const donneesStructurees = {
   logo: `${cabinet.domaine}/img/logo-hca.jpg`,
   email: cabinet.email,
   telephone: cabinet.telephone,
-  areaServed: { "@type": "Country", name: "Côte d'Ivoire" },
+  areaServed: zoneDesservie,
   address: { "@type": "PostalAddress", addressLocality: "Abidjan", addressCountry: "CI" },
   availableLanguage: ["fr", "en"],
   knowsAbout: ["Comptabilité SYSCOHADA", "Fiscalité", "Paie et CNPS", "Facture normalisée électronique", "Création d'entreprise", "Conseil financier", "Business plan", "Audit", "Contrôle interne", "Digitalisation de la gestion"],
   description: langue === "fr"
-    ? "Cabinet de conseil à Abidjan : comptabilité SYSCOHADA et fiscalité, paie et gestion sociale, conseil et gestion financière, audit et contrôle interne, création d'entreprise, digitalisation et facture normalisée électronique (FNE), pour les entreprises et entrepreneurs de Côte d'Ivoire."
-    : "Advisory firm in Abidjan: SYSCOHADA accounting and tax, payroll and HR administration, financial advice and management, audit and internal control, business set-up, digitalisation and standardised electronic invoicing (FNE), for companies and entrepreneurs in Côte d'Ivoire.",
+    ? "Cabinet de conseil à Abidjan : comptabilité SYSCOHADA et fiscalité, paie et gestion sociale, conseil et gestion financière, audit et contrôle interne, création d'entreprise, digitalisation et facture normalisée électronique (FNE), pour les entreprises et entrepreneurs de Côte d'Ivoire, de toute l'Afrique et à l'international."
+    : "Advisory firm in Abidjan: SYSCOHADA accounting and tax, payroll and HR administration, financial advice and management, audit and internal control, business set-up, digitalisation and standardised electronic invoicing (FNE), for companies and entrepreneurs in Côte d'Ivoire, across Africa and internationally.",
   image: `${cabinet.domaine}/img/partage-fr.jpg`,
   founder: { "@type": "Person", name: "Joël GNAN", jobTitle: langue === "fr" ? "Gérant associé" : "Managing Partner" },
   contactPoint: { "@type": "ContactPoint", contactType: "customer service", telephone: cabinet.telephone, email: cabinet.email, availableLanguage: ["French", "English"] },
@@ -85,7 +88,8 @@ const imagePartage = new URL(lien(`/img/partage-${langue}.jpg?v=2`), Astro.site)
     <link rel="icon" type="image/png" sizes="192x192" href={lien("/img/icone-192.png?v=2")} />
     <link rel="apple-touch-icon" href={lien("/apple-touch-icon.png?v=2")} />
     <link rel="manifest" href={lien("/site.webmanifest")} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={publieLe ? "article" : "website"} />
+    {publieLe && <meta property="article:published_time" content={publieLe} />}
     <meta property="og:locale" content={langue === "fr" ? "fr_CI" : "en_GB"} />
     <meta property="og:locale:alternate" content={langue === "fr" ? "en_GB" : "fr_CI"} />
     <meta property="og:title" content={titreComplet} />

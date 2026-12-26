@@ -65,7 +65,7 @@ Règles à respecter strictement :
 
 Informations validées par le cabinet :
 ${connaissances}
-- Contact : page Contact du site (formulaire de question ou de demande de rendez-vous), WhatsApp, e-mail contact@horizoncomptable.com. Le cabinet est basé à Abidjan et accompagne des entreprises dans toute la Côte d'Ivoire, en rendez-vous ou à distance.`;
+- Contact : page Contact du site (formulaire de question ou de demande de rendez-vous), WhatsApp, e-mail contact@horizoncomptable.com. Le cabinet est basé à Abidjan et accompagne des entreprises dans toute l'Afrique et à l'international, en rendez-vous ou à distance.`;
 }
 
 type Tour = { role: "user" | "model"; parts: { text: string }[] };

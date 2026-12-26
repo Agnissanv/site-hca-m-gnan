@@ -1,0 +1,166 @@
+---
+// Page d'un article. Contenu dans src/publications.ts.
+import Base from "../layouts/Base.astro";
+import { url, type Langue } from "../i18n";
+import { cabinet, lien } from "../config";
+import { article, dateLisible, idsArticles, minutes, urlArticle, type IdArticle } from "../publications";
+import { contenus, urlService } from "../services";
+
+interface Props { langue: Langue; id: IdArticle }
+const { langue, id } = Astro.props;
+const a = article(id);
+const c = a[langue];
+const service = contenus[langue][a.service];
+const place = idsArticles.indexOf(id);
+const autres = [1, 2, 3].map((n) => idsArticles[(place + n) % idsArticles.length]);
+
+const textes = {
+  fr: {
+    publications: "Publications", filAria: "Fil d'Ariane", par: "Par", lecture: "min de lecture",
+    enBref: "En bref", sommaire: "Dans cet article", sources: "Sources officielles",
+    avis: `Article d'information générale, à jour au ${dateLisible(a.date, langue)}. Les règles et les montants peuvent changer, et chaque situation est différente : demandez-nous conseil avant de décider.`,
+    appelTitre: "Et dans votre entreprise ?", appelTexte: "Présentez-nous votre situation. Nous vous dirons simplement par où commencer.",
+    devis: "Demander un devis", voirService: "Voir le service", autres: "À lire aussi",
+  },
+  en: {
+    publications: "Publications", filAria: "Breadcrumb", par: "By", lecture: "min read",
+    enBref: "In short", sommaire: "In this article", sources: "Official sources",
+    avis: `General information, up to date on ${dateLisible(a.date, langue)}. Rules and amounts may change and every situation is different: ask us for advice before deciding.`,
+    appelTitre: "And in your business?", appelTexte: "Tell us about your situation. We will simply tell you where to start.",
+    devis: "Request a quote", voirService: "See the service", autres: "Read next",
+  },
+}[langue];
+
+const ancre = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const etapes = (t: string) => /^(Le parcours|From idea|Comment démarrer|How to start|Les 7|The 7)/.test(t);
+const absolu = (chemin: string) => new URL(chemin, Astro.site).toString();
+const donnees = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting", headline: c.titre, description: c.description, inLanguage: langue,
+      mainEntityOfPage: absolu(urlArticle(id, langue)), url: absolu(urlArticle(id, langue)),
+      datePublished: a.date, dateModified: a.date, articleSection: service.titre,
+      image: absolu(lien(`/img/services/${a.service}-1100.webp`)),
+      author: { "@id": `${cabinet.domaine}/#cabinet` }, publisher: { "@id": `${cabinet.domaine}/#cabinet` },
+      ...(a.sources.length ? { citation: a.sources.map((s) => s.href) } : {}),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: textes.publications, item: absolu(url("publications", langue)) },
+        { "@type": "ListItem", position: 2, name: c.titre, item: absolu(urlArticle(id, langue)) },
+      ],
+    },
+  ],
+};
+---
+<Base titre={c.titre} description={c.description} langue={langue} page="publications" chemins={a.adresses} publieLe={a.date}>
+  <script type="application/ld+json" set:html={JSON.stringify(donnees)} />
+  <article>
+    <header class="page-tete">
+      <div class="conteneur">
+        <nav class="fil" aria-label={textes.filAria}><a href={url("publications", langue)}>{textes.publications}</a><span aria-hidden="true">/</span><a href={urlService(a.service, langue)}>{service.titre}</a></nav>
+        <h1>{c.titre}</h1>
+        <p class="chapeau">{c.chapeau}</p>
+        <p class="infos">{textes.par} {cabinet.nom} · <time datetime={a.date}>{dateLisible(a.date, langue)}</time> · {minutes(c)} {textes.lecture}</p>
+      </div>
+    </header>
+
+    <div class="conteneur corps">
+      <nav class="sommaire" aria-labelledby="titre-sommaire">
+        <p id="titre-sommaire">{textes.sommaire}</p>
+        <ol>{c.parties.map((p) => <li><a href={`#${ancre(p.titre)}`}>{p.titre}</a></li>)}</ol>
+      </nav>
+
+      <div class="texte">
+        <aside class="bref" aria-labelledby="titre-bref">
+          <h2 id="titre-bref">{textes.enBref}</h2>
+          <ul>{c.enBref.map((b) => <li>{b}</li>)}</ul>
+        </aside>
+
+        {c.parties.map((p) => {
+          const Liste = etapes(p.titre) ? "ol" : "ul";
+          return (
+            <section aria-labelledby={ancre(p.titre)}>
+              <h2 id={ancre(p.titre)}>{p.titre}</h2>
+              {p.paragraphes?.map((t) => <p>{t}</p>)}
+              {p.liste && <Liste>{p.liste.map((l) => <li>{l}</li>)}</Liste>}
+              {p.suite && <p>{p.suite}</p>}
+            </section>
+          );
+        })}
+
+        <footer class="notes">
+          {a.sources.length > 0 && (
+            <p><strong>{textes.sources}</strong>{a.sources.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.nom}</a>)}</p>
+          )}
+          <p>{textes.avis}</p>
+        </footer>
+      </div>
+    </div>
+  </article>
+
+  <section class="bande bande-sombre" aria-labelledby="titre-appel">
+    <div class="conteneur appel">
+      <div>
+        <h2 id="titre-appel">{textes.appelTitre}</h2>
+        <p data-anim="monter">{textes.appelTexte}</p>
+      </div>
+      <div class="actions">
+        <a class="bouton bouton-plein" href={url("contact", langue, `?service=${a.service}#devis`)}>{textes.devis}</a>
+        <a class="bouton bouton-contour" href={urlService(a.service, langue)}>{textes.voirService}</a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="autres" aria-labelledby="titre-autres">
+    <div class="conteneur">
+      <h2 id="titre-autres">{textes.autres}</h2>
+      <ul>{autres.map((x) => <li><a href={urlArticle(x, langue)}>{article(x)[langue].titre}</a></li>)}</ul>
+    </div>
+  </nav>
+</Base>
+
+<style>
+  .fil { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 0.95rem; color: var(--brun); }
+  .page-tete h1 { max-width: 24ch; font-size: clamp(2rem, 3.9vw, 3rem); }
+  .page-tete .chapeau { max-width: 62ch; }
+  .infos { margin: 22px 0 0; font-size: 0.95rem; color: var(--brun); }
+
+  .corps { display: grid; grid-template-columns: 260px minmax(0, 68ch); gap: clamp(32px, 6vw, 88px); padding-block: clamp(40px, 6vw, 80px); align-items: start; }
+  .sommaire { position: sticky; top: calc(var(--hauteur-entete) + 24px); font-size: 0.97rem; }
+  .sommaire p { margin: 0 0 12px; font-weight: 650; color: var(--brun); }
+  .sommaire ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--trait); }
+  .sommaire a { display: block; padding: 7px 0 7px 16px; line-height: 1.35; text-decoration: none; color: var(--texte-doux); }
+  .sommaire a:hover { color: var(--brun); text-decoration: underline; }
+
+  .texte { font-size: 1.08rem; line-height: 1.7; }
+  .texte section { margin-top: 44px; }
+  .texte h2 { font-size: clamp(1.4rem, 2.4vw, 1.75rem); line-height: 1.25; margin-bottom: 14px; scroll-margin-top: calc(var(--hauteur-entete) + 24px); }
+  .texte p { margin: 0 0 16px; }
+  .texte section ul, .texte section ol { margin: 0 0 18px; padding-left: 1.3em; }
+  .texte section li { margin-bottom: 9px; padding-left: 4px; }
+  .texte section li::marker { color: var(--brun); font-weight: 650; }
+  .bref { background: var(--sable); border-radius: var(--rayon); padding: 24px 26px; }
+  .bref h2 { font-size: 1.15rem; margin-bottom: 10px; }
+  .bref ul { margin: 0; padding-left: 1.2em; }
+  .bref li { margin-bottom: 8px; }
+  .notes { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--trait); font-size: 0.95rem; color: var(--texte-doux); }
+  .notes strong, .notes a { display: block; }
+  .notes a { margin-top: 6px; width: fit-content; }
+
+  .appel { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; }
+  .appel p { margin: 12px 0 0; max-width: 52ch; color: var(--sable-fonce); }
+  .autres { padding-block: clamp(40px, 6vw, 72px); }
+  .autres h2 { font-size: 1.4rem; margin-bottom: 14px; }
+  .autres ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--trait); }
+  .autres li { border-bottom: 1px solid var(--trait); }
+  .autres a { display: block; padding: 18px 0; font: 600 1.08rem/1.35 var(--f-display); text-decoration: none; }
+  .autres a:hover { color: var(--brun); text-decoration: underline; text-decoration-color: var(--soleil); text-underline-offset: 5px; }
+
+  @media (max-width: 960px) {
+    .corps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .sommaire { display: none; }
+  }
+</style>

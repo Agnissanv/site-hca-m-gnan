@@ -5,6 +5,7 @@ import Faq from "../components/Faq.astro";
 import { ui, url, type Langue } from "../i18n";
 import { lien, lienWhatsApp } from "../config";
 import { contenus, urlService, type IdService } from "../services";
+import { article, idsArticles, urlArticle } from "../publications";
 
 interface Props { langue: Langue }
 const { langue } = Astro.props;
@@ -25,7 +26,7 @@ const photoHeroFloue = lien("/img/hero/bureau-comptable-flou.webp");
 const textes = {
   fr: {
     titre: "Accueil",
-    description: "Cabinet de conseil à Abidjan : comptabilité et fiscalité, paie, gestion financière, audit, création d'entreprise et digitalisation (FNE) pour les PME et les entrepreneurs de Côte d'Ivoire.",
+    description: "Cabinet de conseil à Abidjan : comptabilité et fiscalité, paie, gestion financière, audit, création d'entreprise et digitalisation (FNE) pour les PME et les entrepreneurs, à Abidjan et dans toute l'Afrique.",
     titreHero: "Pilotez votre entreprise. Nous sécurisons vos chiffres.",
     chapeau: "Votre partenaire en comptabilité, fiscalité, gestion financière et accompagnement des entreprises dans toute l'Afrique.",
     chapeauSuite: "Nous accompagnons les entrepreneurs, TPE, PME, commerçants et organisations dans la maîtrise de leurs obligations et l'amélioration de leurs performances.",
@@ -51,7 +52,7 @@ const textes = {
       { titre: "La mise en œuvre", texte: "Comptes à remettre à jour, dossier à monter, contrôle à mener ou outil à installer, nous faisons le travail convenu." },
       { titre: "Le suivi", texte: "Nous restons à vos côtés, répondons à vos questions et vous prévenons avant chaque échéance." },
     ],
-    cabinetTitre: "Le cabinet",
+    cabinetTitre: "Qui sommes-nous ?",
     cabinetTexte: "Horizon Comptable Afrique réunit deux associés qui cumulent plus de 32 ans d'expérience auprès des entreprises ivoiriennes.",
     confidentialite: "Vos chiffres et vos documents restent au cabinet. Ils ne sont communiqués à personne sans votre accord.",
     equipe: [
@@ -59,6 +60,7 @@ const textes = {
       { initiales: "PM", photo: "paul-mbodi-assoma", nom: "Paul M'BODI ASSOMA", fonction: "Associé, expert-comptable inscrit à l'OECCI" },
     ],
     cabinetLien: "Découvrir le cabinet",
+    publicationsTitre: "Publications", publicationsTexte: "Des réponses claires aux questions que se posent les dirigeants.", publicationsLien: "Voir toutes les publications",
     questionsTitre: "Questions fréquentes",
     questionsTexte: "Les réponses aux questions que l'on nous pose le plus souvent. Pour votre situation précise, parlons-en directement.",
     appelTitre: "Parlons de votre entreprise",
@@ -67,7 +69,7 @@ const textes = {
   },
   en: {
     titre: "Home",
-    description: "Advisory firm in Abidjan: accounting and tax, payroll, financial management, audit, business set-up and digitalisation (FNE) for SMEs and entrepreneurs in Côte d'Ivoire.",
+    description: "Advisory firm in Abidjan: accounting and tax, payroll, financial management, audit, business set-up and digitalisation (FNE) for SMEs and entrepreneurs in Abidjan and across Africa.",
     titreHero: "Run your business. We keep your figures safe.",
     chapeau: "Your partner in accounting, tax, financial management and business support across Africa.",
     chapeauSuite: "We help entrepreneurs, small and medium-sized businesses, traders and organisations to manage their obligations and improve their performance.",
@@ -93,7 +95,7 @@ const textes = {
       { titre: "Getting it done", texte: "Books to bring up to date, an application to prepare, a review to carry out or a tool to install, we do the agreed work." },
       { titre: "Follow-up", texte: "We stay by your side, answer your questions and remind you before each deadline." },
     ],
-    cabinetTitre: "The firm",
+    cabinetTitre: "Who we are",
     cabinetTexte: "Horizon Comptable Afrique brings together two partners with over 32 years of combined experience working with Ivorian businesses.",
     confidentialite: "Your figures and documents stay with the firm. They are never shared without your consent.",
     equipe: [
@@ -101,6 +103,7 @@ const textes = {
       { initiales: "PM", photo: "paul-mbodi-assoma", nom: "Paul M'BODI ASSOMA", fonction: "Partner, chartered accountant (OECCI)" },
     ],
     cabinetLien: "About the firm",
+    publicationsTitre: "Publications", publicationsTexte: "Clear answers to the questions business owners ask.", publicationsLien: "See all publications",
     questionsTitre: "Frequently asked questions",
     questionsTexte: "Answers to the questions we are asked most often. For your own situation, let's talk directly.",
     appelTitre: "Let's talk about your business",
@@ -201,6 +204,21 @@ const textes = {
     </div>
   </section>
 
+  <section class="bande bande-claire" aria-labelledby="titre-publications">
+    <div class="conteneur questions">
+      <div>
+        <h2 id="titre-publications">{textes.publicationsTitre}</h2>
+        <p class="questions-texte" data-anim="monter">{textes.publicationsTexte}</p>
+        <a class="lien-suite" data-anim="monter" href={url("publications", langue)}>{textes.publicationsLien}</a>
+      </div>
+      <ul class="articles">
+        {idsArticles.slice(0, 3).map((id) => (
+          <li data-anim="monter"><a href={urlArticle(id, langue)}><span>{contenus[langue][article(id).service].titre}</span><strong>{article(id)[langue].titre}</strong></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section class="bande" aria-labelledby="titre-questions">
     <div class="conteneur questions">
       <div>
@@ -277,6 +295,12 @@ const textes = {
   .situations-tete { display: grid; grid-template-columns: 1fr 1fr; gap: 16px clamp(32px, 6vw, 80px); align-items: end; margin-bottom: clamp(28px, 4vw, 44px); }
   .situations-tete p { margin: 0; color: var(--texte-doux); max-width: 46ch; }
 
+  .articles { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--trait); }
+  .articles li { border-bottom: 1px solid var(--trait); }
+  .articles a { display: block; padding: 22px 0; text-decoration: none; }
+  .articles span { display: block; margin-bottom: 6px; font-size: 0.95rem; color: var(--brun); }
+  .articles strong { font: 650 1.2rem/1.35 var(--f-display); }
+  .articles a:hover strong { text-decoration: underline; text-decoration-color: var(--soleil); text-decoration-thickness: 2px; text-underline-offset: 5px; }
   .lien-suite { display: inline-block; font-weight: 600; color: var(--brun); text-decoration: underline; text-decoration-color: var(--soleil); text-decoration-thickness: 2px; text-underline-offset: 5px; }
   .lien-suite:hover { color: var(--ebene); }
 

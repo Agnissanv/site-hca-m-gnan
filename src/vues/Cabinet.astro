@@ -11,10 +11,10 @@ const { langue } = Astro.props;
 // PROVISOIRE : photos des associés (initiales en attendant).
 const textes = {
   fr: {
-    titre: "Le cabinet",
-    description: "Horizon Comptable Afrique accompagne les entrepreneurs de Côte d'Ivoire dans la bonne gestion de leur activité : comptabilité SYSCOHADA, fiscalité, social et conseil.",
+    titre: "Qui sommes-nous",
+    description: "Horizon Comptable Afrique accompagne les entrepreneurs, à Abidjan et dans toute l'Afrique, dans la bonne gestion de leur activité : comptabilité SYSCOHADA, fiscalité, social et conseil.",
     etiquette: "Le cabinet",
-    titrePage: "Le cabinet",
+    titrePage: "Qui sommes-nous ?",
     chapeau: "Notre ambition est d'accompagner les entrepreneurs dans la bonne gestion de leurs activités, de sécuriser leur situation financière et fiscale et de contribuer durablement à leur croissance.",
     projetEtiquette: "Notre projet",
     projetTitre: "Ce que nous voulons pour chaque entreprise accompagnée",
@@ -39,10 +39,10 @@ const textes = {
     voirServices: "Voir nos services",
   },
   en: {
-    titre: "The firm",
-    description: "Horizon Comptable Afrique helps entrepreneurs in Côte d'Ivoire manage their business well: SYSCOHADA accounting, tax, payroll and advisory.",
+    titre: "About us",
+    description: "Horizon Comptable Afrique helps entrepreneurs in Abidjan and across Africa manage their business well: SYSCOHADA accounting, tax, payroll and advisory.",
     etiquette: "The firm",
-    titrePage: "The firm",
+    titrePage: "Who we are",
     chapeau: "Our ambition is to help entrepreneurs manage their business well, to secure their financial and tax position and to contribute lastingly to their growth.",
     projetEtiquette: "Our mission",
     projetTitre: "What we want for every business we support",
@@ -88,7 +88,7 @@ const textes = {
     </div>
   </section>
 
-  <section class="bande bande-claire" aria-labelledby="titre-equipe">
+  <section id="equipe" class="bande bande-claire" aria-labelledby="titre-equipe">
     <div class="conteneur">
       <div class="entete-section">
         <h2 id="titre-equipe">{textes.equipeTitre}</h2>
@@ -126,6 +126,7 @@ const textes = {
   .deux-colonnes { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
   .pointage { border-bottom: 1px solid var(--trait); font-size: 1.1rem; }
 
+  #equipe { scroll-margin-top: 40px; }
   .equipe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); gap: 28px; }
   .equipe li { display: flex; gap: 20px; align-items: flex-start; background: var(--fond); padding: 22px; border-radius: var(--rayon); }
   img.portrait { object-fit: cover; object-position: center 30%; background: var(--ebene); }

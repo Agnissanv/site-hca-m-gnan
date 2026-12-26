@@ -2,13 +2,15 @@
 // Page d'un service : ce que vit le dirigeant d'abord, le détail des prestations ensuite.
 // Le contenu des six pages est dans src/services.ts.
 import Base from "../layouts/Base.astro";
-import { url, type Langue } from "../i18n";
+import { url, zoneDesservie, type Langue } from "../i18n";
 import { cabinet, lien, lienWhatsApp } from "../config";
 import { adresses, contenus, idsServices, urlService, type IdService } from "../services";
+import { article, articleDuService, urlArticle } from "../publications";
 
 interface Props { langue: Langue; id: IdService }
 const { langue, id } = Astro.props;
 const s = contenus[langue][id];
+const aLire = articleDuService(id);
 const autres = idsServices.filter((i) => i !== id);
 
 const textes = {
@@ -20,7 +22,7 @@ const textes = {
     appelTitre: "Besoin d'un accompagnement professionnel ?",
     appelFort: "Horizon Comptable Afrique est à vos côtés.",
     appelTexte: "Que vous soyez entrepreneur, dirigeant de PME, commerçant, coopérative ou organisation, nous vous accompagnons avec des solutions adaptées à vos besoins. Présentez-nous votre besoin et recevez une proposition d'accompagnement.",
-    autres: "Nos autres services",
+    autres: "Nos autres services", aLire: "À lire sur ce sujet",
     message: `Bonjour, je souhaite un devis pour le service « ${s.titre} ».`,
   },
   en: {
@@ -31,7 +33,7 @@ const textes = {
     appelTitre: "Need professional support?",
     appelFort: "Horizon Comptable Afrique is by your side.",
     appelTexte: "Whether you are an entrepreneur, SME manager, trader, cooperative or organisation, we support you with solutions suited to your needs. Tell us what you need and receive a proposal.",
-    autres: "Our other services",
+    autres: "Our other services", aLire: "Read more on this topic",
     message: `Hello, I would like a quote for the "${s.titre}" service.`,
   },
 }[langue];
@@ -45,7 +47,7 @@ const donnees = {
       "@type": "Service", name: s.titre, serviceType: s.titre, description: s.description,
       url: absolu(urlService(id, langue)),
       provider: { "@id": `${cabinet.domaine}/#cabinet` },
-      areaServed: { "@type": "Country", name: "Côte d'Ivoire" },
+      areaServed: zoneDesservie,
     },
     {
       "@type": "BreadcrumbList",
@@ -110,6 +112,7 @@ const donnees = {
       <div>
         <h2 id="titre-avantages">{s.fin}</h2>
         <p class="avantages-nom" data-anim="monter">{textes.avantages}</p>
+        {aLire && <p class="a-lire" data-anim="monter"><span>{textes.aLire}</span><a href={urlArticle(aLire, langue)}>{article(aLire)[langue].titre}</a></p>}
       </div>
       <ul class="pointage">
         {s.avantages.map((a) => <li>{a}</li>)}
@@ -161,6 +164,9 @@ const donnees = {
 
   .avantages { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(28px, 6vw, 80px); align-items: start; }
   .avantages-nom { margin: 14px 0 0; color: var(--texte-doux); }
+  .a-lire { margin: 32px 0 0; padding-left: 16px; border-left: 3px solid var(--soleil); max-width: 44ch; }
+  .a-lire span { display: block; font-size: 0.95rem; color: var(--brun); margin-bottom: 4px; }
+  .a-lire a { font-weight: 600; }
   .avantages .pointage li { font-size: 1.12rem; font-weight: 550; }
 
   .appel { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px; }

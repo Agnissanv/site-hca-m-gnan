@@ -7,7 +7,7 @@ const { langue } = Astro.props;
 const t = ui[langue];
 const a = t.assistant;
 ---
-<div class="flottants">
+<aside class="flottants" aria-label={a.zone}>
   <button class="pastille pastille-haut" type="button" aria-label={a.haut} hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
   </button>
@@ -23,7 +23,7 @@ const a = t.assistant;
     </svg>
     <span class="libelle-assistant">{a.pastille}</span>
   </button>
-</div>
+</aside>
 
 <section id="assistant" data-lenis-prevent class="assistant" role="dialog" aria-labelledby="assistant-titre" data-base={a.base} data-langue={langue} hidden>
   <header class="assistant-tete">

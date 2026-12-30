@@ -152,13 +152,15 @@ a.visuellement-cache:focus {
    Tant que le script n'a pas préparé les animations, les éléments à révéler restent invisibles.
    ⚠ Garder cette liste en accord avec MONTER, GROUPES et les fonctions du script. */
 html.anim:not(.anim-pret) :is(
-  main h1, main h2,
+  main > :not(.hero) :is(h1, h2),
   [data-anim="monter"], .page-tete .chapeau, .page-tete .actions, .service-grille > div,
   .deux-colonnes > p, .suite .actions, .appel .actions, .formulaire,
   [data-anim="groupe"] > *, .pointage > *, .equipe > *, .sommaire > *, .moyens > *,
-  .hero-fond, .hero-chapeau, .hero-actions, .services > li, .etapes > li, .associes > li, .situations, .horizon, .appel-boite
+  .services > li, .etapes > li, .associes > li, .situations, .horizon, .appel-boite
 ),
-html.anim:not(.anim-pret) body.avec-photo :is(.entete .barre, .flottants) { visibility: hidden; }
+/* Haut de l'accueil : montré dès qu'il est prêt, sans attendre le reste de la page */
+html.anim:not(.anim-pret, .hero-pret) .hero :is(h1, .hero-fond, .hero-chapeau, .hero-actions),
+html.anim:not(.anim-pret, .hero-pret) body.avec-photo :is(.entete .barre, .flottants) { visibility: hidden; }
 
 /* Défilement doux (Lenis, ordinateur) */
 html.lenis, html.lenis body { height: auto; }

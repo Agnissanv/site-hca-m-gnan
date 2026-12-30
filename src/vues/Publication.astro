@@ -55,7 +55,7 @@ const donnees = {
   ],
 };
 ---
-<Base titre={c.titre} description={c.description} langue={langue} page="publications" chemins={a.adresses} publieLe={a.date}>
+<Base titre={c.titre} titreCourt={c.titreCourt} description={c.description} langue={langue} page="publications" chemins={a.adresses} publieLe={a.date}>
   <script type="application/ld+json" set:html={JSON.stringify(donnees)} />
   <article>
     <header class="page-tete">

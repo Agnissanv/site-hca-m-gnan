@@ -33,9 +33,10 @@ const declencheur = (trigger: Element, start = "top 88%") =>
   ({ trigger, start, toggleActions: "play none none none" }) as ScrollTrigger.Vars;
 
 /* ---------- Titres : chaque ligne sort d'un masque, comme un rideau ---------- */
-function titres() {
-  document.querySelectorAll<HTMLElement>("main h1, main h2").forEach((titre) => {
-    if (titre.closest(".hero")) return; // le titre du héros a sa propre entrée
+const titresAnimes = () => // le titre du héros a sa propre entrée
+  Array.from(document.querySelectorAll<HTMLElement>("main h1, main h2")).filter((titre) => !titre.closest(".hero"));
+function titres(liste = titresAnimes()) {
+  liste.forEach((titre) => {
     SplitText.create(titre, {
       type: "lines", mask: "lines", autoSplit: true,
       onSplit: (self) => gsap.from(self.lines, {
@@ -214,6 +215,25 @@ function lancer() {
       const arreter = souris && !petit ? defilementDoux() : undefined;
       const relacher = souris ? boutonsMagnetiques() : undefined;
       heros(petit);
+      // Accueil sur téléphone : le haut de page s'anime tout de suite, le reste se prépare par petites
+      // étapes (une par image affichée) pour ne jamais figer l'écran. Mêmes animations, même ordre.
+      if (petit && document.querySelector(".hero")) {
+        racine.classList.add("hero-pret");
+        const etapes = [
+          ...titresAnimes().map((titre) => () => titres([titre])),
+          blocs, horizon, services, () => methode(petit), () => cabinet(petit), appel,
+          () => racine.classList.add("anim-pret"),
+        ];
+        let annule = false;
+        const suivante = () => {
+          const etape = etapes.shift();
+          if (annule || !etape) return;
+          contexte.add(() => { etape(); });
+          requestAnimationFrame(() => setTimeout(suivante));
+        };
+        requestAnimationFrame(() => setTimeout(suivante));
+        return () => { annule = true; arreter?.(); relacher?.(); };
+      }
       titres();
       blocs();
       horizon();

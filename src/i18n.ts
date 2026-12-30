@@ -60,9 +60,11 @@ export const ui = {
     signature: "La comptabilité au service de votre vision",
     resume: "Comptabilité et fiscalité, paie, conseil financier, audit, création d'entreprise et digitalisation, pour les entreprises en Afrique et à l'international.",
     titreAccueil: "Conseil comptable, financier et gestion à Abidjan",
+    titreAccueilCourt: "Conseil comptable à Abidjan",
     messageWhatsApp: "Bonjour, je souhaite échanger avec le cabinet Horizon Comptable Afrique.",
     assistant: {
       pastille: `Une question${nbsp}?`,
+      zone: "Aide et contact",
       whatsappAria: "Écrire au cabinet sur WhatsApp",
       haut: "Remonter en haut de la page",
       titre: "Assistant Horizon",
@@ -93,9 +95,11 @@ export const ui = {
     signature: "Accounting at the service of your vision",
     resume: "Accounting and tax, payroll, financial advice, audit, business set-up and digitalisation for businesses across Africa and internationally.",
     titreAccueil: "Accounting, finance and management advice in Abidjan",
+    titreAccueilCourt: "Accounting advice in Abidjan",
     messageWhatsApp: "Hello, I would like to get in touch with Horizon Comptable Afrique.",
     assistant: {
       pastille: "Got a question?",
+      zone: "Help and contact",
       whatsappAria: "Message the firm on WhatsApp",
       haut: "Back to top",
       titre: "Horizon Assistant",

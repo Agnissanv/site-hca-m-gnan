@@ -10,6 +10,8 @@ import { lien } from "./config";
 export interface Partie { titre: string; paragraphes?: string[]; liste?: string[]; suite?: string }
 export interface ContenuArticle {
   titre: string;
+  /** Titre raccourci pour Google (60 caractères au plus) */
+  titreCourt?: string;
   description: string;
   chapeau: string;
   enBref: string[];
@@ -35,6 +37,7 @@ export const articles = {
     ],
     fr: {
       titre: "Facture normalisée électronique (FNE) : qui est concerné et comment s'y mettre",
+      titreCourt: "Facture normalisée électronique (FNE) : qui est concerné ?",
       description: "FNE ou RNE, entreprises concernées, dispenses, prix du sticker électronique et étapes pour démarrer : le guide clair de la facture normalisée en Côte d'Ivoire.",
       chapeau: "Un client vous réclame une facture normalisée, et vous ne savez pas laquelle, ni comment l'émettre. Beaucoup de dirigeants se posent la même question. Voici ce qu'il faut comprendre, sans jargon.",
       enBref: [
@@ -52,6 +55,7 @@ export const articles = {
     },
     en: {
       titre: "Electronic invoicing (FNE) in Côte d'Ivoire: who it applies to and how to start",
+      titreCourt: "Electronic invoicing (FNE) in Côte d'Ivoire: who must comply",
       description: "FNE or RNE, businesses concerned, exemptions, price of the electronic sticker and steps to get started: a clear guide to invoicing in Côte d'Ivoire.",
       chapeau: "A customer asks for a standardised invoice, and you don't know which one, or how to issue it. Here is what you need to understand, without jargon.",
       enBref: [
@@ -75,6 +79,7 @@ export const articles = {
     sources: [{ nom: "CNPS, espace Employeur", href: "https://www.cnps.ci/employeur/" }],
     fr: {
       titre: "CNPS : ce que doit faire un employeur dès sa première embauche",
+      titreCourt: "CNPS : les obligations dès la première embauche",
       description: "Immatriculation, déclaration du salarié, taux de cotisation, échéances mensuelles ou trimestrielles : les obligations CNPS de l'employeur en Côte d'Ivoire.",
       chapeau: "Embaucher quelqu'un, c'est une fierté. C'est aussi une responsabilité : derrière chaque cotisation, il y a une retraite, une maternité, un accident pris en charge. Voici l'essentiel pour bien faire dès le départ.",
       enBref: [
@@ -118,6 +123,7 @@ export const articles = {
     ],
     fr: {
       titre: "Créer une SARL en Côte d'Ivoire : les étapes et les documents à préparer",
+      titreCourt: "Créer une SARL en Côte d'Ivoire : étapes et documents",
       description: "SARL ou SARLU, capital, statuts, bail, dossier CEPICI, RCCM et compte contribuable : les étapes pour créer votre société en Côte d'Ivoire.",
       chapeau: "Vous avez l'idée, peut-être déjà vos premiers clients. Il reste à donner à votre projet une existence officielle. Avec un dossier bien préparé, les formalités deviennent une étape, pas un obstacle.",
       enBref: [
@@ -135,6 +141,7 @@ export const articles = {
     },
     en: {
       titre: "Setting up a SARL in Côte d'Ivoire: steps and documents to prepare",
+      titreCourt: "Setting up a SARL in Côte d'Ivoire: steps and documents",
       description: "SARL or SARLU, share capital, articles, lease, CEPICI file, RCCM and taxpayer number: the steps to set up your company in Côte d'Ivoire.",
       chapeau: "You have the idea, perhaps even your first customers. What remains is to give your project an official existence. With a well-prepared file, the formalities become a step, not an obstacle.",
       enBref: [
@@ -158,6 +165,7 @@ export const articles = {
     sources: [],
     fr: {
       titre: "Business plan : ce que votre banquier cherche vraiment à savoir",
+      titreCourt: "Business plan : ce que votre banquier veut vraiment savoir",
       description: "Trésorerie, garanties, hypothèses, apport : ce qu'une banque regarde dans un business plan et comment préparer un dossier de financement solide en Afrique.",
       chapeau: "Vous croyez à votre projet, et vous avez peur qu'on vous dise non. Le banquier, lui, n'attend pas un document de cent pages. Il cherche des réponses à quelques questions simples.",
       enBref: [
@@ -198,6 +206,7 @@ export const articles = {
     sources: [],
     fr: {
       titre: "Écarts de caisse : 7 contrôles simples pour protéger votre entreprise",
+      titreCourt: "Écarts de caisse : 7 contrôles simples pour vous protéger",
       description: "Caisse qui ne tombe jamais juste, stock qui fond : 7 contrôles internes simples à mettre en place dans une PME, sans accuser personne.",
       chapeau: "Le soir, il manque quelques billets. Rien de dramatique, mais cela revient. Vous n'osez pas accuser, et vous n'arrivez plus à faire confiance. La solution n'est pas la surveillance, c'est la méthode.",
       enBref: [
@@ -238,6 +247,7 @@ export const articles = {
     sources: [],
     fr: {
       titre: "Comptabilité en retard : comment remettre vos comptes à jour, étape par étape",
+      titreCourt: "Comptabilité en retard : comment remettre vos comptes à jour",
       description: "Plusieurs mois ou années de retard en comptabilité ? La méthode pour rassembler vos pièces, régulariser vos déclarations et repartir sereinement.",
       chapeau: "Vous savez que c'est en retard. Vous y pensez le dimanche soir, puis vous repoussez encore. Bonne nouvelle : une comptabilité se rattrape, même après de longs mois, à condition de s'y prendre dans l'ordre.",
       enBref: [

@@ -1,5 +1,6 @@
 ---
 import "@fontsource-variable/libre-franklin/wght.css";
+import police from "@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2?url";
 import "../styles/global.css";
 import Entete from "../components/Entete.astro";
 import Pied from "../components/Pied.astro";
@@ -9,6 +10,8 @@ import { ui, url, langues, zoneDesservie, type Langue, type Page } from "../i18n
 
 interface Props {
   titre: string;
+  /** Version courte pour l'onglet et Google, si le titre dépasse une soixantaine de caractères */
+  titreCourt?: string;
   description: string;
   langue: Langue;
   page: Page;
@@ -20,10 +23,13 @@ interface Props {
   /** Date de publication (AAAA-MM-JJ), pour les articles */
   publieLe?: string;
 }
-const { titre, description, langue, page, indexer = true, heroPhoto = false, chemins, publieLe } = Astro.props;
+const { titre, titreCourt, description, langue, page, indexer = true, heroPhoto = false, chemins, publieLe } = Astro.props;
 const t = ui[langue];
 // Articles : le titre seul, pour rester lisible en entier dans Google.
 const titreComplet = page === "accueil" ? `${cabinet.nom} · ${t.titreAccueil}` : publieLe ? titre : `${titre} · ${cabinet.nom}`;
+// Balise <title> : au-delà de 60 caractères, Google coupe la fin. Le nom du cabinet s'efface alors
+// (Google l'affiche déjà au-dessus du résultat). Les partages WhatsApp et réseaux gardent le titre complet.
+const titreOnglet = page === "accueil" ? `${cabinet.nom} · ${t.titreAccueilCourt}` : titreCourt ?? (titreComplet.length > 60 ? titre : titreComplet);
 const canonique = new URL(Astro.url.pathname, Astro.site);
 const versions = langues.map((l) => ({ langue: l, href: new URL(chemins ? lien(chemins[l]) : url(page, l), Astro.site).toString() }));
 // Aperçu (GitHub Pages, etc.) : jamais indexé par les moteurs de recherche.
@@ -76,7 +82,9 @@ const imagePartage = new URL(lien(`/img/partage-${langue}.jpg?v=2`), Astro.site)
       }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{titreComplet}</title>
+    {/* Police demandée tout de suite : la page n'est mise en forme qu'une fois */}
+    <link rel="preload" as="font" type="font/woff2" href={police} crossorigin />
+    <title>{titreOnglet}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonique} />
     {versions.map((v) => <link rel="alternate" hreflang={v.langue} href={v.href} />)}
@@ -109,6 +117,8 @@ const imagePartage = new URL(lien(`/img/partage-${langue}.jpg?v=2`), Astro.site)
     {heroPhoto && <link rel="preload" as="image" media="(max-width: 700px)" href={lien("/img/hero/reunion-tel.webp")} fetchpriority="high" />}
   </head>
   <body class={heroPhoto ? "avec-photo" : undefined}>
+    {/* email_off : Cloudflare n'encode plus les adresses e-mail, illisibles sinon pour les moteurs de recherche et les IA */}
+    <Fragment set:html="<!--email_off-->" />
     <a class="visuellement-cache" href="#contenu">{t.allerContenu}</a>
     <Entete langue={langue} page={page} chemins={chemins} />
     <main id="contenu">
@@ -116,6 +126,7 @@ const imagePartage = new URL(lien(`/img/partage-${langue}.jpg?v=2`), Astro.site)
     </main>
     <Pied langue={langue} />
     <Assistant langue={langue} />
+    <Fragment set:html="<!--/email_off-->" />
     <script>import "../scripts/animations";</script>
   </body>
 </html>

@@ -19,6 +19,7 @@ Zone d'intervention : toute l'Afrique et l'international. Rendez-vous à Abidjan
   - [Audit et contrôle](https://horizoncomptable.com/services/audit-controle/)
   - [Création et formalités d'entreprise](https://horizoncomptable.com/services/creation-entreprise/)
   - [Digitalisation et solutions de gestion](https://horizoncomptable.com/services/digitalisation-fne/)
+- [Formations](https://horizoncomptable.com/formations/) : formations en comptabilité, fiscalité et gestion pour les entreprises et les particuliers
 - [Publications](https://horizoncomptable.com/publications/)
   - [Facture normalisée électronique (FNE) : qui est concerné et comment s'y mettre](https://horizoncomptable.com/publications/facture-normalisee-electronique-cote-divoire/)
   - [CNPS : ce que doit faire un employeur dès sa première embauche](https://horizoncomptable.com/publications/cnps-obligations-employeur-premier-salarie/)
@@ -40,6 +41,7 @@ Zone d'intervention : toute l'Afrique et l'international. Rendez-vous à Abidjan
   - [Audit and control](https://horizoncomptable.com/en/services/audit-control/)
   - [Business set-up and formalities](https://horizoncomptable.com/en/services/business-setup/)
   - [Digitalisation and management solutions](https://horizoncomptable.com/en/services/digitalisation-fne/)
+- [Training](https://horizoncomptable.com/en/training/): training in accounting, tax and management for companies and individuals
 - [Publications](https://horizoncomptable.com/en/publications/)
   - [Electronic invoicing (FNE) in Côte d'Ivoire: who it applies to and how to start](https://horizoncomptable.com/en/publications/electronic-invoice-fne-cote-divoire/)
   - [CNPS: what an employer must do from the first hire](https://horizoncomptable.com/en/publications/cnps-employer-obligations-first-employee/)
